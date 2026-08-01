@@ -1,0 +1,989 @@
+2026-08-02 00:02:06,015 [INFO] trend_hunter.workflow: Initializing TrendHunter workflow cycle...
+2026-08-02 00:02:06,023 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:02:06,023 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Trending' (max_results=20)
+2026-08-02 00:02:09,972 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Trending
+2026-08-02 00:02:25,776 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:02:25,852 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:02:25,852 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:02:25,853 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:02:25,853 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Trending' (max_results=20)
+2026-08-02 00:02:26,302 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Trending
+2026-08-02 00:02:41,385 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Trending", waiting until "networkidle"
+
+2026-08-02 00:02:41,386 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:02:41,386 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:02:41,386 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Trending' (max_results=20)
+2026-08-02 00:02:41,886 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Trending&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:02:50,952 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:02:50,952 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:02:50,953 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:02:50,953 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Viral AI' (max_results=20)
+2026-08-02 00:02:51,437 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Viral%20AI
+2026-08-02 00:03:00,372 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:03:00,561 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:03:00,562 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:03:00,562 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:03:00,562 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Viral AI' (max_results=20)
+2026-08-02 00:03:01,296 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Viral%20AI
+2026-08-02 00:03:16,425 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Viral%20AI", waiting until "networkidle"
+
+2026-08-02 00:03:16,425 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:03:16,426 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:03:16,426 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Viral AI' (max_results=20)
+2026-08-02 00:03:16,954 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Viral%20AI&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:03:23,713 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:03:23,714 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:03:23,714 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:03:23,714 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Viral Marketing' (max_results=20)
+2026-08-02 00:03:24,247 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Viral%20Marketing
+2026-08-02 00:03:33,378 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:03:33,523 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:03:33,523 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:03:33,524 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:03:33,524 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Viral Marketing' (max_results=20)
+2026-08-02 00:03:34,036 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Viral%20Marketing
+2026-08-02 00:03:49,143 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Viral%20Marketing", waiting until "networkidle"
+
+2026-08-02 00:03:49,143 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:03:49,143 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:03:49,143 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Viral Marketing' (max_results=20)
+2026-08-02 00:03:49,624 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Viral%20Marketing&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:03:57,967 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:03:57,967 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:03:57,967 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:03:57,967 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Ecommerce Trends' (max_results=20)
+2026-08-02 00:03:58,397 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Ecommerce%20Trends
+2026-08-02 00:04:06,719 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:04:06,800 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:04:06,800 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:04:06,801 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:04:06,801 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Ecommerce Trends' (max_results=20)
+2026-08-02 00:04:07,343 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Ecommerce%20Trends
+2026-08-02 00:04:22,456 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Ecommerce%20Trends", waiting until "networkidle"
+
+2026-08-02 00:04:22,457 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:04:22,457 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:04:22,457 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Ecommerce Trends' (max_results=20)
+2026-08-02 00:04:23,002 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Ecommerce%20Trends&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:04:32,811 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:04:32,812 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:04:32,812 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:04:32,812 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Fast Growing Creators' (max_results=20)
+2026-08-02 00:04:33,533 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Fast%20Growing%20Creators
+2026-08-02 00:04:42,695 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:04:42,804 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:04:42,805 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:04:42,805 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:04:42,805 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Fast Growing Creators' (max_results=20)
+2026-08-02 00:04:43,322 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Fast%20Growing%20Creators
+2026-08-02 00:04:58,442 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Fast%20Growing%20Creators", waiting until "networkidle"
+
+2026-08-02 00:04:58,442 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:04:58,442 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:04:58,443 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Fast Growing Creators' (max_results=20)
+2026-08-02 00:04:59,214 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Fast%20Growing%20Creators&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:05:08,684 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:05:08,684 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:05:08,684 [INFO] trend_hunter.workflow: Starting deduplication of 30 raw candidates...
+2026-08-02 00:05:08,690 [INFO] trend_hunter.workflow: Deduplication completed. Remaining unique candidates: 7
+2026-08-02 00:05:08,691 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@mrbeast/video/7325603816654277918
+2026-08-02 00:05:08,691 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'I Built A Giant House of Cards...' using Ollama (qwen2.5:1.5b)
+2026-08-02 00:05:10,783 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: 404 Client Error: Not Found for url: http://localhost:11434/api/chat. Falling back to rule-based heuristics.
+2026-08-02 00:05:10,783 [INFO] trend_hunter.scoring: Video viral score: 73.48 (Category: Other)
+2026-08-02 00:05:10,784 [INFO] trend_hunter.workflow: Video https://www.tiktok.com/@mrbeast/video/7325603816654277918 not eligible (Score: 73.48 < 80). Saving metadata only.
+2026-08-02 00:05:10,789 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@techcrunch/video/7391029384812391029
+2026-08-02 00:05:10,789 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'This new AI tool from OpenAI i...' using Ollama (qwen2.5:1.5b)
+2026-08-02 00:05:12,846 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: 404 Client Error: Not Found for url: http://localhost:11434/api/chat. Falling back to rule-based heuristics.
+2026-08-02 00:05:12,847 [INFO] trend_hunter.scoring: Video viral score: 76.36 (Category: AI)
+2026-08-02 00:05:12,847 [INFO] trend_hunter.workflow: Video https://www.tiktok.com/@techcrunch/video/7391029384812391029 not eligible (Score: 76.36 < 80). Saving metadata only.
+2026-08-02 00:05:12,867 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@garyvee/video/7392817392817291029
+2026-08-02 00:05:12,868 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'How to start a side hustle usi...' using Ollama (qwen2.5:1.5b)
+2026-08-02 00:05:14,932 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: 404 Client Error: Not Found for url: http://localhost:11434/api/chat. Falling back to rule-based heuristics.
+2026-08-02 00:05:14,932 [INFO] trend_hunter.scoring: Video viral score: 78.28 (Category: Business)
+2026-08-02 00:05:14,932 [INFO] trend_hunter.workflow: Video https://www.tiktok.com/@garyvee/video/7392817392817291029 not eligible (Score: 78.28 < 80). Saving metadata only.
+2026-08-02 00:05:14,936 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7319028391827391029
+2026-08-02 00:05:14,936 [INFO] trend_hunter.local_llm: Analyzing metadata for video '利用AI进行视频创作，3天涨粉10万！ #AI #人工智能 ...' using Ollama (qwen2.5:1.5b)
+2026-08-02 00:05:17,013 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: 404 Client Error: Not Found for url: http://localhost:11434/api/chat. Falling back to rule-based heuristics.
+2026-08-02 00:05:17,013 [INFO] trend_hunter.scoring: Video viral score: 73.77 (Category: AI)
+2026-08-02 00:05:17,014 [INFO] trend_hunter.workflow: Video https://www.douyin.com/video/7319028391827391029 not eligible (Score: 73.77 < 80). Saving metadata only.
+2026-08-02 00:05:17,019 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7321098371928371928
+2026-08-02 00:05:17,019 [INFO] trend_hunter.local_llm: Analyzing metadata for video '2026年下半年最火的独立站选品趋势揭秘！ #跨境电商 #独...' using Ollama (qwen2.5:1.5b)
+2026-08-02 00:05:19,082 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: 404 Client Error: Not Found for url: http://localhost:11434/api/chat. Falling back to rule-based heuristics.
+2026-08-02 00:05:19,083 [INFO] trend_hunter.scoring: Video viral score: 57.61 (Category: Other)
+2026-08-02 00:05:19,083 [INFO] trend_hunter.workflow: Video https://www.douyin.com/video/7321098371928371928 not eligible (Score: 57.61 < 80). Saving metadata only.
+2026-08-02 00:05:19,086 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/891028391829102
+2026-08-02 00:05:19,086 [INFO] trend_hunter.local_llm: Analyzing metadata for video '5 Secrets to double your reach...' using Ollama (qwen2.5:1.5b)
+2026-08-02 00:05:21,116 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: 404 Client Error: Not Found for url: http://localhost:11434/api/chat. Falling back to rule-based heuristics.
+2026-08-02 00:05:21,116 [INFO] trend_hunter.scoring: Video viral score: 61.01 (Category: Marketing)
+2026-08-02 00:05:21,116 [INFO] trend_hunter.workflow: Video https://www.facebook.com/reel/891028391829102 not eligible (Score: 61.01 < 80). Saving metadata only.
+2026-08-02 00:05:21,165 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/782910392817291
+2026-08-02 00:05:21,165 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'Generate fully faceless channe...' using Ollama (qwen2.5:1.5b)
+2026-08-02 00:05:23,190 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: 404 Client Error: Not Found for url: http://localhost:11434/api/chat. Falling back to rule-based heuristics.
+2026-08-02 00:05:23,190 [INFO] trend_hunter.scoring: Video viral score: 83.04 (Category: AI)
+2026-08-02 00:05:23,190 [INFO] trend_hunter.workflow: Video https://www.facebook.com/reel/782910392817291 eligible for analysis (Score: 83.04 >= 80)
+2026-08-02 00:05:23,190 [INFO] trend_hunter.downloader: Downloading video from: https://www.facebook.com/reel/782910392817291 to folder: D:\Work\AFFLIATE\trend_hunter\downloads
+2026-08-02 00:05:24,731 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [facebook] 782910392817291: Cannot parse data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-08-02 00:05:24,731 [ERROR] trend_hunter.workflow: Failed to download video https://www.facebook.com/reel/782910392817291. Saving metadata only.
+2026-08-02 00:05:24,736 [INFO] trend_hunter.workflow: Saved run summary report to D:\Work\AFFLIATE\trend_hunter\outputs\summary_20260802.json
+2026-08-02 00:05:59,135 [INFO] trend_hunter.workflow: Initializing TrendHunter workflow cycle...
+2026-08-02 00:05:59,136 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:05:59,136 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Trending' (max_results=20)
+2026-08-02 00:05:59,606 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Trending
+2026-08-02 00:06:07,976 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:06:08,102 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:06:08,103 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:06:08,103 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:06:08,103 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Trending' (max_results=20)
+2026-08-02 00:06:08,537 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Trending
+2026-08-02 00:06:23,615 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Trending", waiting until "networkidle"
+
+2026-08-02 00:06:23,615 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:06:23,616 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:06:23,616 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Trending' (max_results=20)
+2026-08-02 00:06:24,126 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Trending&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:06:33,538 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:06:33,538 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:06:33,538 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:06:33,538 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Viral AI' (max_results=20)
+2026-08-02 00:06:33,951 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Viral%20AI
+2026-08-02 00:06:42,548 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:06:42,616 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:06:42,616 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:06:42,617 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:06:42,617 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Viral AI' (max_results=20)
+2026-08-02 00:06:43,021 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Viral%20AI
+2026-08-02 00:06:58,130 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Viral%20AI", waiting until "networkidle"
+
+2026-08-02 00:06:58,130 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:06:58,130 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:06:58,130 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Viral AI' (max_results=20)
+2026-08-02 00:06:58,539 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Viral%20AI&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:07:08,228 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:07:08,229 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:07:08,229 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:07:08,229 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Viral Marketing' (max_results=20)
+2026-08-02 00:07:08,651 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Viral%20Marketing
+2026-08-02 00:07:17,023 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:07:17,101 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:07:17,101 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:07:17,101 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:07:17,101 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Viral Marketing' (max_results=20)
+2026-08-02 00:07:17,543 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Viral%20Marketing
+2026-08-02 00:07:32,621 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Viral%20Marketing", waiting until "networkidle"
+
+2026-08-02 00:07:32,622 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:07:32,622 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:07:32,622 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Viral Marketing' (max_results=20)
+2026-08-02 00:07:33,044 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Viral%20Marketing&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:07:41,606 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:07:41,607 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:07:41,607 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:07:41,607 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Ecommerce Trends' (max_results=20)
+2026-08-02 00:07:42,011 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Ecommerce%20Trends
+2026-08-02 00:07:51,056 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:07:51,126 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:07:51,127 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:07:51,127 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:07:51,127 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Ecommerce Trends' (max_results=20)
+2026-08-02 00:07:51,532 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Ecommerce%20Trends
+2026-08-02 00:08:06,610 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Ecommerce%20Trends", waiting until "networkidle"
+
+2026-08-02 00:08:06,611 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:08:06,611 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:08:06,611 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Ecommerce Trends' (max_results=20)
+2026-08-02 00:08:07,013 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Ecommerce%20Trends&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:08:15,812 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:08:15,813 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:08:15,813 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:08:15,813 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Fast Growing Creators' (max_results=20)
+2026-08-02 00:08:16,225 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Fast%20Growing%20Creators
+2026-08-02 00:08:24,584 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:08:24,651 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:08:24,651 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:08:24,652 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:08:24,652 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Fast Growing Creators' (max_results=20)
+2026-08-02 00:08:25,065 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Fast%20Growing%20Creators
+2026-08-02 00:08:40,142 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Fast%20Growing%20Creators", waiting until "networkidle"
+
+2026-08-02 00:08:40,142 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:08:40,143 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:08:40,143 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Fast Growing Creators' (max_results=20)
+2026-08-02 00:08:40,595 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Fast%20Growing%20Creators&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:08:51,514 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:08:51,514 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:08:51,514 [INFO] trend_hunter.workflow: Starting deduplication of 30 raw candidates...
+2026-08-02 00:08:51,517 [INFO] trend_hunter.workflow: Deduplication completed. Remaining unique candidates: 7
+2026-08-02 00:08:51,517 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@mrbeast/video/7325603816654277918
+2026-08-02 00:08:51,517 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'I Built A Giant House of Cards...' using Ollama (qwen3:4b)
+2026-08-02 00:09:03,576 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=10.0). Falling back to rule-based heuristics.
+2026-08-02 00:09:03,576 [INFO] trend_hunter.scoring: Video viral score: 73.48 (Category: Other)
+2026-08-02 00:09:03,577 [INFO] trend_hunter.workflow: Video https://www.tiktok.com/@mrbeast/video/7325603816654277918 not eligible (Score: 73.48 < 80). Saving metadata only.
+2026-08-02 00:09:03,578 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@techcrunch/video/7391029384812391029
+2026-08-02 00:09:03,578 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'This new AI tool from OpenAI i...' using Ollama (qwen3:4b)
+2026-08-02 00:09:15,625 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=10.0). Falling back to rule-based heuristics.
+2026-08-02 00:09:15,625 [INFO] trend_hunter.scoring: Video viral score: 76.36 (Category: AI)
+2026-08-02 00:09:15,626 [INFO] trend_hunter.workflow: Video https://www.tiktok.com/@techcrunch/video/7391029384812391029 not eligible (Score: 76.36 < 80). Saving metadata only.
+2026-08-02 00:09:15,627 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@garyvee/video/7392817392817291029
+2026-08-02 00:09:15,627 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'How to start a side hustle usi...' using Ollama (qwen3:4b)
+2026-08-02 00:09:27,693 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=10.0). Falling back to rule-based heuristics.
+2026-08-02 00:09:27,694 [INFO] trend_hunter.scoring: Video viral score: 78.28 (Category: Business)
+2026-08-02 00:09:27,694 [INFO] trend_hunter.workflow: Video https://www.tiktok.com/@garyvee/video/7392817392817291029 not eligible (Score: 78.28 < 80). Saving metadata only.
+2026-08-02 00:09:27,695 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7319028391827391029
+2026-08-02 00:09:27,696 [INFO] trend_hunter.local_llm: Analyzing metadata for video '利用AI进行视频创作，3天涨粉10万！ #AI #人工智能 ...' using Ollama (qwen3:4b)
+2026-08-02 00:09:39,754 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=10.0). Falling back to rule-based heuristics.
+2026-08-02 00:09:39,754 [INFO] trend_hunter.scoring: Video viral score: 73.77 (Category: AI)
+2026-08-02 00:09:39,754 [INFO] trend_hunter.workflow: Video https://www.douyin.com/video/7319028391827391029 not eligible (Score: 73.77 < 80). Saving metadata only.
+2026-08-02 00:09:39,827 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7321098371928371928
+2026-08-02 00:09:39,827 [INFO] trend_hunter.local_llm: Analyzing metadata for video '2026年下半年最火的独立站选品趋势揭秘！ #跨境电商 #独...' using Ollama (qwen3:4b)
+2026-08-02 00:09:51,892 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=10.0). Falling back to rule-based heuristics.
+2026-08-02 00:09:51,892 [INFO] trend_hunter.scoring: Video viral score: 57.61 (Category: Other)
+2026-08-02 00:09:51,893 [INFO] trend_hunter.workflow: Video https://www.douyin.com/video/7321098371928371928 not eligible (Score: 57.61 < 80). Saving metadata only.
+2026-08-02 00:09:51,894 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/891028391829102
+2026-08-02 00:09:51,894 [INFO] trend_hunter.local_llm: Analyzing metadata for video '5 Secrets to double your reach...' using Ollama (qwen3:4b)
+2026-08-02 00:10:03,969 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=10.0). Falling back to rule-based heuristics.
+2026-08-02 00:10:03,970 [INFO] trend_hunter.scoring: Video viral score: 61.01 (Category: Marketing)
+2026-08-02 00:10:03,970 [INFO] trend_hunter.workflow: Video https://www.facebook.com/reel/891028391829102 not eligible (Score: 61.01 < 80). Saving metadata only.
+2026-08-02 00:10:03,972 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/782910392817291
+2026-08-02 00:10:03,972 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'Generate fully faceless channe...' using Ollama (qwen3:4b)
+2026-08-02 00:10:16,057 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=10.0). Falling back to rule-based heuristics.
+2026-08-02 00:10:16,057 [INFO] trend_hunter.scoring: Video viral score: 83.04 (Category: AI)
+2026-08-02 00:10:16,058 [INFO] trend_hunter.workflow: Video https://www.facebook.com/reel/782910392817291 eligible for analysis (Score: 83.04 >= 80)
+2026-08-02 00:10:16,058 [INFO] trend_hunter.downloader: Downloading video from: https://www.facebook.com/reel/782910392817291 to folder: D:\Work\AFFLIATE\trend_hunter\downloads
+2026-08-02 00:10:17,624 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [facebook] 782910392817291: Cannot parse data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-08-02 00:10:17,624 [ERROR] trend_hunter.workflow: Failed to download video https://www.facebook.com/reel/782910392817291. Saving metadata only.
+2026-08-02 00:10:17,625 [INFO] trend_hunter.workflow: Saved run summary report to D:\Work\AFFLIATE\trend_hunter\outputs\summary_20260802.json
+2026-08-02 00:10:37,107 [INFO] trend_hunter.workflow: Initializing TrendHunter workflow cycle...
+2026-08-02 00:10:37,108 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:10:37,108 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Trending' (max_results=20)
+2026-08-02 00:10:37,706 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Trending
+2026-08-02 00:10:46,116 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:10:46,252 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:10:46,252 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:10:46,253 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:10:46,253 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Trending' (max_results=20)
+2026-08-02 00:10:46,877 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Trending
+2026-08-02 00:11:01,956 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Trending", waiting until "networkidle"
+
+2026-08-02 00:11:01,956 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:11:01,956 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:11:01,956 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Trending' (max_results=20)
+2026-08-02 00:11:02,482 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Trending&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:11:11,383 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:11:11,383 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:11:11,383 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:11:11,383 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Viral AI' (max_results=20)
+2026-08-02 00:11:11,946 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Viral%20AI
+2026-08-02 00:11:20,563 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:11:20,635 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:11:20,635 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:11:20,636 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:11:20,636 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Viral AI' (max_results=20)
+2026-08-02 00:11:21,037 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Viral%20AI
+2026-08-02 00:11:36,126 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Viral%20AI", waiting until "networkidle"
+
+2026-08-02 00:11:36,127 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:11:36,127 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:11:36,127 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Viral AI' (max_results=20)
+2026-08-02 00:11:36,560 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Viral%20AI&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:11:42,620 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:11:42,620 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:11:42,621 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:11:42,621 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Viral Marketing' (max_results=20)
+2026-08-02 00:11:43,026 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Viral%20Marketing
+2026-08-02 00:11:51,484 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:11:51,563 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:11:51,564 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:11:51,564 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:11:51,564 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Viral Marketing' (max_results=20)
+2026-08-02 00:11:51,981 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Viral%20Marketing
+2026-08-02 00:12:07,089 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Viral%20Marketing", waiting until "networkidle"
+
+2026-08-02 00:12:07,089 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:12:07,090 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:12:07,090 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Viral Marketing' (max_results=20)
+2026-08-02 00:12:07,644 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Viral%20Marketing&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:12:16,124 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:12:16,125 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:12:16,125 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:12:16,125 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Ecommerce Trends' (max_results=20)
+2026-08-02 00:12:16,549 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Ecommerce%20Trends
+2026-08-02 00:12:24,897 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:12:24,993 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:12:24,993 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:12:24,993 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:12:24,993 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Ecommerce Trends' (max_results=20)
+2026-08-02 00:12:25,493 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Ecommerce%20Trends
+2026-08-02 00:12:40,611 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Ecommerce%20Trends", waiting until "networkidle"
+
+2026-08-02 00:12:40,612 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:12:40,612 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:12:40,612 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Ecommerce Trends' (max_results=20)
+2026-08-02 00:12:41,093 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Ecommerce%20Trends&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:12:48,048 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:12:48,049 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:12:48,049 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:12:48,049 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Fast Growing Creators' (max_results=20)
+2026-08-02 00:12:48,544 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Fast%20Growing%20Creators
+2026-08-02 00:12:57,325 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:12:57,419 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:12:57,420 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:12:57,420 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:12:57,420 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Fast Growing Creators' (max_results=20)
+2026-08-02 00:12:57,879 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Fast%20Growing%20Creators
+2026-08-02 00:13:12,974 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Fast%20Growing%20Creators", waiting until "networkidle"
+
+2026-08-02 00:13:12,974 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:13:12,975 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:13:12,975 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Fast Growing Creators' (max_results=20)
+2026-08-02 00:13:13,572 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Fast%20Growing%20Creators&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:13:25,033 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:13:25,034 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:13:25,034 [INFO] trend_hunter.workflow: Starting deduplication of 30 raw candidates...
+2026-08-02 00:13:25,037 [INFO] trend_hunter.workflow: Deduplication completed. Remaining unique candidates: 7
+2026-08-02 00:13:25,037 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@mrbeast/video/7325603816654277918
+2026-08-02 00:13:25,037 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'I Built A Giant House of Cards...' using Ollama (qwen3:4b)
+2026-08-02 00:13:57,090 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:13:57,091 [INFO] trend_hunter.scoring: Video viral score: 73.48 (Category: Other)
+2026-08-02 00:13:57,091 [INFO] trend_hunter.workflow: Video https://www.tiktok.com/@mrbeast/video/7325603816654277918 not eligible (Score: 73.48 < 80). Saving metadata only.
+2026-08-02 00:13:57,093 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@techcrunch/video/7391029384812391029
+2026-08-02 00:13:57,093 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'This new AI tool from OpenAI i...' using Ollama (qwen3:4b)
+2026-08-02 00:14:29,138 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:14:29,139 [INFO] trend_hunter.scoring: Video viral score: 76.36 (Category: AI)
+2026-08-02 00:14:29,139 [INFO] trend_hunter.workflow: Video https://www.tiktok.com/@techcrunch/video/7391029384812391029 not eligible (Score: 76.36 < 80). Saving metadata only.
+2026-08-02 00:14:29,141 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@garyvee/video/7392817392817291029
+2026-08-02 00:14:29,141 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'How to start a side hustle usi...' using Ollama (qwen3:4b)
+2026-08-02 00:15:01,203 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:15:01,203 [INFO] trend_hunter.scoring: Video viral score: 78.28 (Category: Business)
+2026-08-02 00:15:01,204 [INFO] trend_hunter.workflow: Video https://www.tiktok.com/@garyvee/video/7392817392817291029 not eligible (Score: 78.28 < 80). Saving metadata only.
+2026-08-02 00:15:01,205 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7319028391827391029
+2026-08-02 00:15:01,206 [INFO] trend_hunter.local_llm: Analyzing metadata for video '利用AI进行视频创作，3天涨粉10万！ #AI #人工智能 ...' using Ollama (qwen3:4b)
+2026-08-02 00:15:33,276 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:15:33,277 [INFO] trend_hunter.scoring: Video viral score: 73.77 (Category: AI)
+2026-08-02 00:15:33,277 [INFO] trend_hunter.workflow: Video https://www.douyin.com/video/7319028391827391029 not eligible (Score: 73.77 < 80). Saving metadata only.
+2026-08-02 00:15:33,280 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7321098371928371928
+2026-08-02 00:15:33,280 [INFO] trend_hunter.local_llm: Analyzing metadata for video '2026年下半年最火的独立站选品趋势揭秘！ #跨境电商 #独...' using Ollama (qwen3:4b)
+2026-08-02 00:16:05,373 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:16:05,373 [INFO] trend_hunter.scoring: Video viral score: 57.61 (Category: Other)
+2026-08-02 00:16:05,373 [INFO] trend_hunter.workflow: Video https://www.douyin.com/video/7321098371928371928 not eligible (Score: 57.61 < 80). Saving metadata only.
+2026-08-02 00:16:05,375 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/891028391829102
+2026-08-02 00:16:05,375 [INFO] trend_hunter.local_llm: Analyzing metadata for video '5 Secrets to double your reach...' using Ollama (qwen3:4b)
+2026-08-02 00:16:37,439 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:16:37,439 [INFO] trend_hunter.scoring: Video viral score: 61.01 (Category: Marketing)
+2026-08-02 00:16:37,439 [INFO] trend_hunter.workflow: Video https://www.facebook.com/reel/891028391829102 not eligible (Score: 61.01 < 80). Saving metadata only.
+2026-08-02 00:16:37,440 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/782910392817291
+2026-08-02 00:16:37,441 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'Generate fully faceless channe...' using Ollama (qwen3:4b)
+2026-08-02 00:17:09,496 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:17:09,497 [INFO] trend_hunter.scoring: Video viral score: 83.04 (Category: AI)
+2026-08-02 00:17:09,497 [INFO] trend_hunter.workflow: Video https://www.facebook.com/reel/782910392817291 eligible for analysis (Score: 83.04 >= 80)
+2026-08-02 00:17:09,497 [INFO] trend_hunter.downloader: Downloading video from: https://www.facebook.com/reel/782910392817291 to folder: D:\Work\AFFLIATE\trend_hunter\downloads
+2026-08-02 00:17:11,300 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [facebook] 782910392817291: Cannot parse data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-08-02 00:17:11,301 [ERROR] trend_hunter.workflow: Failed to download video https://www.facebook.com/reel/782910392817291. Saving metadata only.
+2026-08-02 00:17:11,302 [INFO] trend_hunter.workflow: Saved run summary report to D:\Work\AFFLIATE\trend_hunter\outputs\summary_20260802.json
+2026-08-02 00:20:52,591 [INFO] trend_hunter.workflow: Initializing TrendHunter workflow cycle (Category: 'AI', Target Downloads: 5)...
+2026-08-02 00:20:52,592 [INFO] trend_hunter.workflow: Generating search queries for category 'AI' using local LLM...
+2026-08-02 00:21:04,648 [WARNING] trend_hunter.workflow: Failed to generate queries with Ollama: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=10.0). Falling back to default heuristics.
+2026-08-02 00:21:04,648 [INFO] trend_hunter.workflow: Target queries for this execution cycle: ['Viral AI', 'AI Trends', 'AI Hack']
+2026-08-02 00:21:04,648 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:21:04,648 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Viral AI' (max_results=20)
+2026-08-02 00:21:05,486 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Viral%20AI
+2026-08-02 00:21:13,990 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:21:14,111 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:21:14,112 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:21:14,115 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:21:14,115 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Viral AI' (max_results=20)
+2026-08-02 00:21:14,724 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Viral%20AI
+2026-08-02 00:21:29,801 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Viral%20AI", waiting until "networkidle"
+
+2026-08-02 00:21:29,802 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:21:29,802 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:21:29,802 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Viral AI' (max_results=20)
+2026-08-02 00:21:30,233 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Viral%20AI&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:21:38,092 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:21:38,092 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:21:38,092 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:21:38,092 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'AI Trends' (max_results=20)
+2026-08-02 00:21:38,605 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=AI%20Trends
+2026-08-02 00:21:46,583 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:21:46,657 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:21:46,658 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:21:46,658 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:21:46,658 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'AI Trends' (max_results=20)
+2026-08-02 00:21:47,123 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/AI%20Trends
+2026-08-02 00:22:02,266 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/AI%20Trends", waiting until "networkidle"
+
+2026-08-02 00:22:02,267 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:22:02,267 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:22:02,267 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'AI Trends' (max_results=20)
+2026-08-02 00:22:02,907 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=AI%20Trends&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:22:11,472 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:22:11,473 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:22:11,473 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:22:11,473 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'AI Hack' (max_results=20)
+2026-08-02 00:22:11,955 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=AI%20Hack
+2026-08-02 00:22:20,328 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:22:20,411 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:22:20,411 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:22:20,412 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:22:20,412 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'AI Hack' (max_results=20)
+2026-08-02 00:22:20,912 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/AI%20Hack
+2026-08-02 00:22:36,006 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/AI%20Hack", waiting until "networkidle"
+
+2026-08-02 00:22:36,006 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:22:36,007 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:22:36,007 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'AI Hack' (max_results=20)
+2026-08-02 00:22:36,544 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=AI%20Hack&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:22:43,289 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:22:43,289 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:22:43,289 [INFO] trend_hunter.workflow: Starting deduplication of 11 raw candidates...
+2026-08-02 00:22:43,291 [INFO] trend_hunter.workflow: Deduplication completed. Remaining unique candidates: 5
+2026-08-02 00:22:43,291 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@techcrunch/video/7391029384812391029
+2026-08-02 00:22:43,291 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'This new AI tool from OpenAI i...' using Ollama (qwen3:4b)
+2026-08-02 00:23:15,349 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:23:15,350 [INFO] trend_hunter.scoring: Video viral score: 76.36 (Category: AI)
+2026-08-02 00:23:15,350 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@garyvee/video/7392817392817291029
+2026-08-02 00:23:15,350 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'How to start a side hustle usi...' using Ollama (qwen3:4b)
+2026-08-02 00:23:47,423 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:23:47,423 [INFO] trend_hunter.scoring: Video viral score: 78.28 (Category: Business)
+2026-08-02 00:23:47,423 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7319028391827391029
+2026-08-02 00:23:47,424 [INFO] trend_hunter.local_llm: Analyzing metadata for video '利用AI进行视频创作，3天涨粉10万！ #AI #人工智能 ...' using Ollama (qwen3:4b)
+2026-08-02 00:24:19,476 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:24:19,476 [INFO] trend_hunter.scoring: Video viral score: 73.77 (Category: AI)
+2026-08-02 00:24:19,476 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/891028391829102
+2026-08-02 00:24:19,476 [INFO] trend_hunter.local_llm: Analyzing metadata for video '5 Secrets to double your reach...' using Ollama (qwen3:4b)
+2026-08-02 00:24:51,545 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:24:51,545 [INFO] trend_hunter.scoring: Video viral score: 61.01 (Category: Marketing)
+2026-08-02 00:24:51,545 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/782910392817291
+2026-08-02 00:24:51,546 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'Generate fully faceless channe...' using Ollama (qwen3:4b)
+2026-08-02 00:25:23,602 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:25:23,602 [INFO] trend_hunter.scoring: Video viral score: 83.04 (Category: AI)
+2026-08-02 00:25:23,602 [INFO] trend_hunter.workflow: Processing candidate https://www.facebook.com/reel/782910392817291 (Score: 83.04, Niche: AI) to meet download target...
+2026-08-02 00:25:23,603 [INFO] trend_hunter.downloader: Downloading video from: https://www.facebook.com/reel/782910392817291 to folder: D:\Work\AFFLIATE\trend_hunter\downloads
+2026-08-02 00:25:25,866 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [facebook] 782910392817291: Cannot parse data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-08-02 00:25:25,866 [ERROR] trend_hunter.workflow: [FAILED] Failed to download video https://www.facebook.com/reel/782910392817291. Status: download_failed. Trying next candidate...
+2026-08-02 00:25:25,868 [INFO] trend_hunter.workflow: Processing candidate https://www.tiktok.com/@garyvee/video/7392817392817291029 (Score: 78.28, Niche: Business) to meet download target...
+2026-08-02 00:25:25,868 [INFO] trend_hunter.downloader: Downloading video from: https://www.tiktok.com/@garyvee/video/7392817392817291029 to folder: D:\Work\AFFLIATE\trend_hunter\downloads
+2026-08-02 00:25:26,623 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [TikTok] 7392817392817291029: Unexpected response from webpage request; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-08-02 00:25:26,624 [ERROR] trend_hunter.workflow: [FAILED] Failed to download video https://www.tiktok.com/@garyvee/video/7392817392817291029. Status: download_failed. Trying next candidate...
+2026-08-02 00:25:26,626 [INFO] trend_hunter.workflow: Processing candidate https://www.tiktok.com/@techcrunch/video/7391029384812391029 (Score: 76.36, Niche: AI) to meet download target...
+2026-08-02 00:25:26,627 [INFO] trend_hunter.downloader: Downloading video from: https://www.tiktok.com/@techcrunch/video/7391029384812391029 to folder: D:\Work\AFFLIATE\trend_hunter\downloads
+2026-08-02 00:25:27,076 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [TikTok] 7391029384812391029: Unexpected response from webpage request; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-08-02 00:25:27,077 [ERROR] trend_hunter.workflow: [FAILED] Failed to download video https://www.tiktok.com/@techcrunch/video/7391029384812391029. Status: download_failed. Trying next candidate...
+2026-08-02 00:25:27,081 [INFO] trend_hunter.workflow: Processing candidate https://www.douyin.com/video/7319028391827391029 (Score: 73.77, Niche: AI) to meet download target...
+2026-08-02 00:25:27,081 [INFO] trend_hunter.downloader: Downloading video from: https://www.douyin.com/video/7319028391827391029 to folder: D:\Work\AFFLIATE\trend_hunter\downloads
+2026-08-02 00:25:27,613 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [Douyin] 7319028391827391029: Fresh cookies (not necessarily logged in) are needed
+2026-08-02 00:25:27,613 [ERROR] trend_hunter.workflow: [FAILED] Failed to download video https://www.douyin.com/video/7319028391827391029. Status: download_failed. Trying next candidate...
+2026-08-02 00:25:27,617 [INFO] trend_hunter.workflow: Processing candidate https://www.facebook.com/reel/891028391829102 (Score: 61.01, Niche: Marketing) to meet download target...
+2026-08-02 00:25:27,617 [INFO] trend_hunter.downloader: Downloading video from: https://www.facebook.com/reel/891028391829102 to folder: D:\Work\AFFLIATE\trend_hunter\downloads
+2026-08-02 00:25:28,909 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [facebook] 891028391829102: Cannot parse data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-08-02 00:25:28,910 [ERROR] trend_hunter.workflow: [FAILED] Failed to download video https://www.facebook.com/reel/891028391829102. Status: download_failed. Trying next candidate...
+2026-08-02 00:25:28,916 [INFO] trend_hunter.workflow: Saved run summary report to D:\Work\AFFLIATE\trend_hunter\outputs\summary_20260802.json
+2026-08-02 00:30:19,140 [INFO] trend_hunter.workflow: Initializing TrendHunter workflow cycle (Category: 'Tech', Target Downloads: 5)...
+2026-08-02 00:30:19,141 [INFO] trend_hunter.workflow: Generating search queries for category 'Tech' using local LLM...
+2026-08-02 00:30:31,210 [WARNING] trend_hunter.workflow: Failed to generate queries with Ollama: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=10.0). Falling back to default heuristics.
+2026-08-02 00:30:31,210 [INFO] trend_hunter.workflow: Target queries for this execution cycle: ['Viral Tech', 'Tech Trends', 'Tech Hack']
+2026-08-02 00:30:31,210 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:30:31,210 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Viral Tech' (max_results=20)
+2026-08-02 00:30:32,091 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Viral%20Tech
+2026-08-02 00:30:48,074 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:30:48,142 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:30:48,143 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:30:48,143 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:30:48,143 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Viral Tech' (max_results=20)
+2026-08-02 00:30:48,571 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Viral%20Tech
+2026-08-02 00:31:03,689 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Viral%20Tech", waiting until "networkidle"
+
+2026-08-02 00:31:03,690 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:31:03,690 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:31:03,690 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Viral Tech' (max_results=20)
+2026-08-02 00:31:04,131 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Viral%20Tech&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:31:13,951 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:31:13,952 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:31:13,952 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:31:13,952 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Tech Trends' (max_results=20)
+2026-08-02 00:31:14,375 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Tech%20Trends
+2026-08-02 00:31:22,659 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:31:22,754 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:31:22,754 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:31:22,755 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:31:22,755 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Tech Trends' (max_results=20)
+2026-08-02 00:31:23,212 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Tech%20Trends
+2026-08-02 00:31:38,290 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Tech%20Trends", waiting until "networkidle"
+
+2026-08-02 00:31:38,290 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:31:38,290 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:31:38,290 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Tech Trends' (max_results=20)
+2026-08-02 00:31:38,763 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Tech%20Trends&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:31:46,903 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:31:46,903 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:31:46,905 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:31:46,905 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Tech Hack' (max_results=20)
+2026-08-02 00:31:47,393 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Tech%20Hack
+2026-08-02 00:31:55,858 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:31:55,926 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:31:55,927 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:31:55,927 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:31:55,927 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Tech Hack' (max_results=20)
+2026-08-02 00:31:56,360 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Tech%20Hack
+2026-08-02 00:32:11,452 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Tech%20Hack", waiting until "networkidle"
+
+2026-08-02 00:32:11,452 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:32:11,452 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:32:11,452 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Tech Hack' (max_results=20)
+2026-08-02 00:32:11,934 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Tech%20Hack&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:32:20,285 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:32:20,286 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:32:20,286 [INFO] trend_hunter.workflow: Starting deduplication of 14 raw candidates...
+2026-08-02 00:32:20,288 [INFO] trend_hunter.workflow: Deduplication completed. Remaining unique candidates: 6
+2026-08-02 00:32:20,288 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@techcrunch/video/7391029384812391029
+2026-08-02 00:32:20,288 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'This new AI tool from OpenAI i...' using Ollama (qwen3:4b)
+2026-08-02 00:32:52,360 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:32:52,360 [INFO] trend_hunter.scoring: Video viral score: 76.36 (Category: AI)
+2026-08-02 00:32:52,360 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@garyvee/video/7392817392817291029
+2026-08-02 00:32:52,360 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'How to start a side hustle usi...' using Ollama (qwen3:4b)
+2026-08-02 00:33:24,427 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:33:24,428 [INFO] trend_hunter.scoring: Video viral score: 78.28 (Category: Business)
+2026-08-02 00:33:24,428 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7319028391827391029
+2026-08-02 00:33:24,428 [INFO] trend_hunter.local_llm: Analyzing metadata for video '利用AI进行视频创作，3天涨粉10万！ #AI #人工智能 ...' using Ollama (qwen3:4b)
+2026-08-02 00:33:56,479 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:33:56,479 [INFO] trend_hunter.scoring: Video viral score: 73.77 (Category: AI)
+2026-08-02 00:33:56,480 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7321098371928371928
+2026-08-02 00:33:56,480 [INFO] trend_hunter.local_llm: Analyzing metadata for video '2026年下半年最火的独立站选品趋势揭秘！ #跨境电商 #独...' using Ollama (qwen3:4b)
+2026-08-02 00:34:28,552 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:34:28,553 [INFO] trend_hunter.scoring: Video viral score: 57.61 (Category: Other)
+2026-08-02 00:34:28,554 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/891028391829102
+2026-08-02 00:34:28,554 [INFO] trend_hunter.local_llm: Analyzing metadata for video '5 Secrets to double your reach...' using Ollama (qwen3:4b)
+2026-08-02 00:35:00,631 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:35:00,632 [INFO] trend_hunter.scoring: Video viral score: 61.01 (Category: Marketing)
+2026-08-02 00:35:00,632 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/782910392817291
+2026-08-02 00:35:00,632 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'Generate fully faceless channe...' using Ollama (qwen3:4b)
+2026-08-02 00:35:32,711 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:35:32,712 [INFO] trend_hunter.scoring: Video viral score: 83.04 (Category: AI)
+2026-08-02 00:35:32,712 [INFO] trend_hunter.workflow: Processing candidate https://www.facebook.com/reel/782910392817291 (Score: 83.04, Niche: AI) to meet download target...
+2026-08-02 00:35:32,712 [INFO] trend_hunter.downloader: Downloading video from: https://www.facebook.com/reel/782910392817291 to folder: D:\Work\AFFLIATE\trend_hunter\downloads
+2026-08-02 00:35:34,610 [ERROR] trend_hunter.downloader: yt-dlp download failed: [0;31mERROR:[0m [facebook] 782910392817291: Cannot parse data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-08-02 00:35:34,610 [ERROR] trend_hunter.workflow: [FAILED] Failed to download video https://www.facebook.com/reel/782910392817291. Status: download_failed. Trying next candidate...
+2026-08-02 00:35:34,611 [INFO] trend_hunter.workflow: Processing candidate https://www.tiktok.com/@garyvee/video/7392817392817291029 (Score: 78.28, Niche: Business) to meet download target...
+2026-08-02 00:35:34,611 [INFO] trend_hunter.downloader: Downloading video from: https://www.tiktok.com/@garyvee/video/7392817392817291029 to folder: D:\Work\AFFLIATE\trend_hunter\downloads
+2026-08-02 00:35:35,585 [ERROR] trend_hunter.downloader: yt-dlp download failed: [0;31mERROR:[0m [TikTok] 7392817392817291029: Unexpected response from webpage request; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-08-02 00:35:35,585 [ERROR] trend_hunter.workflow: [FAILED] Failed to download video https://www.tiktok.com/@garyvee/video/7392817392817291029. Status: download_failed. Trying next candidate...
+2026-08-02 00:35:35,586 [INFO] trend_hunter.workflow: Processing candidate https://www.tiktok.com/@techcrunch/video/7391029384812391029 (Score: 76.36, Niche: AI) to meet download target...
+2026-08-02 00:35:35,586 [INFO] trend_hunter.downloader: Downloading video from: https://www.tiktok.com/@techcrunch/video/7391029384812391029 to folder: D:\Work\AFFLIATE\trend_hunter\downloads
+2026-08-02 00:35:36,068 [ERROR] trend_hunter.downloader: yt-dlp download failed: [0;31mERROR:[0m [TikTok] 7391029384812391029: Unexpected response from webpage request; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-08-02 00:35:36,068 [ERROR] trend_hunter.workflow: [FAILED] Failed to download video https://www.tiktok.com/@techcrunch/video/7391029384812391029. Status: download_failed. Trying next candidate...
+2026-08-02 00:35:36,070 [INFO] trend_hunter.workflow: Processing candidate https://www.douyin.com/video/7319028391827391029 (Score: 73.77, Niche: AI) to meet download target...
+2026-08-02 00:35:36,070 [INFO] trend_hunter.downloader: Downloading video from: https://www.douyin.com/video/7319028391827391029 to folder: D:\Work\AFFLIATE\trend_hunter\downloads
+2026-08-02 00:35:36,543 [ERROR] trend_hunter.downloader: yt-dlp download failed: [0;31mERROR:[0m [Douyin] 7319028391827391029: Fresh cookies (not necessarily logged in) are needed
+2026-08-02 00:35:36,543 [ERROR] trend_hunter.workflow: [FAILED] Failed to download video https://www.douyin.com/video/7319028391827391029. Status: download_failed. Trying next candidate...
+2026-08-02 00:35:36,544 [INFO] trend_hunter.workflow: Processing candidate https://www.facebook.com/reel/891028391829102 (Score: 61.01, Niche: Marketing) to meet download target...
+2026-08-02 00:35:36,544 [INFO] trend_hunter.downloader: Downloading video from: https://www.facebook.com/reel/891028391829102 to folder: D:\Work\AFFLIATE\trend_hunter\downloads
+2026-08-02 00:35:37,943 [ERROR] trend_hunter.downloader: yt-dlp download failed: [0;31mERROR:[0m [facebook] 891028391829102: Cannot parse data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-08-02 00:35:37,944 [ERROR] trend_hunter.workflow: [FAILED] Failed to download video https://www.facebook.com/reel/891028391829102. Status: download_failed. Trying next candidate...
+2026-08-02 00:35:37,944 [INFO] trend_hunter.workflow: Processing candidate https://www.douyin.com/video/7321098371928371928 (Score: 57.61, Niche: Other) to meet download target...
+2026-08-02 00:35:37,944 [INFO] trend_hunter.downloader: Downloading video from: https://www.douyin.com/video/7321098371928371928 to folder: D:\Work\AFFLIATE\trend_hunter\downloads
+2026-08-02 00:35:38,546 [ERROR] trend_hunter.downloader: yt-dlp download failed: [0;31mERROR:[0m [Douyin] 7321098371928371928: Fresh cookies (not necessarily logged in) are needed
+2026-08-02 00:35:38,546 [ERROR] trend_hunter.workflow: [FAILED] Failed to download video https://www.douyin.com/video/7321098371928371928. Status: download_failed. Trying next candidate...
+2026-08-02 00:35:38,550 [INFO] trend_hunter.workflow: Saved run summary report to D:\Work\AFFLIATE\trend_hunter\outputs\summary_20260802.json
+2026-08-02 00:37:26,576 [INFO] trend_hunter.workflow: Initializing TrendHunter workflow cycle (Category: 'AI', Target Downloads: 5)...
+2026-08-02 00:37:26,577 [INFO] trend_hunter.workflow: Generating search queries for category 'AI' using local LLM...
+2026-08-02 00:37:38,662 [WARNING] trend_hunter.workflow: Failed to generate queries with Ollama: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=10.0). Falling back to default heuristics.
+2026-08-02 00:37:38,662 [INFO] trend_hunter.workflow: Target queries for this execution cycle: ['Viral AI', 'AI Trends', 'AI Hack']
+2026-08-02 00:37:38,662 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:37:38,662 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Viral AI' (max_results=20)
+2026-08-02 00:37:39,311 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Viral%20AI
+2026-08-02 00:37:47,832 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:37:47,966 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:37:47,966 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:37:47,967 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:37:47,967 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Viral AI' (max_results=20)
+2026-08-02 00:37:48,405 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Viral%20AI
+2026-08-02 00:38:03,525 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Viral%20AI", waiting until "networkidle"
+
+2026-08-02 00:38:03,525 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:38:03,526 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:38:03,526 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Viral AI' (max_results=20)
+2026-08-02 00:38:04,016 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Viral%20AI&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:38:10,827 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:38:10,827 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:38:10,827 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:38:10,827 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'AI Trends' (max_results=20)
+2026-08-02 00:38:11,298 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=AI%20Trends
+2026-08-02 00:38:19,661 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:38:19,768 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:38:19,768 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:38:19,768 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:38:19,768 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'AI Trends' (max_results=20)
+2026-08-02 00:38:20,408 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/AI%20Trends
+2026-08-02 00:38:35,503 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/AI%20Trends", waiting until "networkidle"
+
+2026-08-02 00:38:35,504 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:38:35,504 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:38:35,504 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'AI Trends' (max_results=20)
+2026-08-02 00:38:36,039 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=AI%20Trends&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:38:45,102 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:38:45,102 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:38:45,102 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:38:45,102 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'AI Hack' (max_results=20)
+2026-08-02 00:38:45,618 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=AI%20Hack
+2026-08-02 00:38:54,029 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:38:54,115 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:38:54,115 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:38:54,116 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:38:54,116 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'AI Hack' (max_results=20)
+2026-08-02 00:38:54,734 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/AI%20Hack
+2026-08-02 00:39:09,861 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/AI%20Hack", waiting until "networkidle"
+
+2026-08-02 00:39:09,862 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:39:09,862 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:39:09,862 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'AI Hack' (max_results=20)
+2026-08-02 00:39:10,490 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=AI%20Hack&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:39:17,687 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:39:17,687 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:39:17,687 [INFO] trend_hunter.workflow: Starting deduplication of 11 raw candidates...
+2026-08-02 00:39:17,689 [INFO] trend_hunter.workflow: Deduplication completed. Remaining unique candidates: 5
+2026-08-02 00:39:17,689 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@techcrunch/video/7391029384812391029
+2026-08-02 00:39:17,689 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'This new AI tool from OpenAI i...' using Ollama (qwen3:4b)
+2026-08-02 00:39:49,719 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:39:49,720 [INFO] trend_hunter.scoring: Video viral score: 76.36 (Category: AI)
+2026-08-02 00:39:49,720 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@garyvee/video/7392817392817291029
+2026-08-02 00:39:49,720 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'How to start a side hustle usi...' using Ollama (qwen3:4b)
+2026-08-02 00:40:13,609 [INFO] trend_hunter.workflow: Initializing TrendHunter workflow cycle (Category: 'AI', Target Downloads: 5)...
+2026-08-02 00:40:13,611 [INFO] trend_hunter.workflow: Generating search queries for category 'AI' using local LLM...
+2026-08-02 00:40:25,695 [WARNING] trend_hunter.workflow: Failed to generate queries with Ollama: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=10.0). Falling back to default heuristics.
+2026-08-02 00:40:25,695 [INFO] trend_hunter.workflow: Target queries for this execution cycle: ['Viral AI', 'AI Trends', 'AI Hack']
+2026-08-02 00:40:25,695 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:40:25,695 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Viral AI' (max_results=20)
+2026-08-02 00:40:26,241 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Viral%20AI
+2026-08-02 00:40:34,702 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:40:34,787 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:40:34,788 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:40:34,788 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:40:34,788 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Viral AI' (max_results=20)
+2026-08-02 00:40:35,318 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Viral%20AI
+2026-08-02 00:40:50,455 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Viral%20AI", waiting until "networkidle"
+
+2026-08-02 00:40:50,455 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:40:50,455 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:40:50,455 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Viral AI' (max_results=20)
+2026-08-02 00:40:50,889 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Viral%20AI&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:40:59,909 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:40:59,910 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:40:59,910 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:40:59,910 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'AI Trends' (max_results=20)
+2026-08-02 00:41:00,340 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=AI%20Trends
+2026-08-02 00:41:08,714 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:41:08,821 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:41:08,821 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:41:08,821 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:41:08,821 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'AI Trends' (max_results=20)
+2026-08-02 00:41:09,265 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/AI%20Trends
+2026-08-02 00:41:24,363 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/AI%20Trends", waiting until "networkidle"
+
+2026-08-02 00:41:24,363 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:41:24,363 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:41:24,363 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'AI Trends' (max_results=20)
+2026-08-02 00:41:24,822 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=AI%20Trends&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:41:33,410 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:41:33,411 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:41:33,411 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:41:33,411 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'AI Hack' (max_results=20)
+2026-08-02 00:41:33,859 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=AI%20Hack
+2026-08-02 00:41:42,418 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:41:42,515 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:41:42,515 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:41:42,515 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:41:42,515 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'AI Hack' (max_results=20)
+2026-08-02 00:41:42,950 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/AI%20Hack
+2026-08-02 00:41:58,067 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/AI%20Hack", waiting until "networkidle"
+
+2026-08-02 00:41:58,068 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:41:58,068 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:41:58,068 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'AI Hack' (max_results=20)
+2026-08-02 00:41:58,492 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=AI%20Hack&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:42:27,382 [INFO] trend_hunter.workflow: Initializing TrendHunter workflow cycle (Category: 'AI', Target Downloads: 5)...
+2026-08-02 00:42:27,383 [INFO] trend_hunter.workflow: Generating search queries for category 'AI' using local LLM...
+2026-08-02 00:42:39,445 [WARNING] trend_hunter.workflow: Failed to generate queries with Ollama: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=10.0). Falling back to default heuristics.
+2026-08-02 00:42:39,445 [INFO] trend_hunter.workflow: Target queries for this execution cycle: ['Viral AI', 'AI Trends', 'AI Hack']
+2026-08-02 00:42:39,445 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:42:39,445 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Viral AI' (max_results=20)
+2026-08-02 00:42:40,123 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Viral%20AI
+2026-08-02 00:42:48,414 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:42:48,512 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:42:48,512 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:42:48,512 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:42:48,512 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Viral AI' (max_results=20)
+2026-08-02 00:42:48,924 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Viral%20AI
+2026-08-02 00:43:03,997 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Viral%20AI", waiting until "networkidle"
+
+2026-08-02 00:43:03,998 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:43:03,998 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:43:03,998 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Viral AI' (max_results=20)
+2026-08-02 00:43:04,420 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Viral%20AI&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:43:11,237 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:43:11,237 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:43:11,238 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:43:11,238 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'AI Trends' (max_results=20)
+2026-08-02 00:43:11,624 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=AI%20Trends
+2026-08-02 00:43:19,973 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:43:20,040 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:43:20,041 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:43:20,041 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:43:20,041 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'AI Trends' (max_results=20)
+2026-08-02 00:43:20,440 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/AI%20Trends
+2026-08-02 00:43:35,537 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/AI%20Trends", waiting until "networkidle"
+
+2026-08-02 00:43:35,537 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:43:35,537 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:43:35,537 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'AI Trends' (max_results=20)
+2026-08-02 00:43:35,927 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=AI%20Trends&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:43:45,242 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:43:45,242 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:43:45,242 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:43:45,242 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'AI Hack' (max_results=20)
+2026-08-02 00:43:45,686 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=AI%20Hack
+2026-08-02 00:43:53,747 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:43:53,842 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:43:53,843 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:43:53,843 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:43:53,843 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'AI Hack' (max_results=20)
+2026-08-02 00:43:54,235 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/AI%20Hack
+2026-08-02 00:44:09,321 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/AI%20Hack", waiting until "networkidle"
+
+2026-08-02 00:44:09,321 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:44:09,321 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:44:09,321 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'AI Hack' (max_results=20)
+2026-08-02 00:44:09,719 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=AI%20Hack&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:44:15,870 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:44:15,870 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:44:15,871 [INFO] trend_hunter.workflow: Starting deduplication of 11 raw candidates...
+2026-08-02 00:44:15,873 [INFO] trend_hunter.workflow: Deduplication completed. Remaining unique candidates: 5
+2026-08-02 00:44:15,873 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@techcrunch/video/7391029384812391029
+2026-08-02 00:44:15,873 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'This new AI tool from OpenAI i...' using Ollama (qwen3:4b)
+2026-08-02 00:44:47,916 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:44:47,917 [INFO] trend_hunter.scoring: Video viral score: 76.36 (Category: AI)
+2026-08-02 00:44:47,917 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@garyvee/video/7392817392817291029
+2026-08-02 00:44:47,917 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'How to start a side hustle usi...' using Ollama (qwen3:4b)
+2026-08-02 00:45:19,958 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:45:19,958 [INFO] trend_hunter.scoring: Video viral score: 78.28 (Category: Business)
+2026-08-02 00:45:19,958 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7319028391827391029
+2026-08-02 00:45:19,958 [INFO] trend_hunter.local_llm: Analyzing metadata for video '利用AI进行视频创作，3天涨粉10万！ #AI #人工智能 ...' using Ollama (qwen3:4b)
+2026-08-02 00:45:52,023 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:45:52,023 [INFO] trend_hunter.scoring: Video viral score: 73.77 (Category: AI)
+2026-08-02 00:45:52,023 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/891028391829102
+2026-08-02 00:45:52,023 [INFO] trend_hunter.local_llm: Analyzing metadata for video '5 Secrets to double your reach...' using Ollama (qwen3:4b)
+2026-08-02 00:46:24,095 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:46:24,095 [INFO] trend_hunter.scoring: Video viral score: 61.01 (Category: Marketing)
+2026-08-02 00:46:24,095 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/782910392817291
+2026-08-02 00:46:24,095 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'Generate fully faceless channe...' using Ollama (qwen3:4b)
+2026-08-02 00:46:56,175 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:46:56,175 [INFO] trend_hunter.scoring: Video viral score: 83.04 (Category: AI)
+2026-08-02 00:46:56,175 [INFO] trend_hunter.workflow: Processing candidate https://www.facebook.com/reel/782910392817291 (Score: 83.04, Niche: AI) to meet download target...
+2026-08-02 00:46:56,176 [INFO] trend_hunter.downloader: Downloading video from: https://www.facebook.com/reel/782910392817291 to folder: D:\Work\AFFLIATE\trend_hunter\downloads using yt-dlp
+2026-08-02 00:46:56,178 [INFO] trend_hunter.downloader: Successfully converted JSON cookies D:\Work\AFFLIATE\trend_hunter\config\www.facebook.com.cookies.json to Netscape D:\Work\AFFLIATE\trend_hunter\downloads\facebook_cookies_netscape.txt
+2026-08-02 00:46:56,178 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\downloads\facebook_cookies_netscape.txt
+2026-08-02 00:46:59,289 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [facebook] 782910392817291: Cannot parse data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-08-02 00:46:59,289 [ERROR] trend_hunter.workflow: [FAILED] Failed to download video https://www.facebook.com/reel/782910392817291. Status: download_failed. Trying next candidate...
+2026-08-02 00:46:59,289 [INFO] trend_hunter.workflow: Processing candidate https://www.tiktok.com/@garyvee/video/7392817392817291029 (Score: 78.28, Niche: Business) to meet download target...
+2026-08-02 00:46:59,290 [INFO] trend_hunter.downloader: Downloading video from: https://www.tiktok.com/@garyvee/video/7392817392817291029 to folder: D:\Work\AFFLIATE\trend_hunter\downloads using yt-dlp
+2026-08-02 00:46:59,290 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\config\cookies.txt
+2026-08-02 00:46:59,994 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [TikTok] 7392817392817291029: Unexpected response from webpage request; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-08-02 00:46:59,994 [ERROR] trend_hunter.workflow: [FAILED] Failed to download video https://www.tiktok.com/@garyvee/video/7392817392817291029. Status: download_failed. Trying next candidate...
+2026-08-02 00:46:59,995 [INFO] trend_hunter.workflow: Processing candidate https://www.tiktok.com/@techcrunch/video/7391029384812391029 (Score: 76.36, Niche: AI) to meet download target...
+2026-08-02 00:46:59,995 [INFO] trend_hunter.downloader: Downloading video from: https://www.tiktok.com/@techcrunch/video/7391029384812391029 to folder: D:\Work\AFFLIATE\trend_hunter\downloads using yt-dlp
+2026-08-02 00:46:59,995 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\config\cookies.txt
+2026-08-02 00:47:02,015 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [TikTok] 7391029384812391029: Your IP address is blocked from accessing this post
+2026-08-02 00:47:02,015 [ERROR] trend_hunter.workflow: [FAILED] Failed to download video https://www.tiktok.com/@techcrunch/video/7391029384812391029. Status: download_failed. Trying next candidate...
+2026-08-02 00:47:02,016 [INFO] trend_hunter.workflow: Processing candidate https://www.douyin.com/video/7319028391827391029 (Score: 73.77, Niche: AI) to meet download target...
+2026-08-02 00:47:02,016 [INFO] trend_hunter.downloader: Attempting to download Douyin video via Douyin_TikTok_Download_API: https://www.douyin.com/video/7319028391827391029
+2026-08-02 00:47:02,017 [INFO] trend_hunter.downloader: Calling Douyin WTF API: https://api.douyin.wtf/api/hybrid/video_data?url=https://www.douyin.com/video/7319028391827391029&minimal=false
+2026-08-02 00:47:03,103 [ERROR] trend_hunter.downloader: Failed download via Douyin API: 404 Client Error: Not Found for url: https://api.douyin.wtf/api/hybrid/video_data?url=https://www.douyin.com/video/7319028391827391029&minimal=false
+2026-08-02 00:47:03,104 [WARNING] trend_hunter.downloader: Douyin API download failed, falling back to standard yt-dlp.
+2026-08-02 00:47:03,104 [INFO] trend_hunter.downloader: Downloading video from: https://www.douyin.com/video/7319028391827391029 to folder: D:\Work\AFFLIATE\trend_hunter\downloads using yt-dlp
+2026-08-02 00:47:03,104 [INFO] trend_hunter.downloader: No cookies file applied to this download (attempting standard download).
+2026-08-02 00:47:03,504 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [Douyin] 7319028391827391029: Fresh cookies (not necessarily logged in) are needed
+2026-08-02 00:47:03,504 [ERROR] trend_hunter.workflow: [FAILED] Failed to download video https://www.douyin.com/video/7319028391827391029. Status: download_failed. Trying next candidate...
+2026-08-02 00:47:03,505 [INFO] trend_hunter.workflow: Processing candidate https://www.facebook.com/reel/891028391829102 (Score: 61.01, Niche: Marketing) to meet download target...
+2026-08-02 00:47:03,506 [INFO] trend_hunter.downloader: Downloading video from: https://www.facebook.com/reel/891028391829102 to folder: D:\Work\AFFLIATE\trend_hunter\downloads using yt-dlp
+2026-08-02 00:47:03,506 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\downloads\facebook_cookies_netscape.txt
+2026-08-02 00:47:05,818 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [facebook] 891028391829102: Cannot parse data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-08-02 00:47:05,818 [ERROR] trend_hunter.workflow: [FAILED] Failed to download video https://www.facebook.com/reel/891028391829102. Status: download_failed. Trying next candidate...
+2026-08-02 00:47:05,819 [INFO] trend_hunter.workflow: Saved run summary report to D:\Work\AFFLIATE\trend_hunter\outputs\summary_20260802.json
+2026-08-02 00:51:42,780 [INFO] trend_hunter.workflow: Initializing TrendHunter workflow cycle (Category: 'AI', Target Downloads: 5)...
+2026-08-02 00:51:42,781 [INFO] trend_hunter.workflow: Generating search queries for category 'AI' using local LLM...
+2026-08-02 00:51:54,856 [WARNING] trend_hunter.workflow: Failed to generate queries with Ollama: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=10.0). Falling back to default heuristics.
+2026-08-02 00:51:54,856 [INFO] trend_hunter.workflow: Target queries for this execution cycle: ['Viral AI', 'AI Trends', 'AI Hack']
+2026-08-02 00:51:54,856 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:51:54,857 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Viral AI' (max_results=20)
+2026-08-02 00:51:55,432 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Viral%20AI
+2026-08-02 00:52:11,564 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:52:11,656 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:52:11,657 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:52:11,657 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:52:11,657 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Viral AI' (max_results=20)
+2026-08-02 00:52:12,176 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Viral%20AI
+2026-08-02 00:52:27,270 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Viral%20AI", waiting until "networkidle"
+
+2026-08-02 00:52:27,270 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:52:27,270 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:52:27,270 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Viral AI' (max_results=20)
+2026-08-02 00:52:27,703 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Viral%20AI&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:52:34,149 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:52:34,150 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:52:34,150 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:52:34,150 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'AI Trends' (max_results=20)
+2026-08-02 00:52:34,539 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=AI%20Trends
+2026-08-02 00:52:42,889 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:52:42,958 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:52:42,958 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:52:42,959 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:52:42,959 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'AI Trends' (max_results=20)
+2026-08-02 00:52:43,353 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/AI%20Trends
+2026-08-02 00:52:58,454 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/AI%20Trends", waiting until "networkidle"
+
+2026-08-02 00:52:58,455 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:52:58,455 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:52:58,455 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'AI Trends' (max_results=20)
+2026-08-02 00:52:58,868 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=AI%20Trends&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:53:07,437 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:53:07,437 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:53:07,437 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 00:53:07,437 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'AI Hack' (max_results=20)
+2026-08-02 00:53:07,818 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=AI%20Hack
+2026-08-02 00:53:16,134 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 00:53:16,228 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 00:53:16,229 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 00:53:16,229 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 00:53:16,229 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'AI Hack' (max_results=20)
+2026-08-02 00:53:16,653 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/AI%20Hack
+2026-08-02 00:53:31,765 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/AI%20Hack", waiting until "networkidle"
+
+2026-08-02 00:53:31,765 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 00:53:31,766 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 00:53:31,766 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'AI Hack' (max_results=20)
+2026-08-02 00:53:32,228 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=AI%20Hack&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 00:53:38,801 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 00:53:38,801 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 00:53:38,801 [INFO] trend_hunter.workflow: Starting deduplication of 11 raw candidates...
+2026-08-02 00:53:38,802 [INFO] trend_hunter.workflow: Deduplication completed. Remaining unique candidates: 5
+2026-08-02 00:53:38,803 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@techcrunch/video/7391029384812391029
+2026-08-02 00:53:38,803 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'This new AI tool from OpenAI i...' using Ollama (qwen3:4b)
+2026-08-02 00:54:10,876 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:54:10,876 [INFO] trend_hunter.scoring: Video viral score: 76.36 (Category: AI)
+2026-08-02 00:54:10,877 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@garyvee/video/7392817392817291029
+2026-08-02 00:54:10,877 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'How to start a side hustle usi...' using Ollama (qwen3:4b)
+2026-08-02 00:54:42,935 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:54:42,936 [INFO] trend_hunter.scoring: Video viral score: 78.28 (Category: Business)
+2026-08-02 00:54:42,936 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7319028391827391029
+2026-08-02 00:54:42,936 [INFO] trend_hunter.local_llm: Analyzing metadata for video '利用AI进行视频创作，3天涨粉10万！ #AI #人工智能 ...' using Ollama (qwen3:4b)
+2026-08-02 00:55:15,000 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:55:15,000 [INFO] trend_hunter.scoring: Video viral score: 73.77 (Category: AI)
+2026-08-02 00:55:15,000 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/891028391829102
+2026-08-02 00:55:15,000 [INFO] trend_hunter.local_llm: Analyzing metadata for video '5 Secrets to double your reach...' using Ollama (qwen3:4b)
+2026-08-02 00:55:47,047 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:55:47,047 [INFO] trend_hunter.scoring: Video viral score: 61.01 (Category: Marketing)
+2026-08-02 00:55:47,048 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/782910392817291
+2026-08-02 00:55:47,048 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'Generate fully faceless channe...' using Ollama (qwen3:4b)
+2026-08-02 00:56:19,099 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 00:56:19,099 [INFO] trend_hunter.scoring: Video viral score: 83.04 (Category: AI)
+2026-08-02 00:56:19,100 [INFO] trend_hunter.workflow: Processing candidate https://www.facebook.com/reel/782910392817291 (Score: 83.04, Niche: AI) to meet download target...
+2026-08-02 00:56:19,100 [INFO] trend_hunter.downloader: Downloading video from: https://www.facebook.com/reel/782910392817291 to folder: D:\Work\AFFLIATE\trend_hunter\downloads using yt-dlp
+2026-08-02 00:56:19,101 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\downloads\facebook_cookies_netscape.txt
+2026-08-02 00:56:21,784 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [facebook] 782910392817291: Cannot parse data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-08-02 00:56:21,784 [ERROR] trend_hunter.workflow: [FAILED] Failed to download video https://www.facebook.com/reel/782910392817291. Status: download_failed. Trying next candidate...
+2026-08-02 00:56:21,785 [INFO] trend_hunter.workflow: Processing candidate https://www.tiktok.com/@garyvee/video/7392817392817291029 (Score: 78.28, Niche: Business) to meet download target...
+2026-08-02 00:56:21,785 [INFO] trend_hunter.downloader: Downloading video from: https://www.tiktok.com/@garyvee/video/7392817392817291029 to folder: D:\Work\AFFLIATE\trend_hunter\downloads using yt-dlp
+2026-08-02 00:56:21,786 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\config\cookies.txt
+2026-08-02 00:56:23,217 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [TikTok] 7392817392817291029: Your IP address is blocked from accessing this post
+2026-08-02 00:56:23,218 [ERROR] trend_hunter.workflow: [FAILED] Failed to download video https://www.tiktok.com/@garyvee/video/7392817392817291029. Status: download_failed. Trying next candidate...
+2026-08-02 00:56:23,218 [INFO] trend_hunter.workflow: Processing candidate https://www.tiktok.com/@techcrunch/video/7391029384812391029 (Score: 76.36, Niche: AI) to meet download target...
+2026-08-02 00:56:23,219 [INFO] trend_hunter.downloader: Downloading video from: https://www.tiktok.com/@techcrunch/video/7391029384812391029 to folder: D:\Work\AFFLIATE\trend_hunter\downloads using yt-dlp
+2026-08-02 00:56:23,219 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\config\cookies.txt
+2026-08-02 00:56:23,698 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [TikTok] 7391029384812391029: Unexpected response from webpage request; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-08-02 00:56:23,698 [ERROR] trend_hunter.workflow: [FAILED] Failed to download video https://www.tiktok.com/@techcrunch/video/7391029384812391029. Status: download_failed. Trying next candidate...
+2026-08-02 00:56:23,699 [INFO] trend_hunter.workflow: Processing candidate https://www.douyin.com/video/7319028391827391029 (Score: 73.77, Niche: AI) to meet download target...
+2026-08-02 00:56:23,699 [INFO] trend_hunter.downloader: Attempting to download Douyin video via Douyin_TikTok_Download_API: https://www.douyin.com/video/7319028391827391029
+2026-08-02 00:56:23,699 [INFO] trend_hunter.downloader: Calling Douyin WTF API: https://douyin.wtf/api/hybrid/video_data?url=https://www.douyin.com/video/7319028391827391029&minimal=false
+2026-08-02 00:56:25,943 [ERROR] trend_hunter.downloader: Failed download via Douyin API: 400 Client Error: Bad Request for url: https://douyin.wtf/api/hybrid/video_data?url=https://www.douyin.com/video/7319028391827391029&minimal=false
+2026-08-02 00:56:25,945 [WARNING] trend_hunter.downloader: Douyin API download failed, falling back to standard yt-dlp.
+2026-08-02 00:56:25,945 [INFO] trend_hunter.downloader: Downloading video from: https://www.douyin.com/video/7319028391827391029 to folder: D:\Work\AFFLIATE\trend_hunter\downloads using yt-dlp
+2026-08-02 00:56:25,945 [INFO] trend_hunter.downloader: No cookies file applied to this download (attempting standard download).
+2026-08-02 00:56:26,306 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [Douyin] 7319028391827391029: Fresh cookies (not necessarily logged in) are needed
+2026-08-02 00:56:26,306 [ERROR] trend_hunter.workflow: [FAILED] Failed to download video https://www.douyin.com/video/7319028391827391029. Status: download_failed. Trying next candidate...
+2026-08-02 00:56:26,307 [INFO] trend_hunter.workflow: Processing candidate https://www.facebook.com/reel/891028391829102 (Score: 61.01, Niche: Marketing) to meet download target...
+2026-08-02 00:56:26,307 [INFO] trend_hunter.downloader: Downloading video from: https://www.facebook.com/reel/891028391829102 to folder: D:\Work\AFFLIATE\trend_hunter\downloads using yt-dlp
+2026-08-02 00:56:26,308 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\downloads\facebook_cookies_netscape.txt
+2026-08-02 00:56:28,740 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [facebook] 891028391829102: Cannot parse data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-08-02 00:56:28,740 [ERROR] trend_hunter.workflow: [FAILED] Failed to download video https://www.facebook.com/reel/891028391829102. Status: download_failed. Trying next candidate...
+2026-08-02 00:56:28,741 [INFO] trend_hunter.workflow: Saved run summary report to D:\Work\AFFLIATE\trend_hunter\outputs\summary_20260802.json
+2026-08-02 00:58:28,170 [INFO] trend_hunter.workflow: Initializing TrendHunter workflow cycle (Category: 'AI', Target Downloads: 5)...
+2026-08-02 00:58:28,171 [INFO] trend_hunter.workflow: Generating search queries for category 'AI' using local LLM...
+2026-08-02 03:29:45,644 [WARNING] trend_hunter.workflow: Failed to generate queries with Ollama: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=10.0). Falling back to default heuristics.
+2026-08-02 03:29:45,644 [INFO] trend_hunter.workflow: Target queries for this execution cycle: ['Viral AI', 'AI Trends', 'AI Hack']
+2026-08-02 03:29:45,645 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 03:29:45,645 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Viral AI' (max_results=20)
+2026-08-02 03:29:47,280 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Viral%20AI

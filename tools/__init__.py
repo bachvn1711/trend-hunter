@@ -1,0 +1,1 @@
+# TrendHunter tools module

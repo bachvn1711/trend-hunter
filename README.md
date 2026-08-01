@@ -1,0 +1,126 @@
+# TrendHunter: Autonomous Short-Form Video Trend Researcher
+
+TrendHunter is an autonomous AI agent designed to discover, download, score, and analyze viral short-form video content across **TikTok**, **Douyin**, and **Facebook Reels**.
+
+The system utilizes a hybrid model combining deterministic mathematical metrics (views, velocity, engagement rate, comments ratio) with qualitative assessments (topic relevance, novelty) powered by a local Ollama LLM and Vision model.
+
+---
+
+## 📂 Project Structure
+
+```text
+trend_hunter/
+├── config/
+│   ├── settings.py           # API keys, download directories, scoring weights & defaults
+│   └── prompts.py            # System prompts for Ollama & Vision analysis
+├── database/
+│   ├── models.py             # Standardized Pydantic schemas
+│   └── db_manager.py         # SQLite persistence operations
+├── tools/
+│   ├── search_tiktok.py      # TikTok search scraper with retry & mock fallback
+│   ├── search_douyin.py      # Douyin search scraper with retry & mock fallback
+│   ├── search_facebook.py    # Facebook Reels search scraper with retry & mock fallback
+│   ├── downloader.py         # yt-dlp wrapper to download raw MP4s
+│   ├── transcriber.py        # Whisper STT model loader and transcription engine
+│   ├── local_llm.py          # Metadata analyzer querying local Ollama
+│   └── vision_local.py       # Keyframe extractor & Ollama Vision analyzer
+├── agent/
+│   ├── scoring.py            # Mathematical Viral Score calculator
+│   └── workflow.py           # Core orchestrator loop (dynamic category & target-driven loop)
+├── downloads/                # Raw MP4 file storage and SQLite database
+├── outputs/                  # Execution log files and JSON summary dumps
+├── main.py                   # CLI entrypoint (supports interactive and non-interactive runs)
+└── requirements.txt          # Python dependencies
+```
+
+---
+
+## ⚙️ Prerequisites
+
+1. **Python 3.10+** (Recommend using `uv` for package management).
+2. **FFmpeg** installed on your system path (required by `yt-dlp` and `whisper`).
+3. **Ollama** running locally on [http://localhost:11434](http://localhost:11434) with the following model installed:
+   ```bash
+   ollama pull qwen3:4b
+   ```
+   *(Optional)* For full vision frame analysis, pull a vision-capable model:
+   ```bash
+   ollama pull qwen2-vl
+   ```
+
+---
+
+## 🛠️ Installation & Setup
+
+1. **Create a virtual environment**:
+   ```bash
+   # Using uv (Recommended)
+   uv venv
+   
+   # Or using standard python
+   python -m venv .venv
+   ```
+
+2. **Activate the environment**:
+   - **Windows (PowerShell)**: `.venv\Scripts\Activate.ps1`
+   - **Windows (CMD)**: `.venv\Scripts\activate.bat`
+   - **Mac/Linux**: `source .venv/bin/activate`
+
+3. **Install dependencies**:
+   ```bash
+   uv pip install -r requirements.txt
+   # Or using standard pip
+   pip install -r requirements.txt
+   ```
+
+4. **Install Playwright browsers**:
+   ```bash
+   playwright install chromium
+   ```
+
+---
+
+## 🚀 Usage
+
+TrendHunter can be run in two modes: **Interactive Local AI Agent Mode** or **Direct Command Line Mode**.
+
+### 1. Interactive Local AI Agent Mode
+Run the script without flags. The AI agent will prompt you for the category/niche you want to research and the number of videos you want to download (target limits are between 5 and 8 videos):
+
+```bash
+python main.py
+```
+**Console Prompts**:
+```text
+=================================================================
+                TRENDHUNTER: LOCAL AI AGENT ENGINE               
+=================================================================
+[?] Enter the video trend category you want to find: AI
+[?] How many videos do you want to download? (5-8, default 5): 5
+```
+
+### 2. Direct Command Line Mode
+Pass the search category and target download count directly as CLI parameters:
+
+```bash
+# Research AI trends, target downloading 6 videos
+python main.py --category AI --limit 6
+
+# Search cooking trends, target downloading 5 videos using mock fallback for offline testing
+python main.py --category Cooking --limit 5 --mock-fallback true
+```
+
+---
+
+## 🔄 Dynamic Target-Driven Loop
+
+1. **Category Search Query Generation**: When you request a category (e.g. `Cooking`), the agent queries the local Ollama instance (`qwen3:4b`) to generate 3 optimized search queries. If offline, it automatically falls back to standard templates (e.g., `["Viral Cooking", "Cooking Trends", "Cooking Hack"]`).
+2. **Deduplication**: Filters duplicate videos by URL, creator + title, or captions with `>85%` similarity.
+3. **Scoring**: Calculates a Viral Score from `0` to `100` based on Views, Engagement, Comments, and LLM-analyzed Relevance/Novelty.
+4. **Target-Driven Loop Execution**:
+   - Candidates are sorted by `viral_score` in descending order.
+   - The agent processes each candidate (starting from the highest score): downloads the video, runs Whisper STT transcription, and extracts frames for local Vision LLM analysis.
+   - If a download fails, the agent marks the record as `download_failed`, updates the database, and **automatically proceeds to try the next candidate**.
+   - The cycle terminates once the target count (e.g., 5 to 8 successful downloads) is reached.
+   - Remaining candidates are stored as `metadata_only` in SQLite database to save resources.
+5. **Output**: Automatically dumps execution summary reports to `/outputs/summary_YYYYMMDD.json` and logs errors to `/outputs/errors.log`.
