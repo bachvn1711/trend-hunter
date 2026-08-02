@@ -987,3 +987,1476 @@ Call log:
 2026-08-02 03:29:45,645 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
 2026-08-02 03:29:45,645 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Viral AI' (max_results=20)
 2026-08-02 03:29:47,280 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Viral%20AI
+2026-08-02 08:03:48,740 [INFO] trend_hunter.workflow: Initializing TrendHunter workflow cycle (Category: 'decor', Target Downloads: 5)...
+2026-08-02 08:03:48,750 [INFO] trend_hunter.workflow: Generating search queries for category 'decor' using local LLM...
+2026-08-02 08:04:00,822 [WARNING] trend_hunter.workflow: Failed to generate queries with Ollama: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=10.0). Falling back to default heuristics.
+2026-08-02 08:04:00,822 [INFO] trend_hunter.workflow: Target queries for this execution cycle: ['Viral decor', 'decor Trends', 'decor Hack']
+2026-08-02 08:04:00,822 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 08:04:00,822 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Viral decor' (max_results=20)
+2026-08-02 08:04:01,411 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Viral%20decor
+2026-08-02 08:04:09,757 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 08:04:09,862 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 08:04:09,862 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 08:04:09,865 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 08:04:09,865 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Viral decor' (max_results=20)
+2026-08-02 08:04:10,272 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Viral%20decor
+2026-08-02 08:04:25,381 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Viral%20decor", waiting until "networkidle"
+
+2026-08-02 08:04:25,381 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 08:04:25,381 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 08:04:25,381 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Viral decor' (max_results=20)
+2026-08-02 08:04:25,806 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Viral%20decor&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 08:04:34,808 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 08:04:34,809 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 08:04:34,809 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 08:04:34,809 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'decor Trends' (max_results=20)
+2026-08-02 08:04:35,177 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=decor%20Trends
+2026-08-02 08:04:43,639 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 08:04:43,704 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 08:04:43,704 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 08:04:43,704 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 08:04:43,704 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'decor Trends' (max_results=20)
+2026-08-02 08:04:44,089 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/decor%20Trends
+2026-08-02 08:04:59,170 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/decor%20Trends", waiting until "networkidle"
+
+2026-08-02 08:04:59,170 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 08:04:59,170 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 08:04:59,170 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'decor Trends' (max_results=20)
+2026-08-02 08:04:59,593 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=decor%20Trends&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 08:05:08,207 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 08:05:08,207 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 08:05:08,208 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 08:05:08,208 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'decor Hack' (max_results=20)
+2026-08-02 08:05:08,604 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=decor%20Hack
+2026-08-02 08:05:16,863 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 08:05:16,929 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 08:05:16,929 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 08:05:16,929 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 08:05:16,929 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'decor Hack' (max_results=20)
+2026-08-02 08:05:17,315 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/decor%20Hack
+2026-08-02 08:05:32,410 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/decor%20Hack", waiting until "networkidle"
+
+2026-08-02 08:05:32,410 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 08:05:32,410 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 08:05:32,410 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'decor Hack' (max_results=20)
+2026-08-02 08:05:32,783 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=decor%20Hack&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 08:05:44,172 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 08:05:44,172 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 08:05:44,172 [INFO] trend_hunter.workflow: Starting deduplication of 18 raw candidates...
+2026-08-02 08:05:44,175 [INFO] trend_hunter.workflow: Deduplication completed. Remaining unique candidates: 6
+2026-08-02 08:05:44,175 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@creative_spaces_diy/video/7325603816654277918
+2026-08-02 08:05:44,175 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'Aesthetic DIY Photo Hanger Tut...' using Ollama (qwen3:4b)
+2026-08-02 08:06:16,242 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:06:16,242 [INFO] trend_hunter.scoring: Video viral score: 70.00 (Category: Decor)
+2026-08-02 08:06:16,242 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@aesthetic_nook/video/7391029384812391029
+2026-08-02 08:06:16,242 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'Transform your workspace with ...' using Ollama (qwen3:4b)
+2026-08-02 08:06:48,289 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:06:48,290 [INFO] trend_hunter.scoring: Video viral score: 71.56 (Category: Decor)
+2026-08-02 08:06:48,290 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7319028391827391029
+2026-08-02 08:06:48,290 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'Modern Home Decor Inspiration ...' using Ollama (qwen3:4b)
+2026-08-02 08:07:20,342 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:07:20,342 [INFO] trend_hunter.scoring: Video viral score: 81.05 (Category: Decor)
+2026-08-02 08:07:20,343 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7321098371928371928
+2026-08-02 08:07:20,343 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'Simple and Minimal Living Room...' using Ollama (qwen3:4b)
+2026-08-02 08:07:52,403 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:07:52,403 [INFO] trend_hunter.scoring: Video viral score: 72.55 (Category: Decor)
+2026-08-02 08:07:52,403 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/891028391829102
+2026-08-02 08:07:52,403 [INFO] trend_hunter.local_llm: Analyzing metadata for video '5 Minute DIY Wall Decor that l...' using Ollama (qwen3:4b)
+2026-08-02 08:08:24,473 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:08:24,473 [INFO] trend_hunter.scoring: Video viral score: 79.43 (Category: Decor)
+2026-08-02 08:08:24,473 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/782910392817291
+2026-08-02 08:08:24,473 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'Pinterest Inspired DIY Room De...' using Ollama (qwen3:4b)
+2026-08-02 08:08:56,545 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:08:56,545 [INFO] trend_hunter.scoring: Video viral score: 73.50 (Category: Decor)
+2026-08-02 08:08:56,545 [INFO] trend_hunter.workflow: Processing candidate https://www.douyin.com/video/7319028391827391029 (Score: 81.05, Niche: Decor) to meet download target...
+2026-08-02 08:08:56,546 [INFO] trend_hunter.downloader: Attempting to download Douyin video via Douyin_TikTok_Download_API: https://www.douyin.com/video/7319028391827391029
+2026-08-02 08:08:56,546 [INFO] trend_hunter.downloader: Calling Douyin WTF API: https://douyin.wtf/api/hybrid/video_data?url=https://www.douyin.com/video/7319028391827391029&minimal=false
+2026-08-02 08:08:58,622 [ERROR] trend_hunter.downloader: Failed download via Douyin API: 400 Client Error: Bad Request for url: https://douyin.wtf/api/hybrid/video_data?url=https://www.douyin.com/video/7319028391827391029&minimal=false
+2026-08-02 08:08:58,623 [WARNING] trend_hunter.downloader: Douyin API download failed, falling back to standard yt-dlp.
+2026-08-02 08:08:58,623 [INFO] trend_hunter.downloader: Downloading video from: https://www.douyin.com/video/7319028391827391029 to folder: D:\Work\AFFLIATE\trend_hunter\downloads using yt-dlp
+2026-08-02 08:08:58,623 [INFO] trend_hunter.downloader: No cookies file applied to this download (attempting standard download).
+2026-08-02 08:08:58,680 [ERROR] trend_hunter.downloader: yt-dlp download failed: 
+2026-08-02 08:08:58,680 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for jBcz-GK17K4...
+2026-08-02 08:08:58,980 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\jBcz-GK17K4.mp4
+2026-08-02 08:08:58,982 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\jBcz-GK17K4.mp4 using Whisper model: base
+2026-08-02 08:08:58,982 [INFO] trend_hunter.transcriber: Detected mock video ID 'jBcz-GK17K4'. Returning pre-defined transcript.
+2026-08-02 08:08:58,982 [INFO] trend_hunter.vision_local: Performing vision analysis on video: D:\Work\AFFLIATE\trend_hunter\downloads\jBcz-GK17K4.mp4
+2026-08-02 08:08:58,982 [INFO] trend_hunter.vision_local: Detected mock video ID 'jBcz-GK17K4'. Returning pre-defined vision analysis.
+2026-08-02 08:08:58,987 [INFO] trend_hunter.workflow: [SUCCESS] Downloaded and fully processed video #1/5: https://www.douyin.com/video/7319028391827391029
+2026-08-02 08:08:58,987 [INFO] trend_hunter.workflow: Processing candidate https://www.facebook.com/reel/891028391829102 (Score: 79.43, Niche: Decor) to meet download target...
+2026-08-02 08:08:58,988 [INFO] trend_hunter.downloader: Downloading video from: https://www.facebook.com/reel/891028391829102 to folder: D:\Work\AFFLIATE\trend_hunter\downloads using yt-dlp
+2026-08-02 08:08:58,988 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\downloads\facebook_cookies_netscape.txt
+2026-08-02 08:08:58,989 [ERROR] trend_hunter.downloader: yt-dlp download failed: 
+2026-08-02 08:08:58,989 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for ZnAQSKN8rb0...
+2026-08-02 08:08:59,245 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\ZnAQSKN8rb0.mp4
+2026-08-02 08:08:59,247 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\ZnAQSKN8rb0.mp4 using Whisper model: base
+2026-08-02 08:08:59,247 [INFO] trend_hunter.transcriber: Detected mock video ID 'ZnAQSKN8rb0'. Returning pre-defined transcript.
+2026-08-02 08:08:59,248 [INFO] trend_hunter.vision_local: Performing vision analysis on video: D:\Work\AFFLIATE\trend_hunter\downloads\ZnAQSKN8rb0.mp4
+2026-08-02 08:08:59,248 [INFO] trend_hunter.vision_local: Detected mock video ID 'ZnAQSKN8rb0'. Returning pre-defined vision analysis.
+2026-08-02 08:08:59,251 [INFO] trend_hunter.workflow: [SUCCESS] Downloaded and fully processed video #2/5: https://www.facebook.com/reel/891028391829102
+2026-08-02 08:08:59,251 [INFO] trend_hunter.workflow: Processing candidate https://www.facebook.com/reel/782910392817291 (Score: 73.5, Niche: Decor) to meet download target...
+2026-08-02 08:08:59,251 [INFO] trend_hunter.downloader: Downloading video from: https://www.facebook.com/reel/782910392817291 to folder: D:\Work\AFFLIATE\trend_hunter\downloads using yt-dlp
+2026-08-02 08:08:59,251 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\downloads\facebook_cookies_netscape.txt
+2026-08-02 08:08:59,253 [ERROR] trend_hunter.downloader: yt-dlp download failed: 
+2026-08-02 08:08:59,253 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for YpdouTJX2gI...
+2026-08-02 08:08:59,526 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\YpdouTJX2gI.mp4
+2026-08-02 08:08:59,526 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\YpdouTJX2gI.mp4 using Whisper model: base
+2026-08-02 08:08:59,526 [INFO] trend_hunter.transcriber: Detected mock video ID 'YpdouTJX2gI'. Returning pre-defined transcript.
+2026-08-02 08:08:59,526 [INFO] trend_hunter.vision_local: Performing vision analysis on video: D:\Work\AFFLIATE\trend_hunter\downloads\YpdouTJX2gI.mp4
+2026-08-02 08:08:59,526 [INFO] trend_hunter.vision_local: Detected mock video ID 'YpdouTJX2gI'. Returning pre-defined vision analysis.
+2026-08-02 08:08:59,571 [INFO] trend_hunter.workflow: [SUCCESS] Downloaded and fully processed video #3/5: https://www.facebook.com/reel/782910392817291
+2026-08-02 08:08:59,571 [INFO] trend_hunter.workflow: Processing candidate https://www.douyin.com/video/7321098371928371928 (Score: 72.55, Niche: Decor) to meet download target...
+2026-08-02 08:08:59,571 [INFO] trend_hunter.downloader: Attempting to download Douyin video via Douyin_TikTok_Download_API: https://www.douyin.com/video/7321098371928371928
+2026-08-02 08:08:59,571 [INFO] trend_hunter.downloader: Calling Douyin WTF API: https://douyin.wtf/api/hybrid/video_data?url=https://www.douyin.com/video/7321098371928371928&minimal=false
+2026-08-02 08:09:01,578 [ERROR] trend_hunter.downloader: Failed download via Douyin API: 400 Client Error: Bad Request for url: https://douyin.wtf/api/hybrid/video_data?url=https://www.douyin.com/video/7321098371928371928&minimal=false
+2026-08-02 08:09:01,580 [WARNING] trend_hunter.downloader: Douyin API download failed, falling back to standard yt-dlp.
+2026-08-02 08:09:01,580 [INFO] trend_hunter.downloader: Downloading video from: https://www.douyin.com/video/7321098371928371928 to folder: D:\Work\AFFLIATE\trend_hunter\downloads using yt-dlp
+2026-08-02 08:09:01,580 [INFO] trend_hunter.downloader: No cookies file applied to this download (attempting standard download).
+2026-08-02 08:09:01,581 [ERROR] trend_hunter.downloader: yt-dlp download failed: 
+2026-08-02 08:09:01,581 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for S87m9q0LPoM...
+2026-08-02 08:09:01,834 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\S87m9q0LPoM.mp4
+2026-08-02 08:09:01,835 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\S87m9q0LPoM.mp4 using Whisper model: base
+2026-08-02 08:09:01,835 [INFO] trend_hunter.transcriber: Detected mock video ID 'S87m9q0LPoM'. Returning pre-defined transcript.
+2026-08-02 08:09:01,835 [INFO] trend_hunter.vision_local: Performing vision analysis on video: D:\Work\AFFLIATE\trend_hunter\downloads\S87m9q0LPoM.mp4
+2026-08-02 08:09:01,835 [INFO] trend_hunter.vision_local: Detected mock video ID 'S87m9q0LPoM'. Returning pre-defined vision analysis.
+2026-08-02 08:09:01,877 [INFO] trend_hunter.workflow: [SUCCESS] Downloaded and fully processed video #4/5: https://www.douyin.com/video/7321098371928371928
+2026-08-02 08:09:01,878 [INFO] trend_hunter.workflow: Processing candidate https://www.tiktok.com/@aesthetic_nook/video/7391029384812391029 (Score: 71.56, Niche: Decor) to meet download target...
+2026-08-02 08:09:01,878 [INFO] trend_hunter.downloader: Downloading video from: https://www.tiktok.com/@aesthetic_nook/video/7391029384812391029 to folder: D:\Work\AFFLIATE\trend_hunter\downloads using yt-dlp
+2026-08-02 08:09:01,878 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\config\cookies.txt
+2026-08-02 08:09:01,880 [ERROR] trend_hunter.downloader: yt-dlp download failed: 
+2026-08-02 08:09:01,880 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for 1j6TuCePuIw...
+2026-08-02 08:09:02,140 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\1j6TuCePuIw.mp4
+2026-08-02 08:09:02,141 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\1j6TuCePuIw.mp4 using Whisper model: base
+2026-08-02 08:09:02,142 [INFO] trend_hunter.transcriber: Detected mock video ID '1j6TuCePuIw'. Returning pre-defined transcript.
+2026-08-02 08:09:02,142 [INFO] trend_hunter.vision_local: Performing vision analysis on video: D:\Work\AFFLIATE\trend_hunter\downloads\1j6TuCePuIw.mp4
+2026-08-02 08:09:02,142 [INFO] trend_hunter.vision_local: Detected mock video ID '1j6TuCePuIw'. Returning pre-defined vision analysis.
+2026-08-02 08:09:02,187 [INFO] trend_hunter.workflow: [SUCCESS] Downloaded and fully processed video #5/5: https://www.tiktok.com/@aesthetic_nook/video/7391029384812391029
+2026-08-02 08:09:02,187 [INFO] trend_hunter.workflow: Target of 5 downloads reached. Video https://www.tiktok.com/@creative_spaces_diy/video/7325603816654277918 (Score: 70.0) saved as metadata-only.
+2026-08-02 08:09:02,191 [INFO] trend_hunter.workflow: Saved run summary report to D:\Work\AFFLIATE\trend_hunter\outputs\summary_20260802.json
+2026-08-02 08:24:53,113 [INFO] trend_hunter.workflow: Initializing TrendHunter workflow cycle (Category: 'Tech', Target Downloads: 5)...
+2026-08-02 08:24:53,114 [INFO] trend_hunter.workflow: Generating search queries for category 'Tech' using local LLM...
+2026-08-02 08:25:05,189 [WARNING] trend_hunter.workflow: Failed to generate queries with Ollama: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=10.0). Falling back to default heuristics.
+2026-08-02 08:25:05,189 [INFO] trend_hunter.workflow: Target queries for this execution cycle: ['Viral Tech', 'Tech Trends', 'Tech Hack']
+2026-08-02 08:25:05,189 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 08:25:05,190 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Viral Tech' (max_results=20)
+2026-08-02 08:25:05,837 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Viral%20Tech
+2026-08-02 08:25:21,720 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 08:25:21,788 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 08:25:21,789 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 08:25:21,793 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 08:25:21,794 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Viral Tech' (max_results=20)
+2026-08-02 08:25:22,188 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Viral%20Tech
+2026-08-02 08:25:37,284 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Viral%20Tech", waiting until "networkidle"
+
+2026-08-02 08:25:37,285 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 08:25:37,285 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 08:25:37,285 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Viral Tech' (max_results=20)
+2026-08-02 08:25:37,684 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Viral%20Tech&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 08:25:46,574 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 08:25:46,574 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 08:25:46,574 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 08:25:46,574 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Tech Trends' (max_results=20)
+2026-08-02 08:25:46,973 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Tech%20Trends
+2026-08-02 08:25:55,454 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 08:25:55,583 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 08:25:55,583 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 08:25:55,584 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 08:25:55,584 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Tech Trends' (max_results=20)
+2026-08-02 08:25:55,961 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Tech%20Trends
+2026-08-02 08:26:11,027 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Tech%20Trends", waiting until "networkidle"
+
+2026-08-02 08:26:11,028 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 08:26:11,028 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 08:26:11,028 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Tech Trends' (max_results=20)
+2026-08-02 08:26:11,439 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Tech%20Trends&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 08:26:21,802 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 08:26:21,802 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 08:26:21,803 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 08:26:21,803 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Tech Hack' (max_results=20)
+2026-08-02 08:26:22,180 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Tech%20Hack
+2026-08-02 08:26:30,568 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 08:26:30,637 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 08:26:30,637 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 08:26:30,637 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 08:26:30,637 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Tech Hack' (max_results=20)
+2026-08-02 08:26:31,024 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Tech%20Hack
+2026-08-02 08:26:46,116 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Tech%20Hack", waiting until "networkidle"
+
+2026-08-02 08:26:46,116 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 08:26:46,116 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 08:26:46,116 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Tech Hack' (max_results=20)
+2026-08-02 08:26:46,538 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Tech%20Hack&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 08:26:56,818 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 08:26:56,819 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 08:26:56,819 [INFO] trend_hunter.workflow: Starting deduplication of 18 raw candidates...
+2026-08-02 08:26:56,820 [INFO] trend_hunter.workflow: Deduplication completed. Remaining unique candidates: 6
+2026-08-02 08:26:56,820 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@tech_unboxed/video/7399000000000000001
+2026-08-02 08:26:56,820 [INFO] trend_hunter.local_llm: Analyzing metadata for video '3 Mind-Blowing Gadgets Under $...' using Ollama (qwen3:4b)
+2026-08-02 08:27:28,874 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:27:28,874 [INFO] trend_hunter.scoring: Video viral score: 72.33 (Category: Technology)
+2026-08-02 08:27:28,875 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@future_tech/video/7399000000000000002
+2026-08-02 08:27:28,875 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'This new AI translation earbud...' using Ollama (qwen3:4b)
+2026-08-02 08:28:00,941 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:28:00,941 [INFO] trend_hunter.scoring: Video viral score: 75.52 (Category: AI)
+2026-08-02 08:28:00,941 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7399000000000000005
+2026-08-02 08:28:00,941 [INFO] trend_hunter.local_llm: Analyzing metadata for video '2026年最好玩的五款数码黑科技产品推荐！ #数码 #黑科技...' using Ollama (qwen3:4b)
+2026-08-02 08:28:33,001 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:28:33,001 [INFO] trend_hunter.scoring: Video viral score: 65.47 (Category: Other)
+2026-08-02 08:28:33,002 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7399000000000000006
+2026-08-02 08:28:33,002 [INFO] trend_hunter.local_llm: Analyzing metadata for video '未来智能家居长什么样？这套全屋智能体验太爽了！ #智能家居 ...' using Ollama (qwen3:4b)
+2026-08-02 08:29:05,068 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:29:05,068 [INFO] trend_hunter.scoring: Video viral score: 58.61 (Category: Other)
+2026-08-02 08:29:05,068 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/8999000000000000003
+2026-08-02 08:29:05,068 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'The ultimate minimalist desk s...' using Ollama (qwen3:4b)
+2026-08-02 08:29:37,130 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:29:37,130 [INFO] trend_hunter.scoring: Video viral score: 70.63 (Category: Decor)
+2026-08-02 08:29:37,130 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/7999000000000000004
+2026-08-02 08:29:37,130 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'Is this $15 smart mug a gimmic...' using Ollama (qwen3:4b)
+2026-08-02 08:30:09,202 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:30:09,203 [INFO] trend_hunter.scoring: Video viral score: 82.04 (Category: Technology)
+2026-08-02 08:30:09,203 [INFO] trend_hunter.workflow: Processing candidate https://www.facebook.com/reel/7999000000000000004 (Score: 82.04, Niche: Technology) to meet download target...
+2026-08-02 08:30:09,204 [INFO] trend_hunter.downloader: Downloading video from: https://www.facebook.com/reel/7999000000000000004 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 08:30:09,242 [INFO] trend_hunter.downloader: Successfully converted JSON cookies D:\Work\AFFLIATE\trend_hunter\config\www.facebook.com.cookies.json to Netscape D:\Work\AFFLIATE\trend_hunter\downloads\video\facebook_cookies_netscape.txt
+2026-08-02 08:30:09,243 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\downloads\video\facebook_cookies_netscape.txt
+2026-08-02 08:30:09,291 [ERROR] trend_hunter.downloader: yt-dlp download failed: 
+2026-08-02 08:30:09,292 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for 7999000000000000004...
+2026-08-02 08:30:09,801 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\video\7999000000000000004.mp4
+2026-08-02 08:30:09,804 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7999000000000000004.mp4 using Whisper model: base
+2026-08-02 08:30:09,805 [INFO] trend_hunter.transcriber: Detected mock video ID '7999000000000000004'. Returning pre-defined transcript.
+2026-08-02 08:30:09,805 [INFO] trend_hunter.vision_local: Performing vision analysis on video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7999000000000000004.mp4
+2026-08-02 08:30:09,805 [INFO] trend_hunter.vision_local: Detected mock video ID '7999000000000000004'. Returning pre-defined vision analysis.
+2026-08-02 08:30:09,810 [INFO] trend_hunter.workflow: [SUCCESS] Downloaded and fully processed video #1/5: https://www.facebook.com/reel/7999000000000000004
+2026-08-02 08:30:09,810 [INFO] trend_hunter.workflow: Processing candidate https://www.tiktok.com/@future_tech/video/7399000000000000002 (Score: 75.52, Niche: AI) to meet download target...
+2026-08-02 08:30:09,811 [INFO] trend_hunter.downloader: Downloading video from: https://www.tiktok.com/@future_tech/video/7399000000000000002 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 08:30:09,811 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\config\cookies.txt
+2026-08-02 08:30:09,815 [ERROR] trend_hunter.downloader: yt-dlp download failed: 
+2026-08-02 08:30:09,815 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for 7399000000000000002...
+2026-08-02 08:30:10,423 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000002.mp4
+2026-08-02 08:30:10,425 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000002.mp4 using Whisper model: base
+2026-08-02 08:30:10,425 [INFO] trend_hunter.transcriber: Detected mock video ID '7399000000000000002'. Returning pre-defined transcript.
+2026-08-02 08:30:10,425 [INFO] trend_hunter.vision_local: Performing vision analysis on video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000002.mp4
+2026-08-02 08:30:10,425 [INFO] trend_hunter.vision_local: Detected mock video ID '7399000000000000002'. Returning pre-defined vision analysis.
+2026-08-02 08:30:10,428 [INFO] trend_hunter.workflow: [SUCCESS] Downloaded and fully processed video #2/5: https://www.tiktok.com/@future_tech/video/7399000000000000002
+2026-08-02 08:30:10,428 [INFO] trend_hunter.workflow: Processing candidate https://www.tiktok.com/@tech_unboxed/video/7399000000000000001 (Score: 72.33, Niche: Technology) to meet download target...
+2026-08-02 08:30:10,429 [INFO] trend_hunter.downloader: Downloading video from: https://www.tiktok.com/@tech_unboxed/video/7399000000000000001 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 08:30:10,429 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\config\cookies.txt
+2026-08-02 08:30:10,430 [ERROR] trend_hunter.downloader: yt-dlp download failed: 
+2026-08-02 08:30:10,431 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for 7399000000000000001...
+2026-08-02 08:30:10,809 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000001.mp4
+2026-08-02 08:30:10,811 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000001.mp4 using Whisper model: base
+2026-08-02 08:30:10,811 [INFO] trend_hunter.transcriber: Detected mock video ID '7399000000000000001'. Returning pre-defined transcript.
+2026-08-02 08:30:10,811 [INFO] trend_hunter.vision_local: Performing vision analysis on video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000001.mp4
+2026-08-02 08:30:10,811 [INFO] trend_hunter.vision_local: Detected mock video ID '7399000000000000001'. Returning pre-defined vision analysis.
+2026-08-02 08:30:10,815 [INFO] trend_hunter.workflow: [SUCCESS] Downloaded and fully processed video #3/5: https://www.tiktok.com/@tech_unboxed/video/7399000000000000001
+2026-08-02 08:30:10,815 [INFO] trend_hunter.workflow: Processing candidate https://www.facebook.com/reel/8999000000000000003 (Score: 70.63, Niche: Decor) to meet download target...
+2026-08-02 08:30:10,816 [INFO] trend_hunter.downloader: Downloading video from: https://www.facebook.com/reel/8999000000000000003 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 08:30:10,816 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\downloads\video\facebook_cookies_netscape.txt
+2026-08-02 08:30:10,818 [ERROR] trend_hunter.downloader: yt-dlp download failed: 
+2026-08-02 08:30:10,818 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for 8999000000000000003...
+2026-08-02 08:30:11,281 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\video\8999000000000000003.mp4
+2026-08-02 08:30:11,283 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\video\8999000000000000003.mp4 using Whisper model: base
+2026-08-02 08:30:11,283 [INFO] trend_hunter.transcriber: Detected mock video ID '8999000000000000003'. Returning pre-defined transcript.
+2026-08-02 08:30:11,283 [INFO] trend_hunter.vision_local: Performing vision analysis on video: D:\Work\AFFLIATE\trend_hunter\downloads\video\8999000000000000003.mp4
+2026-08-02 08:30:11,283 [INFO] trend_hunter.vision_local: Detected mock video ID '8999000000000000003'. Returning pre-defined vision analysis.
+2026-08-02 08:30:11,287 [INFO] trend_hunter.workflow: [SUCCESS] Downloaded and fully processed video #4/5: https://www.facebook.com/reel/8999000000000000003
+2026-08-02 08:30:11,287 [INFO] trend_hunter.workflow: Processing candidate https://www.douyin.com/video/7399000000000000005 (Score: 65.47, Niche: Other) to meet download target...
+2026-08-02 08:30:11,287 [INFO] trend_hunter.downloader: Attempting to download Douyin video via Douyin_TikTok_Download_API: https://www.douyin.com/video/7399000000000000005
+2026-08-02 08:30:11,288 [INFO] trend_hunter.downloader: Calling Douyin WTF API: https://douyin.wtf/api/hybrid/video_data?url=https://www.douyin.com/video/7399000000000000005&minimal=false
+2026-08-02 08:30:13,390 [ERROR] trend_hunter.downloader: Failed download via Douyin API: 400 Client Error: Bad Request for url: https://douyin.wtf/api/hybrid/video_data?url=https://www.douyin.com/video/7399000000000000005&minimal=false
+2026-08-02 08:30:13,392 [WARNING] trend_hunter.downloader: Douyin API download failed, falling back to standard yt-dlp.
+2026-08-02 08:30:13,392 [INFO] trend_hunter.downloader: Downloading video from: https://www.douyin.com/video/7399000000000000005 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 08:30:13,392 [INFO] trend_hunter.downloader: No cookies file applied to this download (attempting standard download).
+2026-08-02 08:30:13,393 [ERROR] trend_hunter.downloader: yt-dlp download failed: 
+2026-08-02 08:30:13,393 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for 7399000000000000005...
+2026-08-02 08:30:13,639 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000005.mp4
+2026-08-02 08:30:13,646 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000005.mp4 using Whisper model: base
+2026-08-02 08:30:13,646 [INFO] trend_hunter.transcriber: Detected mock video ID '7399000000000000005'. Returning pre-defined transcript.
+2026-08-02 08:30:13,646 [INFO] trend_hunter.vision_local: Performing vision analysis on video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000005.mp4
+2026-08-02 08:30:13,646 [INFO] trend_hunter.vision_local: Detected mock video ID '7399000000000000005'. Returning pre-defined vision analysis.
+2026-08-02 08:30:13,649 [INFO] trend_hunter.workflow: [SUCCESS] Downloaded and fully processed video #5/5: https://www.douyin.com/video/7399000000000000005
+2026-08-02 08:30:13,649 [INFO] trend_hunter.workflow: Target of 5 downloads reached. Video https://www.douyin.com/video/7399000000000000006 (Score: 58.61) saved as metadata-only.
+2026-08-02 08:30:13,652 [INFO] trend_hunter.workflow: Saved run summary report to D:\Work\AFFLIATE\trend_hunter\outputs\summary_20260802.json
+2026-08-02 08:31:30,429 [INFO] trend_hunter.workflow: Initializing TrendHunter workflow cycle (Category: 'Tech', Target Downloads: 5)...
+2026-08-02 08:31:30,430 [INFO] trend_hunter.workflow: Generating search queries for category 'Tech' using local LLM...
+2026-08-02 08:31:42,503 [WARNING] trend_hunter.workflow: Failed to generate queries with Ollama: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=10.0). Falling back to default heuristics.
+2026-08-02 08:31:42,503 [INFO] trend_hunter.workflow: Target queries for this execution cycle: ['Viral Tech', 'Tech Trends', 'Tech Hack']
+2026-08-02 08:31:42,503 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 08:31:42,503 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Viral Tech' (max_results=20)
+2026-08-02 08:31:43,049 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Viral%20Tech
+2026-08-02 08:31:51,525 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 08:31:51,594 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 08:31:51,595 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 08:31:51,596 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 08:31:51,596 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Viral Tech' (max_results=20)
+2026-08-02 08:31:52,047 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Viral%20Tech
+2026-08-02 08:32:07,123 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Viral%20Tech", waiting until "networkidle"
+
+2026-08-02 08:32:07,123 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 08:32:07,123 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 08:32:07,123 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Viral Tech' (max_results=20)
+2026-08-02 08:32:07,597 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Viral%20Tech&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 08:32:16,814 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 08:32:16,815 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 08:32:16,815 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 08:32:16,815 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Tech Trends' (max_results=20)
+2026-08-02 08:32:17,230 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Tech%20Trends
+2026-08-02 08:32:25,540 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 08:32:25,614 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 08:32:25,614 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 08:32:25,614 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 08:32:25,614 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Tech Trends' (max_results=20)
+2026-08-02 08:32:26,017 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Tech%20Trends
+2026-08-02 08:32:41,097 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Tech%20Trends", waiting until "networkidle"
+
+2026-08-02 08:32:41,098 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 08:32:41,098 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 08:32:41,098 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Tech Trends' (max_results=20)
+2026-08-02 08:32:41,554 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Tech%20Trends&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 08:32:51,061 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 08:32:51,061 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 08:32:51,061 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 08:32:51,061 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Tech Hack' (max_results=20)
+2026-08-02 08:32:51,527 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Tech%20Hack
+2026-08-02 08:32:59,989 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 08:33:00,096 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 08:33:00,096 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 08:33:00,096 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 08:33:00,096 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Tech Hack' (max_results=20)
+2026-08-02 08:33:00,588 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Tech%20Hack
+2026-08-02 08:33:15,663 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Tech%20Hack", waiting until "networkidle"
+
+2026-08-02 08:33:15,664 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 08:33:15,664 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 08:33:15,664 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Tech Hack' (max_results=20)
+2026-08-02 08:33:16,129 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Tech%20Hack&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 08:33:25,350 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 08:33:25,350 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 08:33:25,350 [INFO] trend_hunter.workflow: Starting deduplication of 18 raw candidates...
+2026-08-02 08:33:25,352 [INFO] trend_hunter.workflow: Deduplication completed. Remaining unique candidates: 6
+2026-08-02 08:33:25,352 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@tech_unboxed/video/7399000000000000001
+2026-08-02 08:33:25,352 [INFO] trend_hunter.local_llm: Analyzing metadata for video '3 Mind-Blowing Gadgets Under $...' using Ollama (qwen3:4b)
+2026-08-02 08:33:57,407 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:33:57,407 [INFO] trend_hunter.scoring: Video viral score: 73.83 (Category: Technology)
+2026-08-02 08:33:57,407 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@future_tech/video/7399000000000000002
+2026-08-02 08:33:57,407 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'This new AI translation earbud...' using Ollama (qwen3:4b)
+2026-08-02 08:34:29,446 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:34:29,446 [INFO] trend_hunter.scoring: Video viral score: 76.02 (Category: Technology)
+2026-08-02 08:34:29,447 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7399000000000000005
+2026-08-02 08:34:29,447 [INFO] trend_hunter.local_llm: Analyzing metadata for video '2026年最好玩的五款数码黑科技产品推荐！ #数码 #黑科技...' using Ollama (qwen3:4b)
+2026-08-02 08:35:01,517 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:35:01,518 [INFO] trend_hunter.scoring: Video viral score: 71.97 (Category: Technology)
+2026-08-02 08:35:01,518 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7399000000000000006
+2026-08-02 08:35:01,518 [INFO] trend_hunter.local_llm: Analyzing metadata for video '未来智能家居长什么样？这套全屋智能体验太爽了！ #智能家居 ...' using Ollama (qwen3:4b)
+2026-08-02 08:35:33,568 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:35:33,568 [INFO] trend_hunter.scoring: Video viral score: 65.11 (Category: Technology)
+2026-08-02 08:35:33,569 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/8999000000000000003
+2026-08-02 08:35:33,569 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'The ultimate minimalist desk s...' using Ollama (qwen3:4b)
+2026-08-02 08:36:05,646 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:36:05,646 [INFO] trend_hunter.scoring: Video viral score: 70.63 (Category: Technology)
+2026-08-02 08:36:05,647 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/7999000000000000004
+2026-08-02 08:36:05,647 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'Is this $15 smart mug a gimmic...' using Ollama (qwen3:4b)
+2026-08-02 08:36:37,715 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:36:37,715 [INFO] trend_hunter.scoring: Video viral score: 83.54 (Category: Technology)
+2026-08-02 08:36:37,716 [INFO] trend_hunter.workflow: Processing candidate https://www.facebook.com/reel/7999000000000000004 (Score: 83.54, Niche: Technology) to meet download target...
+2026-08-02 08:36:37,717 [INFO] trend_hunter.downloader: Downloading video from: https://www.facebook.com/reel/7999000000000000004 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 08:36:37,718 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\downloads\video\facebook_cookies_netscape.txt
+2026-08-02 08:36:37,757 [ERROR] trend_hunter.downloader: yt-dlp download failed: 
+2026-08-02 08:36:37,757 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for 7999000000000000004...
+2026-08-02 08:36:38,210 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\video\7999000000000000004.mp4
+2026-08-02 08:36:38,212 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7999000000000000004.mp4 using Whisper model: base
+2026-08-02 08:36:38,212 [INFO] trend_hunter.transcriber: Detected mock video ID '7999000000000000004'. Returning pre-defined transcript.
+2026-08-02 08:36:38,212 [INFO] trend_hunter.vision_local: Performing vision analysis on video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7999000000000000004.mp4
+2026-08-02 08:36:38,213 [INFO] trend_hunter.vision_local: Detected mock video ID '7999000000000000004'. Returning pre-defined vision analysis.
+2026-08-02 08:36:38,224 [INFO] trend_hunter.workflow: [SUCCESS] Downloaded and fully processed video #1/5: https://www.facebook.com/reel/7999000000000000004
+2026-08-02 08:36:38,224 [INFO] trend_hunter.workflow: Processing candidate https://www.tiktok.com/@future_tech/video/7399000000000000002 (Score: 76.02, Niche: Technology) to meet download target...
+2026-08-02 08:36:38,225 [INFO] trend_hunter.downloader: Downloading video from: https://www.tiktok.com/@future_tech/video/7399000000000000002 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 08:36:38,225 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\config\cookies.txt
+2026-08-02 08:36:38,227 [ERROR] trend_hunter.downloader: yt-dlp download failed: 
+2026-08-02 08:36:38,227 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for 7399000000000000002...
+2026-08-02 08:36:38,618 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000002.mp4
+2026-08-02 08:36:38,621 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000002.mp4 using Whisper model: base
+2026-08-02 08:36:38,621 [INFO] trend_hunter.transcriber: Detected mock video ID '7399000000000000002'. Returning pre-defined transcript.
+2026-08-02 08:36:38,621 [INFO] trend_hunter.vision_local: Performing vision analysis on video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000002.mp4
+2026-08-02 08:36:38,621 [INFO] trend_hunter.vision_local: Detected mock video ID '7399000000000000002'. Returning pre-defined vision analysis.
+2026-08-02 08:36:38,661 [INFO] trend_hunter.workflow: [SUCCESS] Downloaded and fully processed video #2/5: https://www.tiktok.com/@future_tech/video/7399000000000000002
+2026-08-02 08:36:38,661 [INFO] trend_hunter.workflow: Processing candidate https://www.tiktok.com/@tech_unboxed/video/7399000000000000001 (Score: 73.83, Niche: Technology) to meet download target...
+2026-08-02 08:36:38,663 [INFO] trend_hunter.downloader: Downloading video from: https://www.tiktok.com/@tech_unboxed/video/7399000000000000001 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 08:36:38,663 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\config\cookies.txt
+2026-08-02 08:36:38,665 [ERROR] trend_hunter.downloader: yt-dlp download failed: 
+2026-08-02 08:36:38,665 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for 7399000000000000001...
+2026-08-02 08:36:39,096 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000001.mp4
+2026-08-02 08:36:39,098 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000001.mp4 using Whisper model: base
+2026-08-02 08:36:39,098 [INFO] trend_hunter.transcriber: Detected mock video ID '7399000000000000001'. Returning pre-defined transcript.
+2026-08-02 08:36:39,098 [INFO] trend_hunter.vision_local: Performing vision analysis on video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000001.mp4
+2026-08-02 08:36:39,099 [INFO] trend_hunter.vision_local: Detected mock video ID '7399000000000000001'. Returning pre-defined vision analysis.
+2026-08-02 08:36:39,141 [INFO] trend_hunter.workflow: [SUCCESS] Downloaded and fully processed video #3/5: https://www.tiktok.com/@tech_unboxed/video/7399000000000000001
+2026-08-02 08:36:39,141 [INFO] trend_hunter.workflow: Processing candidate https://www.douyin.com/video/7399000000000000005 (Score: 71.97, Niche: Technology) to meet download target...
+2026-08-02 08:36:39,142 [INFO] trend_hunter.downloader: Attempting to download Douyin video via Douyin_TikTok_Download_API: https://www.douyin.com/video/7399000000000000005
+2026-08-02 08:36:39,143 [INFO] trend_hunter.downloader: Calling Douyin WTF API: https://douyin.wtf/api/hybrid/video_data?url=https://www.douyin.com/video/7399000000000000005&minimal=false
+2026-08-02 08:36:41,369 [ERROR] trend_hunter.downloader: Failed download via Douyin API: 400 Client Error: Bad Request for url: https://douyin.wtf/api/hybrid/video_data?url=https://www.douyin.com/video/7399000000000000005&minimal=false
+2026-08-02 08:36:41,370 [WARNING] trend_hunter.downloader: Douyin API download failed, falling back to standard yt-dlp.
+2026-08-02 08:36:41,371 [INFO] trend_hunter.downloader: Downloading video from: https://www.douyin.com/video/7399000000000000005 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 08:36:41,371 [INFO] trend_hunter.downloader: No cookies file applied to this download (attempting standard download).
+2026-08-02 08:36:41,372 [ERROR] trend_hunter.downloader: yt-dlp download failed: 
+2026-08-02 08:36:41,372 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for 7399000000000000005...
+2026-08-02 08:36:41,651 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000005.mp4
+2026-08-02 08:36:41,653 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000005.mp4 using Whisper model: base
+2026-08-02 08:36:41,653 [INFO] trend_hunter.transcriber: Detected mock video ID '7399000000000000005'. Returning pre-defined transcript.
+2026-08-02 08:36:41,653 [INFO] trend_hunter.vision_local: Performing vision analysis on video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000005.mp4
+2026-08-02 08:36:41,653 [INFO] trend_hunter.vision_local: Detected mock video ID '7399000000000000005'. Returning pre-defined vision analysis.
+2026-08-02 08:36:41,692 [INFO] trend_hunter.workflow: [SUCCESS] Downloaded and fully processed video #4/5: https://www.douyin.com/video/7399000000000000005
+2026-08-02 08:36:41,692 [INFO] trend_hunter.workflow: Processing candidate https://www.facebook.com/reel/8999000000000000003 (Score: 70.63, Niche: Technology) to meet download target...
+2026-08-02 08:36:41,693 [INFO] trend_hunter.downloader: Downloading video from: https://www.facebook.com/reel/8999000000000000003 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 08:36:41,693 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\downloads\video\facebook_cookies_netscape.txt
+2026-08-02 08:36:41,697 [ERROR] trend_hunter.downloader: yt-dlp download failed: 
+2026-08-02 08:36:41,697 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for 8999000000000000003...
+2026-08-02 08:36:41,971 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\video\8999000000000000003.mp4
+2026-08-02 08:36:41,972 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\video\8999000000000000003.mp4 using Whisper model: base
+2026-08-02 08:36:41,972 [INFO] trend_hunter.transcriber: Detected mock video ID '8999000000000000003'. Returning pre-defined transcript.
+2026-08-02 08:36:41,972 [INFO] trend_hunter.vision_local: Performing vision analysis on video: D:\Work\AFFLIATE\trend_hunter\downloads\video\8999000000000000003.mp4
+2026-08-02 08:36:41,973 [INFO] trend_hunter.vision_local: Detected mock video ID '8999000000000000003'. Returning pre-defined vision analysis.
+2026-08-02 08:36:41,976 [INFO] trend_hunter.workflow: [SUCCESS] Downloaded and fully processed video #5/5: https://www.facebook.com/reel/8999000000000000003
+2026-08-02 08:36:41,976 [INFO] trend_hunter.workflow: Target of 5 downloads reached. Video https://www.douyin.com/video/7399000000000000006 (Score: 65.11) saved as metadata-only.
+2026-08-02 08:36:41,978 [INFO] trend_hunter.workflow: Saved run summary report to D:\Work\AFFLIATE\trend_hunter\outputs\summary_20260802.json
+2026-08-02 08:51:29,418 [INFO] trend_hunter.workflow: Initializing TrendHunter workflow cycle (Category: 'Tech', Target Downloads: 5)...
+2026-08-02 08:51:29,419 [INFO] trend_hunter.workflow: Generating search queries for category 'Tech' using local LLM...
+2026-08-02 08:51:41,475 [WARNING] trend_hunter.workflow: Failed to generate queries with Ollama: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=10.0). Falling back to default heuristics.
+2026-08-02 08:51:41,476 [INFO] trend_hunter.workflow: Target queries for this execution cycle: ['Viral Tech', 'Tech Trends', 'Tech Hack']
+2026-08-02 08:51:41,476 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 08:51:41,476 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Viral Tech' (max_results=20)
+2026-08-02 08:51:45,217 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Viral%20Tech
+2026-08-02 08:52:01,182 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 08:52:01,263 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 08:52:01,263 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 08:52:01,264 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 08:52:01,264 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Viral Tech' (max_results=20)
+2026-08-02 08:52:01,720 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Viral%20Tech
+2026-08-02 08:52:16,800 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Viral%20Tech", waiting until "networkidle"
+
+2026-08-02 08:52:16,800 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 08:52:16,801 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 08:52:16,801 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Viral Tech' (max_results=20)
+2026-08-02 08:52:17,239 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Viral%20Tech&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 08:52:27,658 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 08:52:27,658 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 08:52:27,659 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 08:52:27,659 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Tech Trends' (max_results=20)
+2026-08-02 08:52:28,171 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Tech%20Trends
+2026-08-02 08:52:47,307 [INFO] trend_hunter.search_tiktok: Found 12 video links on page.
+2026-08-02 08:52:47,605 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 08:52:47,605 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Tech Trends' (max_results=20)
+2026-08-02 08:52:48,052 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Tech%20Trends
+2026-08-02 08:53:03,152 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Tech%20Trends", waiting until "networkidle"
+
+2026-08-02 08:53:03,152 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 08:53:03,152 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 08:53:03,152 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Tech Trends' (max_results=20)
+2026-08-02 08:53:03,662 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Tech%20Trends&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 08:53:14,218 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 08:53:14,218 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 08:53:14,218 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 08:53:14,218 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Tech Hack' (max_results=20)
+2026-08-02 08:53:14,732 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Tech%20Hack
+2026-08-02 08:53:24,531 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 08:53:24,624 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 08:53:24,624 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 08:53:24,624 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 08:53:24,625 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Tech Hack' (max_results=20)
+2026-08-02 08:53:25,153 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Tech%20Hack
+2026-08-02 08:53:40,243 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Tech%20Hack", waiting until "networkidle"
+
+2026-08-02 08:53:40,243 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 08:53:40,244 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 08:53:40,244 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Tech Hack' (max_results=20)
+2026-08-02 08:53:40,684 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Tech%20Hack&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 08:53:50,596 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 08:53:50,596 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 08:53:50,597 [INFO] trend_hunter.workflow: Starting deduplication of 28 raw candidates...
+2026-08-02 08:53:50,599 [INFO] trend_hunter.workflow: Deduplication completed. Remaining unique candidates: 7
+2026-08-02 08:53:50,599 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@tech_unboxed/video/7399000000000000001
+2026-08-02 08:53:50,599 [INFO] trend_hunter.local_llm: Analyzing metadata for video '3 Mind-Blowing Gadgets Under $...' using Ollama (qwen3:4b)
+2026-08-02 08:54:22,672 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:54:22,673 [INFO] trend_hunter.scoring: Video viral score: 73.83 (Category: Technology)
+2026-08-02 08:54:22,673 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@future_tech/video/7399000000000000002
+2026-08-02 08:54:22,674 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'This new AI translation earbud...' using Ollama (qwen3:4b)
+2026-08-02 08:54:54,728 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:54:54,730 [INFO] trend_hunter.scoring: Video viral score: 76.02 (Category: Technology)
+2026-08-02 08:54:54,730 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7399000000000000005
+2026-08-02 08:54:54,731 [INFO] trend_hunter.local_llm: Analyzing metadata for video '2026年最好玩的五款数码黑科技产品推荐！ #数码 #黑科技...' using Ollama (qwen3:4b)
+2026-08-02 08:55:26,794 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:55:26,796 [INFO] trend_hunter.scoring: Video viral score: 71.97 (Category: Technology)
+2026-08-02 08:55:26,796 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7399000000000000006
+2026-08-02 08:55:26,797 [INFO] trend_hunter.local_llm: Analyzing metadata for video '未来智能家居长什么样？这套全屋智能体验太爽了！ #智能家居 ...' using Ollama (qwen3:4b)
+2026-08-02 08:55:58,859 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:55:58,860 [INFO] trend_hunter.scoring: Video viral score: 65.11 (Category: Technology)
+2026-08-02 08:55:58,860 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/8999000000000000003
+2026-08-02 08:55:58,860 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'The ultimate minimalist desk s...' using Ollama (qwen3:4b)
+2026-08-02 08:56:30,914 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:56:30,915 [INFO] trend_hunter.scoring: Video viral score: 70.63 (Category: Technology)
+2026-08-02 08:56:30,915 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/7999000000000000004
+2026-08-02 08:56:30,915 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'Is this $15 smart mug a gimmic...' using Ollama (qwen3:4b)
+2026-08-02 08:57:02,996 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 08:57:02,996 [INFO] trend_hunter.scoring: Video viral score: 83.54 (Category: Technology)
+2026-08-02 08:57:02,997 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@earbudlab.co/video/7631161197697436942
+2026-08-02 08:57:02,998 [INFO] trend_hunter.local_llm: Analyzing metadata for video '...' using Ollama (qwen3:4b)
+2026-08-02 09:02:45,661 [INFO] trend_hunter.workflow: Starting URL list download and analysis cycle for file: urls.txt...
+2026-08-02 09:02:45,663 [INFO] trend_hunter.workflow: Found 1 URLs to process.
+2026-08-02 09:02:45,663 [INFO] trend_hunter.workflow: Processing URL: https://www.tiktok.com/@bachhocce/video/7661977266578083090?is_from_webapp=1&sender_device=pc&web_id=7625866454038070805...
+2026-08-02 09:02:45,663 [INFO] trend_hunter.downloader: Downloading video from: https://www.tiktok.com/@bachhocce/video/7661977266578083090?is_from_webapp=1&sender_device=pc&web_id=7625866454038070805 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 09:02:45,664 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\config\cookies.txt
+2026-08-02 09:02:45,691 [ERROR] trend_hunter.downloader: yt-dlp download failed: 
+2026-08-02 09:02:45,692 [ERROR] trend_hunter.workflow: Failed to process URL https://www.tiktok.com/@bachhocce/video/7661977266578083090?is_from_webapp=1&sender_device=pc&web_id=7625866454038070805: yt-dlp download failed: 
+2026-08-02 09:02:45,692 [INFO] trend_hunter.workflow: Saved run summary report to D:\Work\AFFLIATE\trend_hunter\outputs\summary_urls_20260802.json
+2026-08-02 09:03:48,010 [INFO] trend_hunter.workflow: Starting URL list download and analysis cycle for file: urls.txt...
+2026-08-02 09:03:48,011 [INFO] trend_hunter.workflow: Found 1 URLs to process.
+2026-08-02 09:03:48,011 [INFO] trend_hunter.workflow: Processing URL: https://www.tiktok.com/@bachhocce/video/7661977266578083090?is_from_webapp=1&sender_device=pc&web_id=7625866454038070805...
+2026-08-02 09:03:48,012 [INFO] trend_hunter.downloader: Downloading video from: https://www.tiktok.com/@bachhocce/video/7661977266578083090?is_from_webapp=1&sender_device=pc&web_id=7625866454038070805 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 09:03:48,013 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\config\cookies.txt
+2026-08-02 09:03:48,040 [ERROR] trend_hunter.downloader: yt-dlp download failed: 
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\tools\downloader.py", line 196, in download_video
+    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 769, in __init__
+    if not self._impersonate_target_available(impersonate_target):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 4254, in _impersonate_target_available
+    return any(
+           ^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 4255, in <genexpr>
+    rh.is_supported_target(target)
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\networking\impersonate.py", line 119, in is_supported_target
+    assert isinstance(target, ImpersonateTarget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+2026-08-02 09:03:48,041 [ERROR] trend_hunter.workflow: Failed to process URL https://www.tiktok.com/@bachhocce/video/7661977266578083090?is_from_webapp=1&sender_device=pc&web_id=7625866454038070805: yt-dlp download failed: 
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\tools\downloader.py", line 196, in download_video
+    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 769, in __init__
+    if not self._impersonate_target_available(impersonate_target):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 4254, in _impersonate_target_available
+    return any(
+           ^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 4255, in <genexpr>
+    rh.is_supported_target(target)
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\networking\impersonate.py", line 119, in is_supported_target
+    assert isinstance(target, ImpersonateTarget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+2026-08-02 09:03:48,042 [INFO] trend_hunter.workflow: Saved run summary report to D:\Work\AFFLIATE\trend_hunter\outputs\summary_urls_20260802.json
+2026-08-02 09:04:08,121 [INFO] trend_hunter.workflow: Starting URL list download and analysis cycle for file: urls.txt...
+2026-08-02 09:04:08,122 [INFO] trend_hunter.workflow: Found 1 URLs to process.
+2026-08-02 09:04:08,122 [INFO] trend_hunter.workflow: Processing URL: https://www.tiktok.com/@bachhocce/video/7661977266578083090?is_from_webapp=1&sender_device=pc&web_id=7625866454038070805...
+2026-08-02 09:04:08,123 [INFO] trend_hunter.downloader: Downloading video from: https://www.tiktok.com/@bachhocce/video/7661977266578083090?is_from_webapp=1&sender_device=pc&web_id=7625866454038070805 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 09:04:08,123 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\config\cookies.txt
+2026-08-02 09:04:10,461 [INFO] trend_hunter.downloader: Successfully downloaded video. Saved to D:\Work\AFFLIATE\trend_hunter\downloads\video\7661977266578083090.mp4
+2026-08-02 09:04:10,463 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7661977266578083090.mp4 using Whisper model: base
+2026-08-02 09:04:18,972 [INFO] trend_hunter.transcriber: Loading Whisper model 'base' into memory...
+2026-08-02 09:04:33,592 [INFO] trend_hunter.transcriber: Whisper model loaded successfully.
+2026-08-02 09:04:33,599 [WARNING] trend_hunter.transcriber: Whisper transcription failed: [WinError 2] The system cannot find the file specified. Falling back to default transcript.
+2026-08-02 09:04:33,599 [INFO] trend_hunter.vision_local: Performing vision analysis on video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7661977266578083090.mp4
+2026-08-02 09:04:36,103 [INFO] trend_hunter.vision_local: Video statistics: Duration=30.53s, FPS=30.0, Total Frames=916
+2026-08-02 09:04:36,206 [INFO] trend_hunter.vision_local: Sending 3 frames to Ollama vision model: qwen2-vl
+2026-08-02 09:04:38,266 [WARNING] trend_hunter.vision_local: Ollama vision analysis failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat. Falling back to default heuristics.
+2026-08-02 09:04:38,267 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@bachhocce/video/7661977266578083090?is_from_webapp=1&sender_device=pc&web_id=7625866454038070805
+2026-08-02 09:04:38,267 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'Go Buon Me Thuot #CapCut...' using Ollama (qwen3:4b)
+2026-08-02 09:05:10,300 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 09:05:10,301 [INFO] trend_hunter.scoring: Video viral score: 21.24 (Category: Other)
+2026-08-02 09:05:10,346 [INFO] trend_hunter.workflow: [SUCCESS] Successfully processed URL: https://www.tiktok.com/@bachhocce/video/7661977266578083090?is_from_webapp=1&sender_device=pc&web_id=7625866454038070805 -> Score: 21.24
+2026-08-02 09:05:10,347 [INFO] trend_hunter.workflow: Saved run summary report to D:\Work\AFFLIATE\trend_hunter\outputs\summary_urls_20260802.json
+2026-08-02 10:00:07,491 [INFO] trend_hunter.workflow: Initializing AI-powered Technology workflow cycle (Target Downloads: 5)...
+2026-08-02 10:00:07,493 [INFO] trend_hunter.workflow: Target queries for Technology execution cycle: ['Funny Technology', 'Smart Technology', 'Technology trends']
+2026-08-02 10:00:07,493 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 10:00:07,493 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Funny Technology' (max_results=20)
+2026-08-02 10:00:10,382 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Funny%20Technology
+2026-08-02 10:00:27,150 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 10:00:27,261 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 10:00:27,261 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 10:00:27,262 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 10:00:27,263 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Funny Technology' (max_results=20)
+2026-08-02 10:00:27,756 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Funny%20Technology
+2026-08-02 10:00:42,844 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Funny%20Technology", waiting until "networkidle"
+
+2026-08-02 10:00:42,844 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 10:00:42,845 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 10:00:42,845 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Funny Technology' (max_results=20)
+2026-08-02 10:00:43,319 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Funny%20Technology&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 10:00:54,394 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 10:00:54,395 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 10:00:54,395 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 10:00:54,395 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Smart Technology' (max_results=20)
+2026-08-02 10:00:54,877 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Smart%20Technology
+2026-08-02 10:01:03,457 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 10:01:03,550 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 10:01:03,550 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 10:01:03,550 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 10:01:03,550 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Smart Technology' (max_results=20)
+2026-08-02 10:01:03,991 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Smart%20Technology
+2026-08-02 10:01:19,085 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Smart%20Technology", waiting until "networkidle"
+
+2026-08-02 10:01:19,085 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 10:01:19,085 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 10:01:19,085 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Smart Technology' (max_results=20)
+2026-08-02 10:01:19,519 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Smart%20Technology&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 10:01:29,323 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 10:01:29,323 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 10:01:29,324 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 10:01:29,324 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Technology trends' (max_results=20)
+2026-08-02 10:01:29,734 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Technology%20trends
+2026-08-02 10:01:38,281 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 10:01:38,400 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 10:01:38,400 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 10:01:38,400 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 10:01:38,401 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Technology trends' (max_results=20)
+2026-08-02 10:01:38,858 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Technology%20trends
+2026-08-02 10:01:53,962 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Technology%20trends", waiting until "networkidle"
+
+2026-08-02 10:01:53,962 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 10:01:53,962 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 10:01:53,962 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Technology trends' (max_results=20)
+2026-08-02 10:01:54,475 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Technology%20trends&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 10:02:05,213 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 10:02:05,214 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 10:02:05,214 [INFO] trend_hunter.workflow: Starting deduplication of 18 raw candidates...
+2026-08-02 10:02:05,216 [INFO] trend_hunter.workflow: Deduplication completed. Remaining unique candidates: 6
+2026-08-02 10:02:05,216 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@tech_unboxed/video/7399000000000000001
+2026-08-02 10:02:05,216 [INFO] trend_hunter.local_llm: Analyzing metadata for video '3 Mind-Blowing Gadgets Under $...' using Ollama (qwen3:4b)
+2026-08-02 10:02:37,287 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 10:02:37,288 [INFO] trend_hunter.scoring: Video viral score: 73.83 (Category: Technology)
+2026-08-02 10:02:37,288 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@future_tech/video/7399000000000000002
+2026-08-02 10:02:37,288 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'This new AI translation earbud...' using Ollama (qwen3:4b)
+2026-08-02 10:03:09,345 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 10:03:09,345 [INFO] trend_hunter.scoring: Video viral score: 76.02 (Category: Technology)
+2026-08-02 10:03:09,345 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7399000000000000005
+2026-08-02 10:03:09,346 [INFO] trend_hunter.local_llm: Analyzing metadata for video '2026年最好玩的五款数码黑科技产品推荐！ #数码 #黑科技...' using Ollama (qwen3:4b)
+2026-08-02 10:03:41,399 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 10:03:41,476 [INFO] trend_hunter.scoring: Video viral score: 71.97 (Category: Technology)
+2026-08-02 10:03:41,476 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7399000000000000006
+2026-08-02 10:03:41,477 [INFO] trend_hunter.local_llm: Analyzing metadata for video '未来智能家居长什么样？这套全屋智能体验太爽了！ #智能家居 ...' using Ollama (qwen3:4b)
+2026-08-02 10:04:13,555 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 10:04:13,555 [INFO] trend_hunter.scoring: Video viral score: 65.11 (Category: Technology)
+2026-08-02 10:04:13,556 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/8999000000000000003
+2026-08-02 10:04:13,556 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'The ultimate minimalist desk s...' using Ollama (qwen3:4b)
+2026-08-02 10:04:45,620 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 10:04:45,620 [INFO] trend_hunter.scoring: Video viral score: 70.63 (Category: Technology)
+2026-08-02 10:04:45,620 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/7999000000000000004
+2026-08-02 10:04:45,620 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'Is this $15 smart mug a gimmic...' using Ollama (qwen3:4b)
+2026-08-02 10:05:17,667 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 10:05:17,667 [INFO] trend_hunter.scoring: Video viral score: 83.54 (Category: Technology)
+2026-08-02 10:05:17,667 [INFO] trend_hunter.workflow: Processing technology candidate: https://www.facebook.com/reel/7999000000000000004 (Initial Score: 83.54)...
+2026-08-02 10:05:17,668 [INFO] trend_hunter.downloader: Downloading video from: https://www.facebook.com/reel/7999000000000000004 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 10:05:17,669 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\downloads\video\facebook_cookies_netscape.txt
+2026-08-02 10:05:20,729 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [facebook] 7999000000000000004: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 907, in _request_webpage
+    return self._downloader.urlopen(self._create_request(url_or_request, data, headers, query, extensions))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 4305, in urlopen
+    return self._request_director.send(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\networking\common.py", line 117, in send
+    response = handler.send(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\networking\_helper.py", line 194, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\networking\common.py", line 359, in send
+    return self._send(request)
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\networking\_requests.py", line 361, in _send
+    raise HTTPError(res, redirect_loop=max_redirects_exceeded)
+yt_dlp.networking.exceptions.HTTPError: HTTP Error 404: Not Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1732, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1867, in __extract_info
+    ie_result = ie.extract(url)
+                ^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 765, in extract
+    ie_result = self._real_extract(url)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\facebook.py", line 883, in _real_extract
+    return self._extract_from_url(real_url, video_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\facebook.py", line 803, in _extract_from_url
+    tahoe_data = self._download_webpage(
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 1197, in _download_webpage
+    return self.__download_webpage(url_or_request, video_id, note, errnote, None, fatal, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 1148, in download_content
+    res = getattr(self, download_handle.__name__)(url_or_request, video_id, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 971, in _download_webpage_handle
+    urlh = self._request_webpage(url_or_request, video_id, note, errnote, fatal, data=data,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 920, in _request_webpage
+    raise ExtractorError(errmsg, cause=err, video_id=video_id)
+yt_dlp.utils.ExtractorError: [facebook] 7999000000000000004: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\tools\downloader.py", line 196, in download_video
+    info_dict = ydl.extract_info(url, download=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1721, in extract_info
+    return self.__extract_info(url, self.get_info_extractor(key), download, extra_info, process)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1732, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1888, in __extract_info
+    return self.process_ie_result(ie_result, download, extra_info)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1967, in process_ie_result
+    return self.extract_info(
+           ^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1721, in extract_info
+    return self.__extract_info(url, self.get_info_extractor(key), download, extra_info, process)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1750, in wrapper
+    self.report_error(str(e), e.format_traceback())
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1166, in report_error
+    self.trouble(f'{self._format_err("ERROR:", self.Styles.ERROR)} {message}', *args, **kwargs)
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1104, in trouble
+    raise DownloadError(message, exc_info)
+yt_dlp.utils.DownloadError: ERROR: [facebook] 7999000000000000004: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
+
+2026-08-02 10:05:20,730 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for 7999000000000000004...
+2026-08-02 10:05:21,067 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\video\7999000000000000004.mp4
+2026-08-02 10:05:21,069 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7999000000000000004.mp4 using Whisper model: base
+2026-08-02 10:05:21,070 [INFO] trend_hunter.transcriber: Detected mock video ID '7999000000000000004'. Returning pre-defined transcript.
+2026-08-02 10:05:21,070 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 1/3)
+2026-08-02 10:05:23,120 [WARNING] trend_hunter.local_llm: Hermes query attempt 1 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:05:25,121 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 2/3)
+2026-08-02 10:05:27,189 [WARNING] trend_hunter.local_llm: Hermes query attempt 2 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:05:31,190 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 3/3)
+2026-08-02 10:05:33,238 [WARNING] trend_hunter.local_llm: Hermes query attempt 3 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:05:33,238 [ERROR] trend_hunter.local_llm: Failed to perform DeepSeek tech analysis: All Hermes model query attempts failed. Last error: 404 Client Error: Not Found for url: http://localhost:11434/api/chat. Falling back to default heuristic.
+2026-08-02 10:05:33,238 [INFO] trend_hunter.workflow: AI Decision for https://www.facebook.com/reel/7999000000000000004: Action=DOWNLOAD, Score=80, Subcategory=Smart Technology
+2026-08-02 10:05:33,252 [INFO] trend_hunter.workflow: [SUCCESS] AI-APPROVED & downloaded video #1/5: https://www.facebook.com/reel/7999000000000000004
+2026-08-02 10:05:33,252 [INFO] trend_hunter.workflow: Processing technology candidate: https://www.tiktok.com/@future_tech/video/7399000000000000002 (Initial Score: 76.02)...
+2026-08-02 10:05:33,253 [INFO] trend_hunter.downloader: Downloading video from: https://www.tiktok.com/@future_tech/video/7399000000000000002 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 10:05:33,253 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\config\cookies.txt
+2026-08-02 10:05:33,904 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [TikTok] 7399000000000000002: Unexpected response from webpage request; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1732, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1867, in __extract_info
+    ie_result = ie.extract(url)
+                ^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 765, in extract
+    ie_result = self._real_extract(url)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\tiktok.py", line 985, in _real_extract
+    video_data, status = self._extract_web_data_and_status(url, video_id)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\tiktok.py", line 300, in _extract_web_data_and_status
+    cookie_names = self._solve_challenge_and_set_cookies(webpage)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\tiktok.py", line 231, in _solve_challenge_and_set_cookies
+    raise ExtractorError('Unexpected response from webpage request')
+yt_dlp.utils.ExtractorError: [TikTok] 7399000000000000002: Unexpected response from webpage request; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\tools\downloader.py", line 196, in download_video
+    info_dict = ydl.extract_info(url, download=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1721, in extract_info
+    return self.__extract_info(url, self.get_info_extractor(key), download, extra_info, process)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1750, in wrapper
+    self.report_error(str(e), e.format_traceback())
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1166, in report_error
+    self.trouble(f'{self._format_err("ERROR:", self.Styles.ERROR)} {message}', *args, **kwargs)
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1104, in trouble
+    raise DownloadError(message, exc_info)
+yt_dlp.utils.DownloadError: ERROR: [TikTok] 7399000000000000002: Unexpected response from webpage request; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+
+2026-08-02 10:05:33,904 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for 7399000000000000002...
+2026-08-02 10:05:34,374 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000002.mp4
+2026-08-02 10:05:34,377 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000002.mp4 using Whisper model: base
+2026-08-02 10:05:34,377 [INFO] trend_hunter.transcriber: Detected mock video ID '7399000000000000002'. Returning pre-defined transcript.
+2026-08-02 10:05:34,378 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 1/3)
+2026-08-02 10:05:36,442 [WARNING] trend_hunter.local_llm: Hermes query attempt 1 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:05:38,443 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 2/3)
+2026-08-02 10:05:40,481 [WARNING] trend_hunter.local_llm: Hermes query attempt 2 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:05:44,482 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 3/3)
+2026-08-02 10:05:46,537 [WARNING] trend_hunter.local_llm: Hermes query attempt 3 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:05:46,537 [ERROR] trend_hunter.local_llm: Failed to perform DeepSeek tech analysis: All Hermes model query attempts failed. Last error: 404 Client Error: Not Found for url: http://localhost:11434/api/chat. Falling back to default heuristic.
+2026-08-02 10:05:46,537 [INFO] trend_hunter.workflow: AI Decision for https://www.tiktok.com/@future_tech/video/7399000000000000002: Action=DOWNLOAD, Score=80, Subcategory=Smart Technology
+2026-08-02 10:05:46,583 [INFO] trend_hunter.workflow: [SUCCESS] AI-APPROVED & downloaded video #2/5: https://www.tiktok.com/@future_tech/video/7399000000000000002
+2026-08-02 10:05:46,583 [INFO] trend_hunter.workflow: Processing technology candidate: https://www.tiktok.com/@tech_unboxed/video/7399000000000000001 (Initial Score: 73.83)...
+2026-08-02 10:05:46,584 [INFO] trend_hunter.downloader: Downloading video from: https://www.tiktok.com/@tech_unboxed/video/7399000000000000001 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 10:05:46,584 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\config\cookies.txt
+2026-08-02 10:05:48,221 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [TikTok] 7399000000000000001: Your IP address is blocked from accessing this post
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1732, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1867, in __extract_info
+    ie_result = ie.extract(url)
+                ^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 765, in extract
+    ie_result = self._real_extract(url)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\tiktok.py", line 994, in _real_extract
+    raise ExtractorError('Your IP address is blocked from accessing this post', expected=True)
+yt_dlp.utils.ExtractorError: [TikTok] 7399000000000000001: Your IP address is blocked from accessing this post
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\tools\downloader.py", line 196, in download_video
+    info_dict = ydl.extract_info(url, download=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1721, in extract_info
+    return self.__extract_info(url, self.get_info_extractor(key), download, extra_info, process)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1750, in wrapper
+    self.report_error(str(e), e.format_traceback())
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1166, in report_error
+    self.trouble(f'{self._format_err("ERROR:", self.Styles.ERROR)} {message}', *args, **kwargs)
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1104, in trouble
+    raise DownloadError(message, exc_info)
+yt_dlp.utils.DownloadError: ERROR: [TikTok] 7399000000000000001: Your IP address is blocked from accessing this post
+
+2026-08-02 10:05:48,222 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for 7399000000000000001...
+2026-08-02 10:05:48,707 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000001.mp4
+2026-08-02 10:05:48,708 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000001.mp4 using Whisper model: base
+2026-08-02 10:05:48,708 [INFO] trend_hunter.transcriber: Detected mock video ID '7399000000000000001'. Returning pre-defined transcript.
+2026-08-02 10:05:48,709 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 1/3)
+2026-08-02 10:05:50,749 [WARNING] trend_hunter.local_llm: Hermes query attempt 1 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:05:52,750 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 2/3)
+2026-08-02 10:05:54,790 [WARNING] trend_hunter.local_llm: Hermes query attempt 2 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:05:58,790 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 3/3)
+2026-08-02 10:06:00,830 [WARNING] trend_hunter.local_llm: Hermes query attempt 3 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:06:00,830 [ERROR] trend_hunter.local_llm: Failed to perform DeepSeek tech analysis: All Hermes model query attempts failed. Last error: 404 Client Error: Not Found for url: http://localhost:11434/api/chat. Falling back to default heuristic.
+2026-08-02 10:06:00,830 [INFO] trend_hunter.workflow: AI Decision for https://www.tiktok.com/@tech_unboxed/video/7399000000000000001: Action=DOWNLOAD, Score=80, Subcategory=Smart Technology
+2026-08-02 10:06:00,836 [INFO] trend_hunter.workflow: [SUCCESS] AI-APPROVED & downloaded video #3/5: https://www.tiktok.com/@tech_unboxed/video/7399000000000000001
+2026-08-02 10:06:00,836 [INFO] trend_hunter.workflow: Processing technology candidate: https://www.douyin.com/video/7399000000000000005 (Initial Score: 71.97)...
+2026-08-02 10:06:00,836 [INFO] trend_hunter.downloader: Attempting to download Douyin video via Douyin_TikTok_Download_API: https://www.douyin.com/video/7399000000000000005
+2026-08-02 10:06:00,837 [INFO] trend_hunter.downloader: Calling Douyin WTF API: https://douyin.wtf/api/hybrid/video_data?url=https://www.douyin.com/video/7399000000000000005&minimal=false
+2026-08-02 10:06:05,257 [ERROR] trend_hunter.downloader: Failed download via Douyin API: 400 Client Error: Bad Request for url: https://douyin.wtf/api/hybrid/video_data?url=https://www.douyin.com/video/7399000000000000005&minimal=false
+2026-08-02 10:06:05,259 [WARNING] trend_hunter.downloader: Douyin API download failed, falling back to standard yt-dlp.
+2026-08-02 10:06:05,259 [INFO] trend_hunter.downloader: Downloading video from: https://www.douyin.com/video/7399000000000000005 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 10:06:05,259 [INFO] trend_hunter.downloader: No cookies file applied to this download (attempting standard download).
+2026-08-02 10:06:05,680 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [Douyin] 7399000000000000005: Fresh cookies (not necessarily logged in) are needed
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1732, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1867, in __extract_info
+    ie_result = ie.extract(url)
+                ^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 765, in extract
+    ie_result = self._real_extract(url)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\tiktok.py", line 1484, in _real_extract
+    raise ExtractorError(
+yt_dlp.utils.ExtractorError: [Douyin] 7399000000000000005: Fresh cookies (not necessarily logged in) are needed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\tools\downloader.py", line 196, in download_video
+    info_dict = ydl.extract_info(url, download=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1721, in extract_info
+    return self.__extract_info(url, self.get_info_extractor(key), download, extra_info, process)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1750, in wrapper
+    self.report_error(str(e), e.format_traceback())
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1166, in report_error
+    self.trouble(f'{self._format_err("ERROR:", self.Styles.ERROR)} {message}', *args, **kwargs)
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1104, in trouble
+    raise DownloadError(message, exc_info)
+yt_dlp.utils.DownloadError: ERROR: [Douyin] 7399000000000000005: Fresh cookies (not necessarily logged in) are needed
+
+2026-08-02 10:06:05,680 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for 7399000000000000005...
+2026-08-02 10:06:06,150 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000005.mp4
+2026-08-02 10:06:06,152 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000005.mp4 using Whisper model: base
+2026-08-02 10:06:06,152 [INFO] trend_hunter.transcriber: Detected mock video ID '7399000000000000005'. Returning pre-defined transcript.
+2026-08-02 10:06:06,152 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 1/3)
+2026-08-02 10:06:08,216 [WARNING] trend_hunter.local_llm: Hermes query attempt 1 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:06:10,217 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 2/3)
+2026-08-02 10:06:12,284 [WARNING] trend_hunter.local_llm: Hermes query attempt 2 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:06:16,285 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 3/3)
+2026-08-02 10:06:18,314 [WARNING] trend_hunter.local_llm: Hermes query attempt 3 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:06:18,314 [ERROR] trend_hunter.local_llm: Failed to perform DeepSeek tech analysis: All Hermes model query attempts failed. Last error: 404 Client Error: Not Found for url: http://localhost:11434/api/chat. Falling back to default heuristic.
+2026-08-02 10:06:18,314 [INFO] trend_hunter.workflow: AI Decision for https://www.douyin.com/video/7399000000000000005: Action=DOWNLOAD, Score=80, Subcategory=Other
+2026-08-02 10:06:18,318 [INFO] trend_hunter.workflow: [SUCCESS] AI-APPROVED & downloaded video #4/5: https://www.douyin.com/video/7399000000000000005
+2026-08-02 10:06:18,318 [INFO] trend_hunter.workflow: Processing technology candidate: https://www.facebook.com/reel/8999000000000000003 (Initial Score: 70.63)...
+2026-08-02 10:06:18,319 [INFO] trend_hunter.downloader: Downloading video from: https://www.facebook.com/reel/8999000000000000003 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 10:06:18,319 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\downloads\video\facebook_cookies_netscape.txt
+2026-08-02 10:06:20,872 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [facebook] 8999000000000000003: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 907, in _request_webpage
+    return self._downloader.urlopen(self._create_request(url_or_request, data, headers, query, extensions))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 4305, in urlopen
+    return self._request_director.send(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\networking\common.py", line 117, in send
+    response = handler.send(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\networking\_helper.py", line 194, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\networking\common.py", line 359, in send
+    return self._send(request)
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\networking\_requests.py", line 361, in _send
+    raise HTTPError(res, redirect_loop=max_redirects_exceeded)
+yt_dlp.networking.exceptions.HTTPError: HTTP Error 404: Not Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1732, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1867, in __extract_info
+    ie_result = ie.extract(url)
+                ^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 765, in extract
+    ie_result = self._real_extract(url)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\facebook.py", line 883, in _real_extract
+    return self._extract_from_url(real_url, video_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\facebook.py", line 803, in _extract_from_url
+    tahoe_data = self._download_webpage(
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 1197, in _download_webpage
+    return self.__download_webpage(url_or_request, video_id, note, errnote, None, fatal, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 1148, in download_content
+    res = getattr(self, download_handle.__name__)(url_or_request, video_id, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 971, in _download_webpage_handle
+    urlh = self._request_webpage(url_or_request, video_id, note, errnote, fatal, data=data,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 920, in _request_webpage
+    raise ExtractorError(errmsg, cause=err, video_id=video_id)
+yt_dlp.utils.ExtractorError: [facebook] 8999000000000000003: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\tools\downloader.py", line 196, in download_video
+    info_dict = ydl.extract_info(url, download=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1721, in extract_info
+    return self.__extract_info(url, self.get_info_extractor(key), download, extra_info, process)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1732, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1888, in __extract_info
+    return self.process_ie_result(ie_result, download, extra_info)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1967, in process_ie_result
+    return self.extract_info(
+           ^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1721, in extract_info
+    return self.__extract_info(url, self.get_info_extractor(key), download, extra_info, process)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1750, in wrapper
+    self.report_error(str(e), e.format_traceback())
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1166, in report_error
+    self.trouble(f'{self._format_err("ERROR:", self.Styles.ERROR)} {message}', *args, **kwargs)
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1104, in trouble
+    raise DownloadError(message, exc_info)
+yt_dlp.utils.DownloadError: ERROR: [facebook] 8999000000000000003: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
+
+2026-08-02 10:06:20,872 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for 8999000000000000003...
+2026-08-02 10:06:21,390 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\video\8999000000000000003.mp4
+2026-08-02 10:06:21,393 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\video\8999000000000000003.mp4 using Whisper model: base
+2026-08-02 10:06:21,393 [INFO] trend_hunter.transcriber: Detected mock video ID '8999000000000000003'. Returning pre-defined transcript.
+2026-08-02 10:06:21,394 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 1/3)
+2026-08-02 10:06:23,455 [WARNING] trend_hunter.local_llm: Hermes query attempt 1 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:06:25,456 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 2/3)
+2026-08-02 10:06:27,509 [WARNING] trend_hunter.local_llm: Hermes query attempt 2 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:06:31,510 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 3/3)
+2026-08-02 10:06:33,578 [WARNING] trend_hunter.local_llm: Hermes query attempt 3 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:06:33,578 [ERROR] trend_hunter.local_llm: Failed to perform DeepSeek tech analysis: All Hermes model query attempts failed. Last error: 404 Client Error: Not Found for url: http://localhost:11434/api/chat. Falling back to default heuristic.
+2026-08-02 10:06:33,578 [INFO] trend_hunter.workflow: AI Decision for https://www.facebook.com/reel/8999000000000000003: Action=DOWNLOAD, Score=80, Subcategory=Smart Technology
+2026-08-02 10:06:33,629 [INFO] trend_hunter.workflow: [SUCCESS] AI-APPROVED & downloaded video #5/5: https://www.facebook.com/reel/8999000000000000003
+2026-08-02 10:06:33,629 [INFO] trend_hunter.workflow: Target of 5 downloads reached. Video https://www.douyin.com/video/7399000000000000006 (Score: 65.11) saved as metadata-only.
+2026-08-02 10:06:33,634 [INFO] trend_hunter.workflow: Saved run summary report to D:\Work\AFFLIATE\trend_hunter\outputs\summary_tech_20260802.json
+2026-08-02 10:06:53,158 [INFO] trend_hunter.workflow: Initializing AI-powered Technology workflow cycle (Target Downloads: 5)...
+2026-08-02 10:06:53,159 [INFO] trend_hunter.workflow: Target queries for Technology execution cycle: ['Funny Technology', 'Smart Technology', 'Technology trends']
+2026-08-02 10:06:53,159 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 10:06:53,159 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Funny Technology' (max_results=20)
+2026-08-02 10:06:53,765 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Funny%20Technology
+2026-08-02 10:07:07,361 [INFO] trend_hunter.search_tiktok: Found 12 video links on page.
+2026-08-02 10:07:07,633 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 10:07:07,633 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Funny Technology' (max_results=20)
+2026-08-02 10:07:08,112 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Funny%20Technology
+2026-08-02 10:07:23,225 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Funny%20Technology", waiting until "networkidle"
+
+2026-08-02 10:07:23,225 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 10:07:23,226 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 10:07:23,226 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Funny Technology' (max_results=20)
+2026-08-02 10:07:23,702 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Funny%20Technology&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 10:07:32,976 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 10:07:32,976 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 10:07:32,976 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 10:07:32,976 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Smart Technology' (max_results=20)
+2026-08-02 10:07:33,403 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Smart%20Technology
+2026-08-02 10:07:41,929 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 10:07:42,086 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 10:07:42,086 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 10:07:42,086 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 10:07:42,086 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Smart Technology' (max_results=20)
+2026-08-02 10:07:42,623 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Smart%20Technology
+2026-08-02 10:07:57,702 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Smart%20Technology", waiting until "networkidle"
+
+2026-08-02 10:07:57,702 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 10:07:57,702 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 10:07:57,702 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Smart Technology' (max_results=20)
+2026-08-02 10:07:58,188 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Smart%20Technology&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 10:08:07,834 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 10:08:07,834 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 10:08:07,834 [INFO] trend_hunter.workflow: Running search for platform 'tiktok'...
+2026-08-02 10:08:07,834 [INFO] trend_hunter.search_tiktok: Searching TikTok for: 'Technology trends' (max_results=20)
+2026-08-02 10:08:08,274 [INFO] trend_hunter.search_tiktok: Navigating to https://www.tiktok.com/search?q=Technology%20trends
+2026-08-02 10:08:16,666 [INFO] trend_hunter.search_tiktok: Found 0 video links on page.
+2026-08-02 10:08:16,759 [ERROR] trend_hunter.search_tiktok: TikTok search failed: No video records could be extracted from TikTok page.
+2026-08-02 10:08:16,759 [INFO] trend_hunter.search_tiktok: Using pre-verified TikTok search cache fallback.
+2026-08-02 10:08:16,760 [INFO] trend_hunter.workflow: Running search for platform 'douyin'...
+2026-08-02 10:08:16,760 [INFO] trend_hunter.search_douyin: Searching Douyin for: 'Technology trends' (max_results=20)
+2026-08-02 10:08:17,237 [INFO] trend_hunter.search_douyin: Navigating to https://www.douyin.com/search/Technology%20trends
+2026-08-02 10:08:32,348 [ERROR] trend_hunter.search_douyin: Douyin search failed: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "https://www.douyin.com/search/Technology%20trends", waiting until "networkidle"
+
+2026-08-02 10:08:32,348 [INFO] trend_hunter.search_douyin: Using pre-verified Douyin search cache fallback.
+2026-08-02 10:08:32,348 [INFO] trend_hunter.workflow: Running search for platform 'facebook'...
+2026-08-02 10:08:32,348 [INFO] trend_hunter.search_facebook: Searching Facebook Reels for: 'Technology trends' (max_results=20)
+2026-08-02 10:08:32,846 [INFO] trend_hunter.search_facebook: Navigating to https://www.facebook.com/search/videos/?q=Technology%20trends&filters_rp_creation_time=%7B%22name%22%3A%22creation_time%22%2C%22args%22%3A%22%22%7D
+2026-08-02 10:08:42,674 [ERROR] trend_hunter.search_facebook: Facebook Reels search failed: Facebook search blocked by login page.
+2026-08-02 10:08:42,674 [INFO] trend_hunter.search_facebook: Using pre-verified Facebook Reels search cache fallback.
+2026-08-02 10:08:42,675 [INFO] trend_hunter.workflow: Starting deduplication of 28 raw candidates...
+2026-08-02 10:08:42,676 [INFO] trend_hunter.workflow: Deduplication completed. Remaining unique candidates: 7
+2026-08-02 10:08:42,676 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@xvxz.klyno/video/7622549258411003144
+2026-08-02 10:08:42,676 [INFO] trend_hunter.local_llm: Analyzing metadata for video '...' using Ollama (qwen3:4b)
+2026-08-02 10:09:14,749 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 10:09:14,749 [INFO] trend_hunter.scoring: Video viral score: 8.00 (Category: Other)
+2026-08-02 10:09:14,749 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7399000000000000005
+2026-08-02 10:09:14,749 [INFO] trend_hunter.local_llm: Analyzing metadata for video '2026年最好玩的五款数码黑科技产品推荐！ #数码 #黑科技...' using Ollama (qwen3:4b)
+2026-08-02 10:09:46,826 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 10:09:46,826 [INFO] trend_hunter.scoring: Video viral score: 71.97 (Category: Technology)
+2026-08-02 10:09:46,826 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.douyin.com/video/7399000000000000006
+2026-08-02 10:09:46,826 [INFO] trend_hunter.local_llm: Analyzing metadata for video '未来智能家居长什么样？这套全屋智能体验太爽了！ #智能家居 ...' using Ollama (qwen3:4b)
+2026-08-02 10:10:18,888 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 10:10:18,888 [INFO] trend_hunter.scoring: Video viral score: 65.11 (Category: Technology)
+2026-08-02 10:10:18,889 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/8999000000000000003
+2026-08-02 10:10:18,889 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'The ultimate minimalist desk s...' using Ollama (qwen3:4b)
+2026-08-02 10:10:50,959 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 10:10:50,959 [INFO] trend_hunter.scoring: Video viral score: 70.63 (Category: Technology)
+2026-08-02 10:10:50,959 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.facebook.com/reel/7999000000000000004
+2026-08-02 10:10:50,959 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'Is this $15 smart mug a gimmic...' using Ollama (qwen3:4b)
+2026-08-02 10:11:23,034 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 10:11:23,034 [INFO] trend_hunter.scoring: Video viral score: 83.54 (Category: Technology)
+2026-08-02 10:11:23,034 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@tech_unboxed/video/7399000000000000001
+2026-08-02 10:11:23,034 [INFO] trend_hunter.local_llm: Analyzing metadata for video '3 Mind-Blowing Gadgets Under $...' using Ollama (qwen3:4b)
+2026-08-02 10:11:55,114 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 10:11:55,114 [INFO] trend_hunter.scoring: Video viral score: 73.83 (Category: Technology)
+2026-08-02 10:11:55,114 [INFO] trend_hunter.scoring: Calculating viral score for video: https://www.tiktok.com/@future_tech/video/7399000000000000002
+2026-08-02 10:11:55,114 [INFO] trend_hunter.local_llm: Analyzing metadata for video 'This new AI translation earbud...' using Ollama (qwen3:4b)
+2026-08-02 10:12:27,169 [WARNING] trend_hunter.local_llm: Ollama metadata analysis failed or timed out: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=30.0). Falling back to rule-based heuristics.
+2026-08-02 10:12:27,169 [INFO] trend_hunter.scoring: Video viral score: 76.02 (Category: Technology)
+2026-08-02 10:12:27,169 [INFO] trend_hunter.workflow: Processing technology candidate: https://www.facebook.com/reel/7999000000000000004 (Initial Score: 83.54)...
+2026-08-02 10:12:27,171 [INFO] trend_hunter.downloader: Downloading video from: https://www.facebook.com/reel/7999000000000000004 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 10:12:27,171 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\downloads\video\facebook_cookies_netscape.txt
+2026-08-02 10:12:30,300 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [facebook] 7999000000000000004: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 907, in _request_webpage
+    return self._downloader.urlopen(self._create_request(url_or_request, data, headers, query, extensions))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 4305, in urlopen
+    return self._request_director.send(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\networking\common.py", line 117, in send
+    response = handler.send(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\networking\_helper.py", line 194, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\networking\common.py", line 359, in send
+    return self._send(request)
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\networking\_requests.py", line 361, in _send
+    raise HTTPError(res, redirect_loop=max_redirects_exceeded)
+yt_dlp.networking.exceptions.HTTPError: HTTP Error 404: Not Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1732, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1867, in __extract_info
+    ie_result = ie.extract(url)
+                ^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 765, in extract
+    ie_result = self._real_extract(url)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\facebook.py", line 883, in _real_extract
+    return self._extract_from_url(real_url, video_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\facebook.py", line 803, in _extract_from_url
+    tahoe_data = self._download_webpage(
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 1197, in _download_webpage
+    return self.__download_webpage(url_or_request, video_id, note, errnote, None, fatal, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 1148, in download_content
+    res = getattr(self, download_handle.__name__)(url_or_request, video_id, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 971, in _download_webpage_handle
+    urlh = self._request_webpage(url_or_request, video_id, note, errnote, fatal, data=data,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 920, in _request_webpage
+    raise ExtractorError(errmsg, cause=err, video_id=video_id)
+yt_dlp.utils.ExtractorError: [facebook] 7999000000000000004: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\tools\downloader.py", line 196, in download_video
+    info_dict = ydl.extract_info(url, download=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1721, in extract_info
+    return self.__extract_info(url, self.get_info_extractor(key), download, extra_info, process)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1732, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1888, in __extract_info
+    return self.process_ie_result(ie_result, download, extra_info)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1967, in process_ie_result
+    return self.extract_info(
+           ^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1721, in extract_info
+    return self.__extract_info(url, self.get_info_extractor(key), download, extra_info, process)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1750, in wrapper
+    self.report_error(str(e), e.format_traceback())
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1166, in report_error
+    self.trouble(f'{self._format_err("ERROR:", self.Styles.ERROR)} {message}', *args, **kwargs)
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1104, in trouble
+    raise DownloadError(message, exc_info)
+yt_dlp.utils.DownloadError: ERROR: [facebook] 7999000000000000004: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
+
+2026-08-02 10:12:30,300 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for 7999000000000000004...
+2026-08-02 10:12:30,673 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\video\7999000000000000004.mp4
+2026-08-02 10:12:30,675 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7999000000000000004.mp4 using Whisper model: base
+2026-08-02 10:12:30,675 [INFO] trend_hunter.transcriber: Detected mock video ID '7999000000000000004'. Returning pre-defined transcript.
+2026-08-02 10:12:30,676 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 1/3)
+2026-08-02 10:12:32,728 [WARNING] trend_hunter.local_llm: Hermes query attempt 1 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:12:34,728 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 2/3)
+2026-08-02 10:12:36,787 [WARNING] trend_hunter.local_llm: Hermes query attempt 2 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:12:40,787 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 3/3)
+2026-08-02 10:12:42,827 [WARNING] trend_hunter.local_llm: Hermes query attempt 3 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:12:42,827 [ERROR] trend_hunter.local_llm: Failed to perform DeepSeek tech analysis: All Hermes model query attempts failed. Last error: 404 Client Error: Not Found for url: http://localhost:11434/api/chat. Falling back to default heuristic.
+2026-08-02 10:12:42,827 [INFO] trend_hunter.workflow: AI Decision for https://www.facebook.com/reel/7999000000000000004: Action=DOWNLOAD, Score=80, Subcategory=Smart Technology
+2026-08-02 10:12:42,828 [INFO] trend_hunter.workflow: [SUCCESS] AI-APPROVED & downloaded video #1/5: https://www.facebook.com/reel/7999000000000000004
+2026-08-02 10:12:42,828 [INFO] trend_hunter.workflow: Processing technology candidate: https://www.tiktok.com/@future_tech/video/7399000000000000002 (Initial Score: 76.02)...
+2026-08-02 10:12:42,829 [INFO] trend_hunter.downloader: Downloading video from: https://www.tiktok.com/@future_tech/video/7399000000000000002 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 10:12:42,829 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\config\cookies.txt
+2026-08-02 10:12:45,510 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [TikTok] 7399000000000000002: Your IP address is blocked from accessing this post
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1732, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1867, in __extract_info
+    ie_result = ie.extract(url)
+                ^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 765, in extract
+    ie_result = self._real_extract(url)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\tiktok.py", line 994, in _real_extract
+    raise ExtractorError('Your IP address is blocked from accessing this post', expected=True)
+yt_dlp.utils.ExtractorError: [TikTok] 7399000000000000002: Your IP address is blocked from accessing this post
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\tools\downloader.py", line 196, in download_video
+    info_dict = ydl.extract_info(url, download=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1721, in extract_info
+    return self.__extract_info(url, self.get_info_extractor(key), download, extra_info, process)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1750, in wrapper
+    self.report_error(str(e), e.format_traceback())
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1166, in report_error
+    self.trouble(f'{self._format_err("ERROR:", self.Styles.ERROR)} {message}', *args, **kwargs)
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1104, in trouble
+    raise DownloadError(message, exc_info)
+yt_dlp.utils.DownloadError: ERROR: [TikTok] 7399000000000000002: Your IP address is blocked from accessing this post
+
+2026-08-02 10:12:45,511 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for 7399000000000000002...
+2026-08-02 10:12:45,854 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000002.mp4
+2026-08-02 10:12:45,857 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000002.mp4 using Whisper model: base
+2026-08-02 10:12:45,857 [INFO] trend_hunter.transcriber: Detected mock video ID '7399000000000000002'. Returning pre-defined transcript.
+2026-08-02 10:12:45,857 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 1/3)
+2026-08-02 10:12:47,900 [WARNING] trend_hunter.local_llm: Hermes query attempt 1 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:12:49,901 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 2/3)
+2026-08-02 10:12:51,966 [WARNING] trend_hunter.local_llm: Hermes query attempt 2 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:12:55,967 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 3/3)
+2026-08-02 10:12:58,041 [WARNING] trend_hunter.local_llm: Hermes query attempt 3 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:12:58,042 [ERROR] trend_hunter.local_llm: Failed to perform DeepSeek tech analysis: All Hermes model query attempts failed. Last error: 404 Client Error: Not Found for url: http://localhost:11434/api/chat. Falling back to default heuristic.
+2026-08-02 10:12:58,042 [INFO] trend_hunter.workflow: AI Decision for https://www.tiktok.com/@future_tech/video/7399000000000000002: Action=DOWNLOAD, Score=80, Subcategory=Smart Technology
+2026-08-02 10:12:58,043 [INFO] trend_hunter.workflow: [SUCCESS] AI-APPROVED & downloaded video #2/5: https://www.tiktok.com/@future_tech/video/7399000000000000002
+2026-08-02 10:12:58,043 [INFO] trend_hunter.workflow: Processing technology candidate: https://www.tiktok.com/@tech_unboxed/video/7399000000000000001 (Initial Score: 73.83)...
+2026-08-02 10:12:58,044 [INFO] trend_hunter.downloader: Downloading video from: https://www.tiktok.com/@tech_unboxed/video/7399000000000000001 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 10:12:58,044 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\config\cookies.txt
+2026-08-02 10:12:58,872 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [TikTok] 7399000000000000001: Your IP address is blocked from accessing this post
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1732, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1867, in __extract_info
+    ie_result = ie.extract(url)
+                ^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 765, in extract
+    ie_result = self._real_extract(url)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\tiktok.py", line 994, in _real_extract
+    raise ExtractorError('Your IP address is blocked from accessing this post', expected=True)
+yt_dlp.utils.ExtractorError: [TikTok] 7399000000000000001: Your IP address is blocked from accessing this post
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\tools\downloader.py", line 196, in download_video
+    info_dict = ydl.extract_info(url, download=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1721, in extract_info
+    return self.__extract_info(url, self.get_info_extractor(key), download, extra_info, process)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1750, in wrapper
+    self.report_error(str(e), e.format_traceback())
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1166, in report_error
+    self.trouble(f'{self._format_err("ERROR:", self.Styles.ERROR)} {message}', *args, **kwargs)
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1104, in trouble
+    raise DownloadError(message, exc_info)
+yt_dlp.utils.DownloadError: ERROR: [TikTok] 7399000000000000001: Your IP address is blocked from accessing this post
+
+2026-08-02 10:12:58,873 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for 7399000000000000001...
+2026-08-02 10:12:59,382 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000001.mp4
+2026-08-02 10:12:59,384 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000001.mp4 using Whisper model: base
+2026-08-02 10:12:59,385 [INFO] trend_hunter.transcriber: Detected mock video ID '7399000000000000001'. Returning pre-defined transcript.
+2026-08-02 10:12:59,385 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 1/3)
+2026-08-02 10:13:01,455 [WARNING] trend_hunter.local_llm: Hermes query attempt 1 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:13:03,456 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 2/3)
+2026-08-02 10:13:05,527 [WARNING] trend_hunter.local_llm: Hermes query attempt 2 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:13:09,528 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 3/3)
+2026-08-02 10:13:11,569 [WARNING] trend_hunter.local_llm: Hermes query attempt 3 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:13:11,569 [ERROR] trend_hunter.local_llm: Failed to perform DeepSeek tech analysis: All Hermes model query attempts failed. Last error: 404 Client Error: Not Found for url: http://localhost:11434/api/chat. Falling back to default heuristic.
+2026-08-02 10:13:11,569 [INFO] trend_hunter.workflow: AI Decision for https://www.tiktok.com/@tech_unboxed/video/7399000000000000001: Action=DOWNLOAD, Score=80, Subcategory=Smart Technology
+2026-08-02 10:13:11,571 [INFO] trend_hunter.workflow: [SUCCESS] AI-APPROVED & downloaded video #3/5: https://www.tiktok.com/@tech_unboxed/video/7399000000000000001
+2026-08-02 10:13:11,571 [INFO] trend_hunter.workflow: Processing technology candidate: https://www.douyin.com/video/7399000000000000005 (Initial Score: 71.97)...
+2026-08-02 10:13:11,571 [INFO] trend_hunter.downloader: Attempting to download Douyin video via Douyin_TikTok_Download_API: https://www.douyin.com/video/7399000000000000005
+2026-08-02 10:13:11,572 [INFO] trend_hunter.downloader: Calling Douyin WTF API: https://douyin.wtf/api/hybrid/video_data?url=https://www.douyin.com/video/7399000000000000005&minimal=false
+2026-08-02 10:13:14,198 [ERROR] trend_hunter.downloader: Failed download via Douyin API: 400 Client Error: Bad Request for url: https://douyin.wtf/api/hybrid/video_data?url=https://www.douyin.com/video/7399000000000000005&minimal=false
+2026-08-02 10:13:14,199 [WARNING] trend_hunter.downloader: Douyin API download failed, falling back to standard yt-dlp.
+2026-08-02 10:13:14,199 [INFO] trend_hunter.downloader: Downloading video from: https://www.douyin.com/video/7399000000000000005 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 10:13:14,199 [INFO] trend_hunter.downloader: No cookies file applied to this download (attempting standard download).
+2026-08-02 10:13:14,642 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [Douyin] 7399000000000000005: Fresh cookies (not necessarily logged in) are needed
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1732, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1867, in __extract_info
+    ie_result = ie.extract(url)
+                ^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 765, in extract
+    ie_result = self._real_extract(url)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\tiktok.py", line 1484, in _real_extract
+    raise ExtractorError(
+yt_dlp.utils.ExtractorError: [Douyin] 7399000000000000005: Fresh cookies (not necessarily logged in) are needed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\tools\downloader.py", line 196, in download_video
+    info_dict = ydl.extract_info(url, download=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1721, in extract_info
+    return self.__extract_info(url, self.get_info_extractor(key), download, extra_info, process)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1750, in wrapper
+    self.report_error(str(e), e.format_traceback())
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1166, in report_error
+    self.trouble(f'{self._format_err("ERROR:", self.Styles.ERROR)} {message}', *args, **kwargs)
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1104, in trouble
+    raise DownloadError(message, exc_info)
+yt_dlp.utils.DownloadError: ERROR: [Douyin] 7399000000000000005: Fresh cookies (not necessarily logged in) are needed
+
+2026-08-02 10:13:14,642 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for 7399000000000000005...
+2026-08-02 10:13:14,971 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000005.mp4
+2026-08-02 10:13:14,973 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\video\7399000000000000005.mp4 using Whisper model: base
+2026-08-02 10:13:14,973 [INFO] trend_hunter.transcriber: Detected mock video ID '7399000000000000005'. Returning pre-defined transcript.
+2026-08-02 10:13:14,973 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 1/3)
+2026-08-02 10:13:17,046 [WARNING] trend_hunter.local_llm: Hermes query attempt 1 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:13:19,046 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 2/3)
+2026-08-02 10:13:21,085 [WARNING] trend_hunter.local_llm: Hermes query attempt 2 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:13:25,086 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 3/3)
+2026-08-02 10:13:27,144 [WARNING] trend_hunter.local_llm: Hermes query attempt 3 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:13:27,144 [ERROR] trend_hunter.local_llm: Failed to perform DeepSeek tech analysis: All Hermes model query attempts failed. Last error: 404 Client Error: Not Found for url: http://localhost:11434/api/chat. Falling back to default heuristic.
+2026-08-02 10:13:27,144 [INFO] trend_hunter.workflow: AI Decision for https://www.douyin.com/video/7399000000000000005: Action=DOWNLOAD, Score=80, Subcategory=Other
+2026-08-02 10:13:27,146 [INFO] trend_hunter.workflow: [SUCCESS] AI-APPROVED & downloaded video #4/5: https://www.douyin.com/video/7399000000000000005
+2026-08-02 10:13:27,146 [INFO] trend_hunter.workflow: Processing technology candidate: https://www.facebook.com/reel/8999000000000000003 (Initial Score: 70.63)...
+2026-08-02 10:13:27,147 [INFO] trend_hunter.downloader: Downloading video from: https://www.facebook.com/reel/8999000000000000003 to folder: D:\Work\AFFLIATE\trend_hunter\downloads\video using yt-dlp
+2026-08-02 10:13:27,147 [INFO] trend_hunter.downloader: Applying cookies file to download: D:\Work\AFFLIATE\trend_hunter\downloads\video\facebook_cookies_netscape.txt
+2026-08-02 10:13:29,766 [ERROR] trend_hunter.downloader: yt-dlp download failed: ERROR: [facebook] 8999000000000000003: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 907, in _request_webpage
+    return self._downloader.urlopen(self._create_request(url_or_request, data, headers, query, extensions))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 4305, in urlopen
+    return self._request_director.send(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\networking\common.py", line 117, in send
+    response = handler.send(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\networking\_helper.py", line 194, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\networking\common.py", line 359, in send
+    return self._send(request)
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\networking\_requests.py", line 361, in _send
+    raise HTTPError(res, redirect_loop=max_redirects_exceeded)
+yt_dlp.networking.exceptions.HTTPError: HTTP Error 404: Not Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1732, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1867, in __extract_info
+    ie_result = ie.extract(url)
+                ^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 765, in extract
+    ie_result = self._real_extract(url)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\facebook.py", line 883, in _real_extract
+    return self._extract_from_url(real_url, video_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\facebook.py", line 803, in _extract_from_url
+    tahoe_data = self._download_webpage(
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 1197, in _download_webpage
+    return self.__download_webpage(url_or_request, video_id, note, errnote, None, fatal, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 1148, in download_content
+    res = getattr(self, download_handle.__name__)(url_or_request, video_id, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 971, in _download_webpage_handle
+    urlh = self._request_webpage(url_or_request, video_id, note, errnote, fatal, data=data,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\extractor\common.py", line 920, in _request_webpage
+    raise ExtractorError(errmsg, cause=err, video_id=video_id)
+yt_dlp.utils.ExtractorError: [facebook] 8999000000000000003: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Work\AFFLIATE\trend_hunter\tools\downloader.py", line 196, in download_video
+    info_dict = ydl.extract_info(url, download=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1721, in extract_info
+    return self.__extract_info(url, self.get_info_extractor(key), download, extra_info, process)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1732, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1888, in __extract_info
+    return self.process_ie_result(ie_result, download, extra_info)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1967, in process_ie_result
+    return self.extract_info(
+           ^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1721, in extract_info
+    return self.__extract_info(url, self.get_info_extractor(key), download, extra_info, process)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1750, in wrapper
+    self.report_error(str(e), e.format_traceback())
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1166, in report_error
+    self.trouble(f'{self._format_err("ERROR:", self.Styles.ERROR)} {message}', *args, **kwargs)
+  File "D:\Work\AFFLIATE\trend_hunter\.venv\Lib\site-packages\yt_dlp\YoutubeDL.py", line 1104, in trouble
+    raise DownloadError(message, exc_info)
+yt_dlp.utils.DownloadError: ERROR: [facebook] 8999000000000000003: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)
+
+2026-08-02 10:13:29,766 [INFO] trend_hunter.downloader: Mock fallback enabled. Downloading public sample video from https://www.w3schools.com/html/mov_bbb.mp4 as placeholder for 8999000000000000003...
+2026-08-02 10:13:30,056 [INFO] trend_hunter.downloader: Successfully downloaded fallback placeholder video to D:\Work\AFFLIATE\trend_hunter\downloads\video\8999000000000000003.mp4
+2026-08-02 10:13:30,059 [INFO] trend_hunter.transcriber: Transcribing video: D:\Work\AFFLIATE\trend_hunter\downloads\video\8999000000000000003.mp4 using Whisper model: base
+2026-08-02 10:13:30,059 [INFO] trend_hunter.transcriber: Detected mock video ID '8999000000000000003'. Returning pre-defined transcript.
+2026-08-02 10:13:30,059 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 1/3)
+2026-08-02 10:13:32,137 [WARNING] trend_hunter.local_llm: Hermes query attempt 1 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:13:34,138 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 2/3)
+2026-08-02 10:13:36,195 [WARNING] trend_hunter.local_llm: Hermes query attempt 2 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:13:40,196 [INFO] trend_hunter.local_llm: Sending prompt to Hermes endpoint: http://localhost:11434/api/chat using model: deepseek-r1:1.5b (Attempt 3/3)
+2026-08-02 10:13:42,248 [WARNING] trend_hunter.local_llm: Hermes query attempt 3 failed: 404 Client Error: Not Found for url: http://localhost:11434/api/chat
+2026-08-02 10:13:42,248 [ERROR] trend_hunter.local_llm: Failed to perform DeepSeek tech analysis: All Hermes model query attempts failed. Last error: 404 Client Error: Not Found for url: http://localhost:11434/api/chat. Falling back to default heuristic.
+2026-08-02 10:13:42,248 [INFO] trend_hunter.workflow: AI Decision for https://www.facebook.com/reel/8999000000000000003: Action=DOWNLOAD, Score=80, Subcategory=Smart Technology
+2026-08-02 10:13:42,250 [INFO] trend_hunter.workflow: [SUCCESS] AI-APPROVED & downloaded video #5/5: https://www.facebook.com/reel/8999000000000000003
+2026-08-02 10:13:42,251 [INFO] trend_hunter.workflow: Target of 5 downloads reached. Video https://www.douyin.com/video/7399000000000000006 (Score: 65.11) saved as metadata-only.
+2026-08-02 10:13:42,251 [INFO] trend_hunter.workflow: Target of 5 downloads reached. Video https://www.tiktok.com/@xvxz.klyno/video/7622549258411003144 (Score: 8.0) saved as metadata-only.
+2026-08-02 10:13:42,255 [INFO] trend_hunter.workflow: Saved run summary report to D:\Work\AFFLIATE\trend_hunter\outputs\summary_tech_20260802.json

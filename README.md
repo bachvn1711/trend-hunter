@@ -124,3 +124,42 @@ python main.py --category Cooking --limit 5 --mock-fallback true
    - The cycle terminates once the target count (e.g., 5 to 8 successful downloads) is reached.
    - Remaining candidates are stored as `metadata_only` in SQLite database to save resources.
 5. **Output**: Automatically dumps execution summary reports to `/outputs/summary_YYYYMMDD.json` and logs errors to `/outputs/errors.log`.
+
+---
+
+## 🤖 AI-Powered Technology Analysis & Downloading (Hermes & DeepSeek R1)
+
+TrendHunter includes an advanced AI-powered workflow designed specifically for the **Technology** category. It leverages the **DeepSeek R1 1.5B** reasoning model via the **Hermes** API integration to evaluate, sub-classify (`Funny Technology` / `Smart Technology`), and conditionally download viral videos.
+
+### ⚙️ Hermes & DeepSeek Configuration
+Configure these settings in `config/settings.py` or via environment variables:
+*   `HERMES_ENDPOINT`: Base URL of the model endpoint (default: `http://localhost:11434` for Ollama). Supports standard Ollama and OpenAI-compatible `/v1/chat/completions` paths.
+*   `HERMES_MODEL`: Model name (default: `deepseek-r1:1.5b`).
+*   `HERMES_TIMEOUT`: Maximum execution time in seconds for analysis queries (default: `60.0`).
+*   `HERMES_RETRY_LIMIT`: Retry limit for model queries (default: `3`).
+
+### 🚀 How to Run
+Trigger the AI-powered Technology run directly from the CLI:
+```bash
+python main.py --category Technology --limit 5
+```
+Or interactively, run the script and type `Technology` (or `Tech`) when prompted.
+
+### 📦 Output
+For every successful candidate where the model recommends `"download"`:
+1. The `.mp4` video is downloaded and saved to `downloads/video/`.
+2. A corresponding structured JSON metadata file is created under `downloads/video/<video_id>.json` storing:
+   - `summary`
+   - `detected_subcategory`
+   - `trend_score`
+   - `trending_reasons`
+   - `topics_and_keywords`
+   - `recommended_action`
+3. SQLite database schema dynamically adds and updates new analysis columns.
+
+### 🧪 Running Tests
+We use `pytest` for unit and integration testing:
+```bash
+# Execute test suite
+python -m pytest
+```

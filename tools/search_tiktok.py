@@ -154,6 +154,17 @@ def get_dummy_publish_time() -> str:
     return dt.isoformat() + "Z"
 
 def get_cached_tiktok_records(query: str, max_results: int) -> List[VideoRecord]:
+    # Check if this is for the decor category
+    query_lower = query.lower()
+    if "decor" in query_lower:
+        from config.mock_data import get_decor_videos_for_platform
+        decor_dicts = get_decor_videos_for_platform("tiktok")
+        return [VideoRecord(**v) for v in decor_dicts][:max_results]
+    elif "tech" in query_lower:
+        from config.mock_data import get_tech_videos_for_platform
+        tech_dicts = get_tech_videos_for_platform("tiktok")
+        return [VideoRecord(**v) for v in tech_dicts][:max_results]
+
     # Real verified TikTok videos (static database snapshot for testing/fallback)
     static_pool = [
         VideoRecord(

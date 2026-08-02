@@ -14,6 +14,7 @@ from tools.search_facebook import search_facebook_reels
 from tools.downloader import download_video
 from tools.transcriber import transcribe_video
 from tools.vision_local import analyze_video_vision
+from tools.local_llm import analyze_tech_trend
 from agent.scoring import calculate_viral_score
 
 # Configure logging
@@ -273,3 +274,348 @@ def run_workflow_cycle(category: str = None, target_downloads: int = None) -> Di
         logger.error(f"Failed to write summary report file: {re}")
         
     return summary
+
+def run_url_list_workflow(url_file_path: str) -> Dict[str, Any]:
+    """
+    Reads a list of URLs from url_file_path, downloads each, transcribes,
+    analyzes, scores, and updates the SQLite database.
+    """
+    logger.info(f"Starting URL list download and analysis cycle for file: {url_file_path}...")
+    init_db()
+    
+    path = Path(url_file_path).resolve()
+    if not path.exists():
+        raise FileNotFoundError(f"URL list file not found at: {url_file_path}")
+        
+    with open(path, "r", encoding="utf-8") as f:
+        urls = [line.strip() for line in f if line.strip() and not line.strip().startswith("#")]
+        
+    logger.info(f"Found {len(urls)} URLs to process.")
+    
+    downloaded_items = []
+    errors_logged = []
+    
+    for url in urls:
+        logger.info(f"Processing URL: {url}...")
+        try:
+            # Determine platform
+            url_lower = url.lower()
+            if "tiktok.com" in url_lower:
+                platform = "tiktok"
+            elif "douyin.com" in url_lower:
+                platform = "douyin"
+            elif "facebook.com" in url_lower or "fb.watch" in url_lower:
+                platform = "facebook"
+            else:
+                platform = "other"
+                
+            # Step 1: Download Video
+            download_res = download_video(url, str(DOWNLOAD_DIR))
+            if download_res.get("status") != "success":
+                raise Exception(download_res.get("error_message") or "Download failed")
+                
+            local_path = download_res["local_path"]
+            metadata = download_res.get("metadata") or {}
+            
+            # Extract hashtags from title
+            title = metadata.get("title", "")
+            hashtags = [word.strip("#") for word in title.split() if word.startswith("#")]
+            
+            # Format publish time from upload_date (YYYYMMDD to ISO)
+            upload_date = metadata.get("upload_date", "")
+            publish_time = datetime.utcnow().isoformat() + "Z"
+            if upload_date and len(upload_date) == 8:
+                try:
+                    publish_time = datetime.strptime(upload_date, "%Y%m%d").isoformat() + "Z"
+                except Exception:
+                    pass
+            
+            # Calculate engagement rate
+            views = metadata.get("views") or 0
+            likes = metadata.get("likes") or 0
+            comments = metadata.get("comments") or 0
+            shares = metadata.get("shares") or 0
+            engagement_rate = 0.0
+            if views > 0:
+                engagement_rate = ((likes + comments + shares) / views) * 100
+                
+            # Create a VideoRecord
+            record = VideoRecord(
+                platform=platform,
+                url=url,
+                creator=metadata.get("creator") or "unknown_creator",
+                title=title,
+                hashtags=hashtags,
+                views=views,
+                likes=likes,
+                comments=comments,
+                shares=shares,
+                publish_time=publish_time,
+                engagement_rate=engagement_rate,
+                status="fully_processed",
+                local_path=local_path
+            )
+            
+            # Step 2: Transcribe Video
+            transcript = transcribe_video(local_path)
+            record.transcript = transcript
+            
+            # Step 3: Vision Analyze Video
+            vision_analysis = analyze_video_vision(local_path)
+            record.hook_analysis = vision_analysis.get("hook_analysis")
+            record.visual_style = vision_analysis.get("visual_style")
+            record.pacing = vision_analysis.get("pacing")
+            
+            # Step 4: Calculate final score and breakdown
+            viral_score, breakdown = calculate_viral_score(record)
+            record.viral_score = viral_score
+            record.category = breakdown["category"]
+            
+            # Save to database
+            save_video_record(record)
+            
+            downloaded_items.append({
+                "url": record.url,
+                "score": record.viral_score,
+                "category": record.category,
+                "local_path": local_path,
+                "hook_analysis": record.hook_analysis,
+                "transcript": transcript
+            })
+            logger.info(f"[SUCCESS] Successfully processed URL: {url} -> Score: {viral_score}")
+            
+        except Exception as e:
+            err_msg = f"Failed to process URL {url}: {str(e)}"
+            logger.error(err_msg)
+            errors_logged.append({
+                "platform": "url_download",
+                "error_message": err_msg
+            })
+            
+    summary = {
+        "execution_status": "SUCCESS" if not errors_logged else "PARTIAL_SUCCESS",
+        "total_discovered": len(urls),
+        "unique_candidates": len(urls),
+        "downloaded_count": len(downloaded_items),
+        "downloaded_items": downloaded_items,
+        "errors_logged": errors_logged
+    }
+    
+    # Save Report summary
+    today_str = datetime.now().strftime("%Y%m%d")
+    report_file = OUTPUT_DIR / f"summary_urls_{today_str}.json"
+    try:
+        with open(report_file, "w", encoding="utf-8") as f:
+            json.dump(summary, f, indent=2, ensure_ascii=False)
+        logger.info(f"Saved run summary report to {report_file}")
+    except Exception as re:
+        logger.error(f"Failed to write summary report file: {re}")
+        
+    return summary
+
+def run_tech_workflow(target_downloads: int = None) -> Dict[str, Any]:
+    """
+    Runs an AI-powered search, analysis, and download cycle specifically for the Technology category.
+    Uses DeepSeek R1 via Hermes to evaluate candidates and download exactly 5 eligible videos.
+    """
+    import os
+    from config.settings import DEFAULT_TECH_DOWNLOADS
+    if target_downloads is None:
+        target_downloads = DEFAULT_TECH_DOWNLOADS
+        
+    logger.info(f"Initializing AI-powered Technology workflow cycle (Target Downloads: {target_downloads})...")
+    init_db()
+    
+    # Target subcategories Funny Technology and Smart Technology search queries
+    queries_to_run = ["Funny Technology", "Smart Technology", "Technology trends"]
+    logger.info(f"Target queries for Technology execution cycle: {queries_to_run}")
+    
+    raw_discovered_count = 0
+    candidates_pool: List[VideoRecord] = []
+    errors_logged: List[Dict[str, str]] = []
+    
+    platforms = {
+        "tiktok": search_tiktok,
+        "douyin": search_douyin,
+        "facebook": search_facebook_reels
+    }
+    
+    # STEP 1: MULTI-PLATFORM DISCOVERY
+    for query in queries_to_run:
+        for platform_name, search_func in platforms.items():
+            try:
+                results = run_platform_search_with_retry(
+                    search_func, query, MAX_RESULTS_PER_QUERY, platform_name
+                )
+                raw_discovered_count += len(results)
+                candidates_pool.extend(results)
+            except Exception as e:
+                err_msg = f"Search failed for query '{query}': {str(e)}"
+                error_logger.error(f"[{platform_name.upper()}] {err_msg}")
+                errors_logged.append({
+                    "platform": platform_name,
+                    "error_message": err_msg
+                })
+                continue
+
+    # STEP 2: DEDUPLICATION
+    unique_candidates = deduplicate_candidates(candidates_pool)
+    
+    # STEP 3: INITIAL HEURISTIC SCORING & SORT BY SCORE DESCENDING
+    scored_candidates = []
+    for record in unique_candidates:
+        viral_score, breakdown = calculate_viral_score(record)
+        record.viral_score = viral_score
+        record.category = "Technology" # Force category
+        scored_candidates.append(record)
+        
+    scored_candidates.sort(key=lambda x: x.viral_score if x.viral_score is not None else 0.0, reverse=True)
+    
+    # STEP 4: DOWNLOAD, TRANSCRIBE, AI-EVALUATE AND CONDITIONAL KEEP LOOP
+    downloaded_items = []
+    downloaded_count = 0
+    
+    for record in scored_candidates:
+        if downloaded_count >= target_downloads:
+            logger.info(f"Target of {target_downloads} downloads reached. Video {record.url} (Score: {record.viral_score}) saved as metadata-only.")
+            record.status = "metadata_only"
+            save_video_record(record)
+            continue
+            
+        logger.info(f"Processing technology candidate: {record.url} (Initial Score: {record.viral_score})...")
+        
+        # Step 4a: Download Video
+        download_res = download_video(record.url, str(DOWNLOAD_DIR))
+        if download_res.get("status") != "success":
+            logger.error(f"[FAILED] Failed to download video {record.url}. Trying next candidate...")
+            record.status = "download_failed"
+            save_video_record(record)
+            continue
+            
+        local_path = download_res["local_path"]
+        record.local_path = local_path
+        
+        # Step 4b: Transcribe Video
+        transcript = transcribe_video(local_path)
+        record.transcript = transcript
+        
+        # Step 4c: AI-powered Trend Analysis
+        metadata = {
+            "title": record.title,
+            "description": record.title,
+            "creator": record.creator,
+            "views": record.views,
+            "likes": record.likes,
+            "comments": record.comments,
+            "shares": record.shares,
+            "publish_time": record.publish_time,
+            "duration": 30 # standard placeholder
+        }
+        
+        try:
+            analysis = analyze_tech_trend(metadata, transcript)
+            summary_text = analysis.get("summary", "")
+            subcategory = analysis.get("detected_subcategory", "Other")
+            trend_score = analysis.get("trend_score", 50)
+            trending_reasons = analysis.get("trending_reasons", [])
+            topics_and_keywords = analysis.get("topics_and_keywords", [])
+            recommended_action = analysis.get("recommended_action", "skip")
+            
+            # Map Pydantic and db attributes
+            record.subcategory = subcategory
+            record.ai_summary = summary_text
+            record.ai_trend_score = trend_score
+            record.trending_reasons = trending_reasons
+            record.topics_and_keywords = topics_and_keywords
+            record.recommended_action = recommended_action
+            record.viral_score = float(trend_score)
+            
+            logger.info(f"AI Decision for {record.url}: Action={recommended_action.upper()}, Score={trend_score}, Subcategory={subcategory}")
+            
+            if recommended_action == "download":
+                # Save structured JSON file to disk alongside the downloaded video
+                video_filename = os.path.splitext(os.path.basename(local_path))[0]
+                json_path = DOWNLOAD_DIR / f"{video_filename}.json"
+                
+                metadata_file_output = {
+                    "url": record.url,
+                    "summary": summary_text,
+                    "detected_subcategory": subcategory,
+                    "trend_score": trend_score,
+                    "trending_reasons": trending_reasons,
+                    "topics_and_keywords": topics_and_keywords,
+                    "recommended_action": recommended_action
+                }
+                
+                with open(json_path, "w", encoding="utf-8") as f:
+                    json.dump(metadata_file_output, f, indent=2, ensure_ascii=False)
+                    
+                record.status = "fully_processed"
+                save_video_record(record)
+                
+                downloaded_items.append({
+                    "url": record.url,
+                    "score": float(trend_score),
+                    "category": subcategory,
+                    "local_path": local_path,
+                    "metadata_json_path": str(json_path),
+                    "summary": summary_text,
+                    "transcript": transcript
+                })
+                downloaded_count += 1
+                logger.info(f"[SUCCESS] AI-APPROVED & downloaded video #{downloaded_count}/{target_downloads}: {record.url}")
+            else:
+                # Skip video: delete local MP4 file to clean space
+                try:
+                    if os.path.exists(local_path):
+                        os.remove(local_path)
+                        logger.info(f"Safely removed skipped video file: {local_path}")
+                except Exception as de:
+                    logger.warning(f"Failed to delete skipped video file: {de}")
+                    
+                record.status = "skipped_by_ai"
+                save_video_record(record)
+                logger.info(f"[SKIPPED] AI rejected video: {record.url}")
+                
+        except Exception as ae:
+            err_msg = f"AI analysis crashed for {record.url}: {str(ae)}"
+            logger.error(err_msg)
+            errors_logged.append({
+                "platform": "ai_analysis",
+                "error_message": err_msg
+            })
+            # Clean up local file on analysis crash to be safe
+            try:
+                if os.path.exists(local_path):
+                    os.remove(local_path)
+            except Exception:
+                pass
+            record.status = "skipped_by_ai"
+            save_video_record(record)
+
+    status = "SUCCESS"
+    if errors_logged:
+        status = "PARTIAL_SUCCESS"
+        
+    summary = {
+        "execution_status": status,
+        "total_discovered": raw_discovered_count,
+        "unique_candidates": len(scored_candidates),
+        "downloaded_count": len(downloaded_items),
+        "downloaded_items": downloaded_items,
+        "errors_logged": errors_logged
+    }
+    
+    # Save Report summary
+    today_str = datetime.now().strftime("%Y%m%d")
+    report_file = OUTPUT_DIR / f"summary_tech_{today_str}.json"
+    try:
+        with open(report_file, "w", encoding="utf-8") as f:
+            json.dump(summary, f, indent=2, ensure_ascii=False)
+        logger.info(f"Saved run summary report to {report_file}")
+    except Exception as re:
+        logger.error(f"Failed to write summary report file: {re}")
+        
+    return summary
+
+

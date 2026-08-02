@@ -179,7 +179,6 @@ def download_video(url: str, target_dir: str = "downloads") -> Dict[str, Any]:
         'quiet': True,
         'no_warnings': True,
         'ignoreerrors': False,
-        'impersonate': 'chrome',  # Mimic browser to bypass platform bot detection
         'http_headers': {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         }
@@ -212,16 +211,68 @@ def download_video(url: str, target_dir: str = "downloads") -> Dict[str, Any]:
             if not os.path.exists(local_path):
                 raise Exception(f"Video file was downloaded but could not be located at {expected_filename}")
                 
+            # Extract metadata from info_dict
+            metadata = {
+                "title": info_dict.get("title") or info_dict.get("description") or "",
+                "creator": info_dict.get("uploader") or info_dict.get("creator") or info_dict.get("channel") or "unknown",
+                "views": info_dict.get("view_count") or 0,
+                "likes": info_dict.get("like_count") or 0,
+                "comments": info_dict.get("comment_count") or 0,
+                "shares": info_dict.get("repost_count") or info_dict.get("share_count") or 0,
+                "upload_date": info_dict.get("upload_date") or ""
+            }
+            
             logger.info(f"Successfully downloaded video. Saved to {local_path}")
             return {
                 "status": "success",
                 "local_path": str(Path(local_path).resolve()),
-                "filename": os.path.basename(local_path)
+                "filename": os.path.basename(local_path),
+                "metadata": metadata
             }
             
     except Exception as e:
-        error_msg = f"yt-dlp download failed: {str(e)}"
+        import traceback
+        error_msg = f"yt-dlp download failed: {str(e)}\n{traceback.format_exc()}"
         logger.error(error_msg)
+        
+        # Intercept download failure and fall back to public sample video download if mock fallback is enabled
+        from config.settings import USE_MOCK_FALLBACK
+        if USE_MOCK_FALLBACK:
+            try:
+                from config.mock_data import ALL_MOCK_VIDEOS
+                matching_video = None
+                for v in ALL_MOCK_VIDEOS:
+                    if v["url"] == url or v["video_id"] in url:
+                        matching_video = v
+                        break
+                
+                if matching_video:
+                    fallback_video_url = "https://www.w3schools.com/html/mov_bbb.mp4"
+                    video_id = matching_video["video_id"]
+                    output_file = target_path / f"{video_id}.mp4"
+                    
+                    logger.info(f"Mock fallback enabled. Downloading public sample video from {fallback_video_url} as placeholder for {video_id}...")
+                    
+                    headers = {
+                        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                    }
+                    vid_res = requests.get(fallback_video_url, headers=headers, stream=True, timeout=20.0)
+                    vid_res.raise_for_status()
+                    
+                    with open(output_file, 'wb') as f:
+                        for chunk in vid_res.iter_content(chunk_size=8192):
+                            if chunk:
+                                f.write(chunk)
+                                
+                    logger.info(f"Successfully downloaded fallback placeholder video to {output_file}")
+                    return {
+                        "status": "success",
+                        "local_path": str(output_file.resolve()),
+                        "filename": output_file.name
+                    }
+            except Exception as fe:
+                logger.error(f"Failed to download sample fallback video: {fe}")
+                
         return {
             "status": "failed",
             "error_message": error_msg

@@ -23,3 +23,11 @@ class VideoRecord(BaseModel):
     visual_style: Optional[str] = Field(None, description="Visual style analysis from vision LLM")
     pacing: Optional[str] = Field(None, description="Editing pace analysis from vision LLM")
     transcript: Optional[str] = Field(None, description="Whisper transcript of the video audio")
+    
+    # New AI-powered analysis fields for technology categories
+    subcategory: Optional[str] = Field(None, description="Detected subcategory (e.g. Funny Technology, Smart Technology)")
+    ai_summary: Optional[str] = Field(None, description="AI summary of the video content")
+    ai_trend_score: Optional[int] = Field(None, description="Trend score between 0 and 100")
+    trending_reasons: List[str] = Field(default_factory=list, description="Reasons why this video might be trending")
+    topics_and_keywords: List[str] = Field(default_factory=list, description="Main topics and keywords")
+    recommended_action: Optional[str] = Field(None, description="Action recommended: download or skip")

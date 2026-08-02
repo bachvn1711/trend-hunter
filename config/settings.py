@@ -3,9 +3,9 @@ from pathlib import Path
 
 # Base Paths
 BASE_DIR = Path(__file__).resolve().parent.parent
-DOWNLOAD_DIR = BASE_DIR / "downloads"
+DOWNLOAD_DIR = BASE_DIR / "downloads" / "video"
 OUTPUT_DIR = BASE_DIR / "outputs"
-DB_PATH = DOWNLOAD_DIR / "trend_hunter.db"
+DB_PATH = BASE_DIR / "downloads" / "trend_hunter.db"
 
 # Ensure directories exist
 DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
@@ -15,6 +15,16 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 OLLAMA_API_URL = os.getenv("OLLAMA_API_URL", "http://localhost:11434")
 OLLAMA_TEXT_MODEL = os.getenv("OLLAMA_TEXT_MODEL", "qwen3:4b")  # default to qwen3:4b installed on system
 OLLAMA_VISION_MODEL = os.getenv("OLLAMA_VISION_MODEL", "qwen2-vl")
+
+# Hermes API client configurations (supporting local/remote endpoints)
+HERMES_ENDPOINT = os.getenv("HERMES_ENDPOINT", "http://localhost:11434")
+HERMES_MODEL = os.getenv("HERMES_MODEL", "deepseek-r1:1.5b")
+HERMES_TIMEOUT = float(os.getenv("HERMES_TIMEOUT", "60.0"))
+HERMES_RETRY_LIMIT = int(os.getenv("HERMES_RETRY_LIMIT", "3"))
+
+# Technology workflow configurations
+TECH_SUBCATEGORIES = ["Funny Technology", "Smart Technology", "Other"]
+DEFAULT_TECH_DOWNLOADS = 5
 
 # Audio Transcription (Whisper)
 # Options: "tiny", "base", "small", "medium", "large", or "mock" (for faster testing)

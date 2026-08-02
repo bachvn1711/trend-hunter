@@ -1,8 +1,49 @@
 {
   "execution_status": "SUCCESS",
-  "total_discovered": 11,
-  "unique_candidates": 5,
-  "downloaded_count": 0,
-  "downloaded_items": [],
+  "total_discovered": 18,
+  "unique_candidates": 6,
+  "downloaded_count": 5,
+  "downloaded_items": [
+    {
+      "url": "https://www.facebook.com/reel/7999000000000000004",
+      "score": 83.54,
+      "category": "Technology",
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7999000000000000004.mp4",
+      "hook_analysis": "Coffee pouring into a matte black mug showing digital temperature glowing on the base.",
+      "transcript": "This fifteen dollar smart mug claims it can keep your coffee at the exact perfect temperature all day. It connects to your phone via Bluetooth. Let's see if it actually works. We are testing it with a thermometer. Wow, it is holding exactly at one hundred and thirty five degrees. Totally worth it!"
+    },
+    {
+      "url": "https://www.tiktok.com/@future_tech/video/7399000000000000002",
+      "score": 76.02,
+      "category": "Technology",
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7399000000000000002.mp4",
+      "hook_analysis": "Two people wearing glowing white earbuds speaking different languages.",
+      "transcript": "These translation earbuds can translate languages in real time during a conversation. Let's test it out! I am speaking English, and my friend hears it in Spanish instantly in her earbud. It is like having a real-life universal translator from Star Trek. The lag is less than half a second!"
+    },
+    {
+      "url": "https://www.tiktok.com/@tech_unboxed/video/7399000000000000001",
+      "score": 73.83,
+      "category": "Technology",
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7399000000000000001.mp4",
+      "hook_analysis": "Close-up of a tiny desk vacuum picking up pencil shavings.",
+      "transcript": "Today we are unboxing three super cool gadgets under twenty five dollars. First is this miniature desk vacuum that sweeps up all dust and crumbs instantly. Second is this magnetic cable organizer that keeps your desk clean. And third, this tiny pocket-sized RGB video light. Link in bio!"
+    },
+    {
+      "url": "https://www.douyin.com/video/7399000000000000005",
+      "score": 71.97,
+      "category": "Technology",
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7399000000000000005.mp4",
+      "hook_analysis": "A magnetic levitating speaker floating and spinning mid-air while glowing.",
+      "transcript": "今天给大家推荐五款好玩有趣的黑科技数码产品。第一款是折叠屏电子墨水屏阅读器，看书不伤眼。第二款是悬浮磁吸蓝牙音箱，外观极具未来感。第三款是可水洗的超薄加热键盘。第四款是骨传导防水运动耳机。最后是微型激光投影仪，随时随地看大片！"
+    },
+    {
+      "url": "https://www.facebook.com/reel/8999000000000000003",
+      "score": 70.63,
+      "category": "Technology",
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\8999000000000000003.mp4",
+      "hook_analysis": "An ultra-clean dark wood desk setup with monitor rising slowly.",
+      "transcript": "Here are my top three minimalist desk gadgets. First, this aluminum monitor riser with built-in USB ports. Next, this premium leather desk mat that makes mouse movements incredibly smooth. And lastly, this wireless charging phone stand that matches the riser. It keeps everything so clean!"
+    }
+  ],
   "errors_logged": []
 }

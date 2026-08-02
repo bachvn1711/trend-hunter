@@ -12,9 +12,9 @@ You will be given a JSON object containing video metadata like:
 }
 
 Analyze this metadata and perform two assessments:
-1. **Topic Relevance (0 to 100)**: How closely does the video match target high-value niches: AI, Business, Marketing, Tech, or Finance?
+1. **Topic Relevance (0 to 100)**: How closely does the video match target high-value niches: AI, Business, Marketing, Tech, Finance, or Decor?
 2. **Novelty (0 to 100)**: Based on the title and hashtags, does this look like a unique content angle or a standard template reuse?
-3. **Niche Category**: Classify the video into one of these exact categories: ["Business", "Marketing", "AI", "Finance", "Education", "Entertainment", "Lifestyle", "Comedy", "Travel", "Food", "Technology", "Other"].
+3. **Niche Category**: Classify the video into one of these exact categories: ["Business", "Marketing", "AI", "Finance", "Education", "Entertainment", "Lifestyle", "Comedy", "Travel", "Food", "Technology", "Decor", "Other"].
 4. **Reasoning**: A 1-2 sentence explanation of your assessment.
 
 You MUST respond ONLY with a valid JSON object matching this schema:
@@ -42,4 +42,22 @@ You MUST respond ONLY with a valid JSON object matching this schema:
   "on_screen_elements": ["string"]
 }
 Do not include any thinking, markdown blocks, or other text outside the JSON.
+"""
+
+DEEPSEEK_TECH_ANALYSIS_PROMPT = """You are an expert AI trend analyzer specializing in short-form technology videos.
+Analyze the provided video metadata and transcript to evaluate its trend potential and classify it into one of these subcategories: ["Funny Technology", "Smart Technology", "Other"].
+
+Metadata provided:
+{metadata_json}
+
+Based on this, evaluate the video and output a JSON response.
+Your response must be a single, valid JSON object containing exactly the following keys:
+- "summary": A brief summary of the video content (1-2 sentences).
+- "detected_subcategory": Must be exactly one of: ["Funny Technology", "Smart Technology", "Other"].
+- "trend_score": An integer score from 0 to 100 indicating its viral potential.
+- "trending_reasons": A list of strings detailing why the video is or might be trending.
+- "topics_and_keywords": A list of strings of main topics and keywords.
+- "recommended_action": Must be either "download" or "skip".
+
+You must respond ONLY with a valid JSON object matching the above keys.
 """

@@ -119,6 +119,17 @@ def search_facebook_reels(query: str, max_results: int = 20) -> List[VideoRecord
         raise e
 
 def get_cached_facebook_records(query: str, max_results: int) -> List[VideoRecord]:
+    # Check if this is for the decor category
+    query_lower = query.lower()
+    if "decor" in query_lower:
+        from config.mock_data import get_decor_videos_for_platform
+        decor_dicts = get_decor_videos_for_platform("facebook")
+        return [VideoRecord(**v) for v in decor_dicts][:max_results]
+    elif "tech" in query_lower:
+        from config.mock_data import get_tech_videos_for_platform
+        tech_dicts = get_tech_videos_for_platform("facebook")
+        return [VideoRecord(**v) for v in tech_dicts][:max_results]
+
     static_pool = [
         VideoRecord(
             platform="facebook",

@@ -1,0 +1,54 @@
+{
+  "execution_status": "SUCCESS",
+  "total_discovered": 28,
+  "unique_candidates": 7,
+  "downloaded_count": 5,
+  "downloaded_items": [
+    {
+      "url": "https://www.facebook.com/reel/7999000000000000004",
+      "score": 80.0,
+      "category": "Smart Technology",
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7999000000000000004.mp4",
+      "metadata_json_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7999000000000000004.json",
+      "summary": "Fallback analysis for video: Is this $15 smart mug a gimmick or worth it? #smar",
+      "transcript": "This fifteen dollar smart mug claims it can keep your coffee at the exact perfect temperature all day. It connects to your phone via Bluetooth. Let's see if it actually works. We are testing it with a thermometer. Wow, it is holding exactly at one hundred and thirty five degrees. Totally worth it!"
+    },
+    {
+      "url": "https://www.tiktok.com/@future_tech/video/7399000000000000002",
+      "score": 80.0,
+      "category": "Smart Technology",
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7399000000000000002.mp4",
+      "metadata_json_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7399000000000000002.json",
+      "summary": "Fallback analysis for video: This new AI translation earbud is wild! #ai #futur",
+      "transcript": "These translation earbuds can translate languages in real time during a conversation. Let's test it out! I am speaking English, and my friend hears it in Spanish instantly in her earbud. It is like having a real-life universal translator from Star Trek. The lag is less than half a second!"
+    },
+    {
+      "url": "https://www.tiktok.com/@tech_unboxed/video/7399000000000000001",
+      "score": 80.0,
+      "category": "Smart Technology",
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7399000000000000001.mp4",
+      "metadata_json_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7399000000000000001.json",
+      "summary": "Fallback analysis for video: 3 Mind-Blowing Gadgets Under $25 You Need! #tech #",
+      "transcript": "Today we are unboxing three super cool gadgets under twenty five dollars. First is this miniature desk vacuum that sweeps up all dust and crumbs instantly. Second is this magnetic cable organizer that keeps your desk clean. And third, this tiny pocket-sized RGB video light. Link in bio!"
+    },
+    {
+      "url": "https://www.douyin.com/video/7399000000000000005",
+      "score": 80.0,
+      "category": "Other",
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7399000000000000005.mp4",
+      "metadata_json_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7399000000000000005.json",
+      "summary": "Fallback analysis for video: 2026年最好玩的五款数码黑科技产品推荐！ #数码 #黑科技 #科技感 #测评",
+      "transcript": "今天给大家推荐五款好玩有趣的黑科技数码产品。第一款是折叠屏电子墨水屏阅读器，看书不伤眼。第二款是悬浮磁吸蓝牙音箱，外观极具未来感。第三款是可水洗的超薄加热键盘。第四款是骨传导防水运动耳机。最后是微型激光投影仪，随时随地看大片！"
+    },
+    {
+      "url": "https://www.facebook.com/reel/8999000000000000003",
+      "score": 80.0,
+      "category": "Smart Technology",
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\8999000000000000003.mp4",
+      "metadata_json_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\8999000000000000003.json",
+      "summary": "Fallback analysis for video: The ultimate minimalist desk setup gadgets! #desks",
+      "transcript": "Here are my top three minimalist desk gadgets. First, this aluminum monitor riser with built-in USB ports. Next, this premium leather desk mat that makes mouse movements incredibly smooth. And lastly, this wireless charging phone stand that matches the riser. It keeps everything so clean!"
+    }
+  ],
+  "errors_logged": []
+}

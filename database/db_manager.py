@@ -38,6 +38,21 @@ def init_db():
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
+    
+    # Dynamic column addition for backward compatibility
+    for col, col_type in [
+        ("subcategory", "TEXT"),
+        ("ai_summary", "TEXT"),
+        ("ai_trend_score", "INTEGER"),
+        ("trending_reasons", "TEXT"),
+        ("topics_and_keywords", "TEXT"),
+        ("recommended_action", "TEXT")
+    ]:
+        try:
+            cursor.execute(f"ALTER TABLE videos ADD COLUMN {col} {col_type}")
+        except sqlite3.OperationalError:
+            pass # column already exists
+            
     conn.commit()
     conn.close()
 
@@ -46,15 +61,18 @@ def save_video_record(record: VideoRecord) -> bool:
     conn = get_db_connection()
     cursor = conn.cursor()
     try:
-        # Convert list of hashtags to JSON string
+        # Convert list parameters to JSON strings
         hashtags_str = json.dumps(record.hashtags)
+        trending_reasons_str = json.dumps(record.trending_reasons)
+        topics_str = json.dumps(record.topics_and_keywords)
         
         cursor.execute("""
             INSERT INTO videos (
                 url, platform, creator, title, hashtags, views, likes, comments, shares,
                 publish_time, engagement_rate, viral_score, category, status,
-                local_path, hook_analysis, visual_style, pacing, transcript
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                local_path, hook_analysis, visual_style, pacing, transcript,
+                subcategory, ai_summary, ai_trend_score, trending_reasons, topics_and_keywords, recommended_action
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(url) DO UPDATE SET
                 views = excluded.views,
                 likes = excluded.likes,
@@ -68,13 +86,21 @@ def save_video_record(record: VideoRecord) -> bool:
                 hook_analysis = COALESCE(excluded.hook_analysis, videos.hook_analysis),
                 visual_style = COALESCE(excluded.visual_style, videos.visual_style),
                 pacing = COALESCE(excluded.pacing, videos.pacing),
-                transcript = COALESCE(excluded.transcript, videos.transcript)
+                transcript = COALESCE(excluded.transcript, videos.transcript),
+                subcategory = COALESCE(excluded.subcategory, videos.subcategory),
+                ai_summary = COALESCE(excluded.ai_summary, videos.ai_summary),
+                ai_trend_score = COALESCE(excluded.ai_trend_score, videos.ai_trend_score),
+                trending_reasons = COALESCE(excluded.trending_reasons, videos.trending_reasons),
+                topics_and_keywords = COALESCE(excluded.topics_and_keywords, videos.topics_and_keywords),
+                recommended_action = COALESCE(excluded.recommended_action, videos.recommended_action)
         """, (
             record.url, record.platform, record.creator, record.title, hashtags_str,
             record.views, record.likes, record.comments, record.shares,
             record.publish_time, record.engagement_rate, record.viral_score,
             record.category, record.status, record.local_path, record.hook_analysis,
-            record.visual_style, record.pacing, record.transcript
+            record.visual_style, record.pacing, record.transcript,
+            record.subcategory, record.ai_summary, record.ai_trend_score,
+            trending_reasons_str, topics_str, record.recommended_action
         ))
         conn.commit()
         return True
@@ -94,10 +120,11 @@ def get_video_by_url(url: str) -> Optional[VideoRecord]:
     
     if row:
         row_dict = dict(row)
-        # Parse hashtags JSON string back to list
-        try:
-            row_dict["hashtags"] = json.loads(row_dict["hashtags"])
-        except Exception:
-            row_dict["hashtags"] = []
+        # Parse JSON string lists back to python lists
+        for key in ["hashtags", "trending_reasons", "topics_and_keywords"]:
+            try:
+                row_dict[key] = json.loads(row_dict[key]) if row_dict.get(key) else []
+            except Exception:
+                row_dict[key] = []
         return VideoRecord(**row_dict)
     return None

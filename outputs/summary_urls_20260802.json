@@ -1,0 +1,17 @@
+{
+  "execution_status": "SUCCESS",
+  "total_discovered": 1,
+  "unique_candidates": 1,
+  "downloaded_count": 1,
+  "downloaded_items": [
+    {
+      "url": "https://www.tiktok.com/@bachhocce/video/7661977266578083090?is_from_webapp=1&sender_device=pc&web_id=7625866454038070805",
+      "score": 21.24,
+      "category": "Other",
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7661977266578083090.mp4",
+      "hook_analysis": "Bold on-screen hook text paired with dynamic camera movement in first 3 seconds.",
+      "transcript": "Speech-to-text transcription unavailable. Whisper model could not be loaded or executed due to resource constraints."
+    }
+  ],
+  "errors_logged": []
+}

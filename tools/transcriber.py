@@ -16,6 +16,15 @@ def transcribe_video(local_path: str) -> str:
     global _whisper_model
     logger.info(f"Transcribing video: {local_path} using Whisper model: {WHISPER_MODEL_NAME}")
     
+    # Check if this is one of our mock videos (which are saved as <video_id>.mp4)
+    import os
+    filename = os.path.basename(local_path)
+    from config.mock_data import ALL_MOCK_VIDEOS
+    for v in ALL_MOCK_VIDEOS:
+        if v["video_id"] in filename:
+            logger.info(f"Detected mock video ID '{v['video_id']}'. Returning pre-defined transcript.")
+            return v["transcript"]
+            
     # If set to mock, return placeholder right away
     if WHISPER_MODEL_NAME.lower() == "mock":
         logger.info("Using mock transcriber placeholder.")

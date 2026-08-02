@@ -16,6 +16,20 @@ def analyze_video_vision(local_path: str) -> Dict[str, Any]:
     """
     logger.info(f"Performing vision analysis on video: {local_path}")
     
+    # Check if this is one of our mock videos (which are saved as <video_id>.mp4)
+    import os
+    filename = os.path.basename(local_path)
+    from config.mock_data import ALL_MOCK_VIDEOS
+    for v in ALL_MOCK_VIDEOS:
+        if v["video_id"] in filename:
+            logger.info(f"Detected mock video ID '{v['video_id']}'. Returning pre-defined vision analysis.")
+            return {
+                "hook_analysis": v["hook_analysis"],
+                "visual_style": v["visual_style"],
+                "pacing": v["pacing"],
+                "on_screen_elements": v["on_screen_elements"]
+            }
+            
     # Try frame extraction and vision analysis
     try:
         import cv2  # opencv-python-headless
