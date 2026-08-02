@@ -129,12 +129,13 @@ def test_deduplicate_candidates():
 @patch("agent.tech_workflow.search_tiktok")
 @patch("agent.tech_workflow.search_douyin")
 @patch("agent.tech_workflow.search_facebook_reels")
-@patch("agent.tech_workflow.download_video")
-@patch("agent.tech_workflow.save_video_record")
-@patch("agent.tech_workflow.mark_downloaded")
+@patch("tools.download_manager.download_video")
+@patch("tools.download_manager.verify_downloaded_media")
+@patch("tools.download_manager.is_already_downloaded")
+@patch("tools.download_manager.mark_downloaded")
 @patch("agent.tech_workflow.init_db")
 def test_run_tech_workflow_integration(
-    mock_db, mock_mark, mock_save, mock_download, mock_fb, mock_douyin, mock_tiktok
+    mock_db, mock_mark, mock_hist, mock_verify, mock_download, mock_fb, mock_douyin, mock_tiktok
 ):
     # Distinct titles to prevent similarity deduplication
     mock_tiktok.return_value = [
@@ -148,7 +149,9 @@ def test_run_tech_workflow_integration(
         VideoRecord(platform="douyin", url="https://www.douyin.com/video/1234567890123456786", canonical_url="https://www.douyin.com/video/1234567890123456786", creator="creator6", title="Funny tech review of worst computer setup", publish_time="2026-08-02T00:00:00Z"),
     ]
     mock_fb.return_value = []
-    
+    mock_hist.return_value = False
+    mock_verify.return_value = {}
+
     # Mock downloads: video 2 fails, others succeed
     def download_side_effect(candidate, target_dir):
         if "1234567890123456782" in candidate.source_url:
@@ -160,20 +163,16 @@ def test_run_tech_workflow_integration(
         out_path.write_bytes(b"a" * 150000)
         return {"status": "success", "local_path": str(out_path.resolve())}
     mock_download.side_effect = download_side_effect
-    
-    mock_save.return_value = True
+
     from agent.tech_workflow import run_tech_workflow
-    
+
     with patch("agent.tech_workflow.search_tiktok", mock_tiktok), \
          patch("agent.tech_workflow.search_douyin", mock_douyin), \
          patch("agent.tech_workflow.search_facebook_reels", mock_fb), \
-         patch("agent.tech_workflow.download_video", mock_download), \
-         patch("agent.tech_workflow.is_already_downloaded", return_value=False), \
-         patch("agent.tech_workflow.verify_downloaded_media", return_value={}), \
          patch("agent.tech_workflow.MetadataProbe") as mock_probe_class, \
          patch("agent.tech_workflow.select_videos_via_hermes") as mock_sel, \
          patch("config.settings.APP_MODE", "TEST"):
-         
+
         from components.metadata_probe import VerifiedVideoMetadata
         def probe_side_effect(url):
             import re
@@ -189,14 +188,14 @@ def test_run_tech_workflow_integration(
                 duration_seconds=30.0
             )
         mock_probe_class.return_value.extract.side_effect = probe_side_effect
-         
+
         from tools.url_normalizer import generate_candidate_id
         mock_sel.return_value = [
             {"candidate_id": generate_candidate_id(r.platform, r.url),
              "trend_score": 90, "confidence": 0.9, "reason_codes": ["HIGH_VIEW_VELOCITY"]}
             for r in mock_tiktok.return_value + mock_douyin.return_value
         ][:3]
-        
+
         # Execute workflow with limit of 3 downloads
         summary = run_tech_workflow(target_downloads=3)
     

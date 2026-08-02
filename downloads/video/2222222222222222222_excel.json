@@ -1,0 +1,16 @@
+{
+  "source": "excel",
+  "original_url": "https://www.tiktok.com/@beta/video/2222222222222222222",
+  "canonical_url": "https://www.tiktok.com/@beta/video/2222222222222222222",
+  "platform": "tiktok",
+  "platform_video_id": "2222222222222222222",
+  "download_timestamp": "2026-08-02T13:05:46.790430+00:00",
+  "status": "success",
+  "local_path": "C:\\Users\\XIAOXIN\\AppData\\Local\\Temp\\pytest-of-XIAOXIN\\pytest-60\\test_excel_failed_url_does_not0\\dummy.mp4",
+  "verification_result": {},
+  "error_message": null,
+  "attempts": 1,
+  "excel_file": "test_fail.xlsx",
+  "worksheet": "TestSheet",
+  "row_number": 2
+}

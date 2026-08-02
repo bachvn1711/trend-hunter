@@ -118,26 +118,26 @@ def test_excel_import_ignores_b_onward(tmp_path):
         ["https://www.tiktok.com/@beta/video/2222222222222222222", "ignored_val_b2"],
     ]
     create_dummy_excel(excel_path, rows)
-    
-    with patch("agent.excel_import.MetadataProbe") as mock_probe_class, \
-         patch("agent.excel_import.download_video") as mock_dl, \
-         patch("agent.excel_import.is_already_downloaded", return_value=False), \
-         patch("agent.excel_import.verify_downloaded_media") as mock_verify:
-         
-        from components.metadata_probe import VerifiedVideoMetadata
-        mock_probe_class.return_value.extract.side_effect = lambda url: VerifiedVideoMetadata(
-            platform="tiktok",
-            platform_video_id=url.split("/")[-1],
-            canonical_url=url,
-            title="title",
-            creator_name="creator",
-            duration_seconds=10.0
-        )
-        mock_dl.return_value = {"status": "success", "local_path": "dummy.mp4"}
+
+    dummy1 = tmp_path / "dummy_1.mp4"
+    dummy1.write_bytes(b"\x00" * 100)
+    dummy2 = tmp_path / "dummy_2.mp4"
+    dummy2.write_bytes(b"\x00" * 100)
+
+    with patch("agent.excel_import.is_already_downloaded", return_value=False), \
+         patch("tools.download_manager.is_already_downloaded", return_value=False), \
+         patch("tools.download_manager.mark_downloaded"), \
+         patch("tools.download_manager.download_video") as mock_dl, \
+         patch("tools.download_manager.verify_downloaded_media") as mock_verify:
+
+        mock_dl.side_effect = [
+            {"status": "success", "local_path": str(dummy1)},
+            {"status": "success", "local_path": str(dummy2)},
+        ]
         mock_verify.return_value = {"duration": 10.0}
 
         summary = run_excel_import(str(excel_path))
-        
+
         assert summary["input_count"] == 2
         assert summary["valid_unique_count"] == 2
         assert len(summary["downloaded_items"]) == 2
@@ -154,31 +154,26 @@ def test_excel_reports_correct_row_numbers(tmp_path):
         ["https://www.tiktok.com/@alpha/video/1111111111111111111"], # row 5 (duplicate)
     ]
     create_dummy_excel(excel_path, rows)
-    
-    with patch("agent.excel_import.MetadataProbe") as mock_probe_class, \
-         patch("agent.excel_import.download_video") as mock_dl, \
-         patch("agent.excel_import.is_already_downloaded", return_value=False), \
-         patch("agent.excel_import.verify_downloaded_media") as mock_verify:
-         
-        from components.metadata_probe import VerifiedVideoMetadata
-        mock_probe_class.return_value.extract.side_effect = lambda url: VerifiedVideoMetadata(
-            platform="tiktok",
-            platform_video_id="1111111111111111111",
-            canonical_url=url,
-            title="title",
-            creator_name="creator",
-            duration_seconds=10.0
-        )
-        mock_dl.return_value = {"status": "success", "local_path": "dummy.mp4"}
+
+    dummy = tmp_path / "dummy.mp4"
+    dummy.write_bytes(b"\x00" * 100)
+
+    with patch("agent.excel_import.is_already_downloaded", return_value=False), \
+         patch("tools.download_manager.is_already_downloaded", return_value=False), \
+         patch("tools.download_manager.mark_downloaded"), \
+         patch("tools.download_manager.download_video") as mock_dl, \
+         patch("tools.download_manager.verify_downloaded_media") as mock_verify:
+
+        mock_dl.return_value = {"status": "success", "local_path": str(dummy)}
         mock_verify.return_value = {}
 
         summary = run_excel_import(str(excel_path))
-        
+
         rejected = summary["rejected_items"]
         row3_rej = next(r for r in rejected if r["row_number"] == 3)
         assert row3_rej["reason_code"] == "INVALID_SCHEME"
         row5_rej = next(r for r in rejected if r["row_number"] == 5)
-        assert row5_rej["reason_code"] == "DUPLICATE_URL"
+        assert row5_rej["reason_code"] == "DUPLICATE"
 
 
 # Requirement 9: Failed Excel URL does not stop subsequent URLs
@@ -189,32 +184,26 @@ def test_excel_failed_url_does_not_abort(tmp_path):
         ["https://www.tiktok.com/@beta/video/2222222222222222222"], # row 2 (succeeds)
     ]
     create_dummy_excel(excel_path, rows)
-    
-    with patch("agent.excel_import.MetadataProbe") as mock_probe_class, \
-         patch("agent.excel_import.download_video") as mock_dl, \
-         patch("agent.excel_import.is_already_downloaded", return_value=False), \
-         patch("agent.excel_import.verify_downloaded_media") as mock_verify:
-         
-        from components.metadata_probe import VerifiedVideoMetadata
-        mock_probe_class.return_value.extract.side_effect = lambda url: VerifiedVideoMetadata(
-            platform="tiktok",
-            platform_video_id=url.split("/")[-1],
-            canonical_url=url,
-            title="title",
-            creator_name="creator",
-            duration_seconds=10.0
-        )
-        
+
+    dummy = tmp_path / "dummy.mp4"
+    dummy.write_bytes(b"\x00" * 100)
+
+    with patch("agent.excel_import.is_already_downloaded", return_value=False), \
+         patch("tools.download_manager.is_already_downloaded", return_value=False), \
+         patch("tools.download_manager.mark_downloaded"), \
+         patch("tools.download_manager.download_video") as mock_dl, \
+         patch("tools.download_manager.verify_downloaded_media") as mock_verify:
+
         def dl_side_effect(candidate, target_dir):
             if "1111111111111111111" in candidate.source_url:
                 return {"status": "failed", "error_message": "Network error"}
-            return {"status": "success", "local_path": "dummy.mp4"}
-            
+            return {"status": "success", "local_path": str(dummy)}
+
         mock_dl.side_effect = dl_side_effect
         mock_verify.return_value = {}
 
         summary = run_excel_import(str(excel_path))
-        
+
         assert summary["download_attempted_count"] == 2
         assert summary["media_verified_count"] == 1
         assert summary["download_failed_count"] == 1

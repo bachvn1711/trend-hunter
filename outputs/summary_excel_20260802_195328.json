@@ -1,0 +1,34 @@
+{
+  "mode": "LIVE",
+  "execution_status": "PARTIAL_SUCCESS",
+  "input_count": 2,
+  "valid_unique_count": 2,
+  "download_attempted_count": 2,
+  "media_verified_count": 1,
+  "download_failed_count": 1,
+  "downloaded_count": 1,
+  "downloaded_items": [
+    {
+      "candidate_id": "row_2",
+      "platform": "tiktok",
+      "source_url": "https://www.tiktok.com/@beta/video/2222222222222222222",
+      "canonical_url": "https://www.tiktok.com/@beta/video/2222222222222222222",
+      "platform_video_id": "2222222222222222222",
+      "local_path": "dummy.mp4",
+      "media_verified": true
+    }
+  ],
+  "rejected_items": [],
+  "errors_logged": [
+    {
+      "platform": "tiktok",
+      "error_message": "Row 1 download failed: Network error"
+    }
+  ],
+  "evidence": {
+    "discovery_source": null,
+    "retrieved_at": null,
+    "excel_file": "test_fail.xlsx",
+    "worksheet": "TestSheet"
+  }
+}

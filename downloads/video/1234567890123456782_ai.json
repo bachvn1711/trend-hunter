@@ -1,0 +1,23 @@
+{
+  "source": "ai",
+  "original_url": "https://www.tiktok.com/@creator2/video/1234567890123456782",
+  "canonical_url": "https://www.tiktok.com/@creator2/video/1234567890123456782",
+  "platform": "tiktok",
+  "platform_video_id": "1234567890123456782",
+  "download_timestamp": "2026-08-02T13:05:47.828322+00:00",
+  "status": "failed",
+  "local_path": null,
+  "verification_result": null,
+  "error_message": "Network Timeout",
+  "attempts": 2,
+  "candidate_id": "cand_2c7aacee3eccd632231f4c32",
+  "title": "Hilarious code execution fail",
+  "creator": "creator2",
+  "subcategory": "technology",
+  "trend_score": 90,
+  "selection_reason": "HIGH_VIEW_VELOCITY",
+  "views": 0,
+  "likes": 0,
+  "comments": 0,
+  "shares": 0
+}

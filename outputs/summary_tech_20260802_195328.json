@@ -1,0 +1,55 @@
+{
+  "mode": "LIVE",
+  "execution_status": "SUCCESS",
+  "input_count": 36,
+  "valid_unique_count": 6,
+  "download_attempted_count": 4,
+  "media_verified_count": 3,
+  "download_failed_count": 1,
+  "downloaded_count": 3,
+  "downloaded_items": [
+    {
+      "candidate_id": "cand_83df08224c06b13bb2f960c0",
+      "platform": "tiktok",
+      "source_url": "https://www.tiktok.com/@creator1/video/1234567890123456781",
+      "canonical_url": "https://www.tiktok.com/@creator1/video/1234567890123456781",
+      "platform_video_id": "1234567890123456781",
+      "score": 90.0,
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\1234567890123456781.mp4",
+      "media_verified": true
+    },
+    {
+      "candidate_id": "cand_6db37f37cd87049600a192e5",
+      "platform": "tiktok",
+      "source_url": "https://www.tiktok.com/@creator3/video/1234567890123456783",
+      "canonical_url": "https://www.tiktok.com/@creator3/video/1234567890123456783",
+      "platform_video_id": "1234567890123456783",
+      "score": 90.0,
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\1234567890123456783.mp4",
+      "media_verified": true
+    },
+    {
+      "candidate_id": "cand_d5ac114d33d092201539679c",
+      "platform": "douyin",
+      "source_url": "https://www.douyin.com/video/1234567890123456784",
+      "canonical_url": "https://www.douyin.com/video/1234567890123456784",
+      "platform_video_id": "1234567890123456784",
+      "score": 0.0,
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\1234567890123456784.mp4",
+      "media_verified": true
+    }
+  ],
+  "rejected_items": [],
+  "errors_logged": [
+    {
+      "platform": "tiktok",
+      "error_message": "Download failed for https://www.tiktok.com/@creator2/video/1234567890123456782: Network Timeout"
+    }
+  ],
+  "evidence": {
+    "discovery_source": "platforms_api",
+    "retrieved_at": "2026-08-02T12:53:28.713145+00:00",
+    "excel_file": null,
+    "worksheet": null
+  }
+}

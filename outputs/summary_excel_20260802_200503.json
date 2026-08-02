@@ -1,0 +1,92 @@
+{
+  "mode": "excel",
+  "status": "SUCCESS",
+  "input_count": 3,
+  "valid_count": 1,
+  "duplicate_count": 1,
+  "download_attempted_count": 1,
+  "downloaded_count": 1,
+  "failed_count": 0,
+  "downloaded_items": [
+    {
+      "mode": "excel",
+      "source_url": "https://www.tiktok.com/@alpha/video/1111111111111111111",
+      "original_url": "https://www.tiktok.com/@alpha/video/1111111111111111111",
+      "canonical_url": "https://www.tiktok.com/@alpha/video/1111111111111111111",
+      "platform": "tiktok",
+      "platform_video_id": "1111111111111111111",
+      "local_path": "C:\\Users\\XIAOXIN\\AppData\\Local\\Temp\\pytest-of-XIAOXIN\\pytest-58\\test_excel_reports_correct_row0\\dummy.mp4",
+      "media_verified": true,
+      "verification_result": {},
+      "download_timestamp": "2026-08-02T13:05:03.690134+00:00",
+      "attempts": 1,
+      "metadata_file": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\1111111111111111111_excel.json",
+      "status": "downloaded",
+      "excel_file": "test_rows.xlsx",
+      "worksheet": "TestSheet",
+      "row_number": 2
+    }
+  ],
+  "failed_items": [],
+  "skipped_items": [
+    {
+      "mode": "excel",
+      "row_number": 3,
+      "original_url": "invalid-url",
+      "source_url": "invalid-url",
+      "canonical_url": "invalid-url",
+      "platform": "",
+      "platform_video_id": "",
+      "status": "skipped",
+      "reason_code": "INVALID_SCHEME"
+    },
+    {
+      "mode": "excel",
+      "row_number": 5,
+      "original_url": "https://www.tiktok.com/@alpha/video/1111111111111111111",
+      "source_url": "https://www.tiktok.com/@alpha/video/1111111111111111111",
+      "canonical_url": "https://www.tiktok.com/@alpha/video/1111111111111111111",
+      "platform": "",
+      "platform_video_id": "",
+      "status": "skipped",
+      "reason_code": "DUPLICATE"
+    }
+  ],
+  "excel_file": "test_rows.xlsx",
+  "worksheet": "TestSheet",
+  "execution_status": "SUCCESS",
+  "valid_unique_count": 1,
+  "media_verified_count": 1,
+  "download_failed_count": 0,
+  "rejected_items": [
+    {
+      "mode": "excel",
+      "row_number": 3,
+      "original_url": "invalid-url",
+      "source_url": "invalid-url",
+      "canonical_url": "invalid-url",
+      "platform": "",
+      "platform_video_id": "",
+      "status": "skipped",
+      "reason_code": "INVALID_SCHEME"
+    },
+    {
+      "mode": "excel",
+      "row_number": 5,
+      "original_url": "https://www.tiktok.com/@alpha/video/1111111111111111111",
+      "source_url": "https://www.tiktok.com/@alpha/video/1111111111111111111",
+      "canonical_url": "https://www.tiktok.com/@alpha/video/1111111111111111111",
+      "platform": "",
+      "platform_video_id": "",
+      "status": "skipped",
+      "reason_code": "DUPLICATE"
+    }
+  ],
+  "errors_logged": [],
+  "evidence": {
+    "discovery_source": "excel",
+    "retrieved_at": "2026-08-02T13:05:03.686608+00:00",
+    "excel_file": "test_rows.xlsx",
+    "worksheet": "TestSheet"
+  }
+}

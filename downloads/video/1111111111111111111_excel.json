@@ -1,0 +1,16 @@
+{
+  "source": "excel",
+  "original_url": "https://www.tiktok.com/@alpha/video/1111111111111111111",
+  "canonical_url": "https://www.tiktok.com/@alpha/video/1111111111111111111",
+  "platform": "tiktok",
+  "platform_video_id": "1111111111111111111",
+  "download_timestamp": "2026-08-02T13:05:46.789425+00:00",
+  "status": "failed",
+  "local_path": null,
+  "verification_result": null,
+  "error_message": "Network error",
+  "attempts": 2,
+  "excel_file": "test_fail.xlsx",
+  "worksheet": "TestSheet",
+  "row_number": 1
+}

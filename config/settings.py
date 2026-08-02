@@ -85,6 +85,14 @@ SCORING_WEIGHTS = {
 # Default target number of successfully downloaded videos
 DEFAULT_TARGET_DOWNLOADS = 5
 
+# Download Manager configuration
+# Default Excel file used by the "Download from Excel" menu option.
+DEFAULT_EXCEL_PATH = os.getenv("DEFAULT_EXCEL_PATH", str(BASE_DIR / "config" / "list_of_video" / "video.xlsx"))
+# Hard maximum number of videos per channel request.
+CHANNEL_MAX_VIDEOS = int(os.getenv("CHANNEL_MAX_VIDEOS", "20"))
+# Number of download attempts per URL (initial try + retries).
+DOWNLOAD_RETRY_ATTEMPTS = int(os.getenv("DOWNLOAD_RETRY_ATTEMPTS", "2"))
+
 # Cookie files for bypassing platform download blockages
 TIKTOK_COOKIES_FILE = os.getenv("TIKTOK_COOKIES_FILE", str(BASE_DIR / "config" / "cookies.txt"))
 DOUYIN_COOKIES_FILE = os.getenv("DOUYIN_COOKIES_FILE", str(BASE_DIR / "config" / "douyin_cookies.txt"))

@@ -1,0 +1,23 @@
+{
+  "source": "ai",
+  "original_url": "https://www.douyin.com/video/1234567890123456784",
+  "canonical_url": "https://www.douyin.com/video/1234567890123456784",
+  "platform": "douyin",
+  "platform_video_id": "1234567890123456784",
+  "download_timestamp": "2026-08-02T13:05:47.831338+00:00",
+  "status": "success",
+  "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\1234567890123456784.mp4",
+  "verification_result": {},
+  "error_message": null,
+  "attempts": 1,
+  "candidate_id": "cand_d5ac114d33d092201539679c",
+  "title": "DIY mechanical keyboard build guide",
+  "creator": "creator4",
+  "subcategory": "technology",
+  "trend_score": 0,
+  "selection_reason": "",
+  "views": 0,
+  "likes": 0,
+  "comments": 0,
+  "shares": 0
+}

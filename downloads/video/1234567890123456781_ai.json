@@ -1,0 +1,23 @@
+{
+  "source": "ai",
+  "original_url": "https://www.tiktok.com/@creator1/video/1234567890123456781",
+  "canonical_url": "https://www.tiktok.com/@creator1/video/1234567890123456781",
+  "platform": "tiktok",
+  "platform_video_id": "1234567890123456781",
+  "download_timestamp": "2026-08-02T13:05:46.827033+00:00",
+  "status": "success",
+  "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\1234567890123456781.mp4",
+  "verification_result": {},
+  "error_message": null,
+  "attempts": 1,
+  "candidate_id": "cand_83df08224c06b13bb2f960c0",
+  "title": "Levitating speaker review",
+  "creator": "creator1",
+  "subcategory": "technology",
+  "trend_score": 90,
+  "selection_reason": "HIGH_VIEW_VELOCITY",
+  "views": 0,
+  "likes": 0,
+  "comments": 0,
+  "shares": 0
+}

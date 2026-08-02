@@ -7,14 +7,11 @@ Guarantees that index-based public URLs are never generated or passed to the dow
 
 import json
 import logging
-import os
 from datetime import datetime, timezone
 from difflib import SequenceMatcher
-from pathlib import Path
 from typing import List, Dict, Any, Optional
 
 from config.settings import (
-    DOWNLOAD_DIR,
     OUTPUT_DIR,
     MAX_RESULTS_PER_QUERY,
     MIN_TECH_CANDIDATES,
@@ -28,16 +25,14 @@ from database.models import VideoRecord
 from tools.search_tiktok import search_tiktok
 from tools.search_douyin import search_douyin
 from tools.search_facebook import search_facebook_reels
-from tools.downloader import download_video
 from tools.url_normalizer import normalize_url, extract_video_id, normalize_title_creator, generate_candidate_id
-from tools.download_history import is_already_downloaded, mark_downloaded
+from tools.download_manager import DownloadManager, DownloadItem, AI_MODE
 from tools.hermes_selector import select_videos_via_hermes
 
 # New pipeline components
-from agent.tech_models import VideoCandidate, VerifiedDownloadCandidate
+from agent.tech_models import VideoCandidate
 from components.url_validator import resolve_and_validate_url
 from components.metadata_probe import MetadataProbe
-from components.media_verifier import verify_downloaded_media, DownloadVerificationError
 
 logger = logging.getLogger("trend_hunter.tech_workflow")
 
@@ -94,41 +89,6 @@ def _deduplicate(candidates: List[VideoCandidate]) -> List[VideoCandidate]:
         unique.append(rec)
 
     return unique
-
-
-def _write_metadata_file(
-    selected: Dict[str, Any],
-    candidate: VideoCandidate,
-    local_path: str,
-    timestamp: str,
-) -> str:
-    video_id = candidate.platform_video_id or Path(local_path).stem
-    json_path = DOWNLOAD_DIR / f"{video_id}.json"
-
-    metadata = {
-        "original_url": candidate.source_url,
-        "canonical_url": candidate.canonical_url or candidate.source_url,
-        "video_id": video_id,
-        "platform": candidate.platform,
-        "title": candidate.title,
-        "creator": candidate.creator_name,
-        "subcategory": selected.get("subcategory") or "technology",
-        "trend_score": selected.get("trend_score", 0),
-        "selection_reason": ", ".join(selected.get("reason_codes", [])),
-        "publish_time": candidate.published_at.isoformat() if candidate.published_at else "",
-        "views": candidate.views,
-        "likes": candidate.likes,
-        "comments": candidate.comments,
-        "shares": candidate.shares,
-        "analysis_timestamp": timestamp,
-        "status": "downloaded",
-        "local_path": str(Path(local_path).resolve()),
-    }
-
-    with open(json_path, "w", encoding="utf-8") as f:
-        json.dump(metadata, f, indent=2, ensure_ascii=False)
-
-    return str(json_path)
 
 
 # ── State Machine Logger ──────────────────────────────────────────────────────
@@ -203,7 +163,25 @@ def run_tech_workflow(target_downloads: int = None) -> Dict[str, Any]:
 
     # Deduplicate candidate objects
     unique_candidates = _deduplicate(raw_candidates)
-    
+
+    # Validate candidates syntactically BEFORE ranking with the LLM so that
+    # only real, supported video URLs are ever sent to Hermes.
+    validated_candidates = []
+    for c in unique_candidates:
+        val_res = resolve_and_validate_url(c.source_url)
+        if not val_res.valid:
+            log_state_transition(c.candidate_id, "COLLECTOR_VALIDATED", "REJECTED")
+            rejected_items.append({
+                "candidate_id": c.candidate_id,
+                "platform": c.platform,
+                "source_url": c.source_url,
+                "stage": "URL_VALIDATION",
+                "reason_code": val_res.reason_code or "URL_VALIDATION_FAILED"
+            })
+            continue
+        validated_candidates.append(c)
+    unique_candidates = validated_candidates
+
     # Sort/Score candidates deterministically -> transition to RANKED
     scored_candidates = []
     for c in unique_candidates:
@@ -216,12 +194,16 @@ def run_tech_workflow(target_downloads: int = None) -> Dict[str, Any]:
             "mode": APP_MODE,
             "execution_status": "INSUFFICIENT_REAL_CANDIDATES",
             "input_count": raw_count,
+            "valid_count": len(scored_candidates),
             "valid_unique_count": len(scored_candidates),
+            "duplicate_count": raw_count - len(unique_candidates),
             "download_attempted_count": 0,
             "media_verified_count": 0,
             "download_failed_count": 0,
             "downloaded_count": 0,
             "downloaded_items": [],
+            "failed_items": [],
+            "skipped_items": [],
             "rejected_items": rejected_items,
             "errors_logged": errors_logged,
             "evidence": {
@@ -312,22 +294,14 @@ def run_tech_workflow(target_downloads: int = None) -> Dict[str, Any]:
 
     all_potential_candidates = selected_candidates + backup_pool
 
-    # ── STAGE 2: PROCESSING & DOWNLOADING ─────────────────────────────────────
-    downloaded_items: List[Dict[str, Any]] = []
-    
-    # Counters
-    selected_count = len(selected_candidates)
-    download_attempted_count = 0
-    download_transport_succeeded_count = 0
-    media_verified_count = 0
-    download_failed_count = 0
-
+    # ── STAGE 2: PROCESSING & DOWNLOADING VIA SHARED MANAGER ────────────────
+    # Build DownloadItems for every candidate that passes URL reality checks,
+    # then hand them to the single shared DownloadManager.
     probe = MetadataProbe()
+    items: List[DownloadItem] = []
+    selection_by_id = {s["candidate_id"]: s for s in selections}
 
     for candidate in all_potential_candidates:
-        if media_verified_count >= target_downloads:
-            break
-
         cand_id = candidate.candidate_id
 
         # 1. Syntactic URL validation
@@ -381,144 +355,87 @@ def run_tech_workflow(target_downloads: int = None) -> Dict[str, Any]:
             })
             continue
 
-        # Construct VerifiedDownloadCandidate
-        verified_candidate = VerifiedDownloadCandidate(
-            candidate_id=cand_id,
-            platform=meta_res.platform,
-            source_url=candidate.source_url,
-            canonical_url=meta_res.canonical_url,
-            platform_video_id=meta_res.platform_video_id
-        )
         log_state_transition(cand_id, "URL_VALIDATED", "METADATA_VERIFIED")
 
-        # Check DB history to skip already downloaded
-        if is_already_downloaded(verified_candidate.canonical_url, verified_candidate.platform_video_id):
-            logger.info(f"[TECH] [SKIP] Already downloaded: {verified_candidate.canonical_url}")
-            continue
-
-        # 3. Download Gating & Attempt
-        log_state_transition(cand_id, "METADATA_VERIFIED", "DOWNLOAD_STARTED")
-        download_attempted_count += 1
-
-        try:
-            dl_res = download_video(verified_candidate, str(DOWNLOAD_DIR))
-        except Exception as exc:
-            logger.error(f"[TECH] Download process crashed for {verified_candidate.canonical_url}: {exc}")
-            dl_res = {"status": "failed", "error_message": str(exc)}
-
-        if dl_res.get("status") != "success":
-            log_state_transition(cand_id, "DOWNLOAD_STARTED", "FAILED")
-            download_failed_count += 1
-            err_msg = dl_res.get("error_message", "unknown error")
-            errors_logged.append({
-                "platform": verified_candidate.platform,
-                "error_message": f"Download failed for {verified_candidate.canonical_url}: {err_msg}"
-            })
-            
-            # Save failed status
-            failed_rec = VideoRecord(
-                platform=verified_candidate.platform,
-                url=verified_candidate.source_url,
-                candidate_id=cand_id,
-                canonical_url=verified_candidate.canonical_url,
-                video_id=verified_candidate.platform_video_id,
-                creator=candidate.creator_name or "unknown",
-                title=candidate.title or "",
-                status="download_failed",
-                category="Technology",
-                publish_time=timestamp
-            )
-            save_video_record(failed_rec)
-            continue
-
-        log_state_transition(cand_id, "DOWNLOAD_STARTED", "DOWNLOAD_SUCCEEDED")
-        download_transport_succeeded_count += 1
-        local_path = dl_res["local_path"]
-
-        # 4. Post-Download Media Verification (ffprobe)
-        try:
-            verify_downloaded_media(local_path)
-            log_state_transition(cand_id, "DOWNLOAD_SUCCEEDED", "MEDIA_VERIFIED")
-            log_state_transition(cand_id, "MEDIA_VERIFIED", "READY_FOR_PROCESSING")
-        except DownloadVerificationError as dve:
-            log_state_transition(cand_id, "DOWNLOAD_SUCCEEDED", "REJECTED")
-            download_failed_count += 1
-            logger.error(f"[TECH] Media verification failed for {local_path}: {dve}")
-            
-            # Clean up the invalid file
-            try:
-                if os.path.exists(local_path):
-                    os.remove(local_path)
-            except Exception:
-                pass
-            
-            rejected_items.append({
+        sel_info = selection_by_id.get(cand_id, {})
+        items.append(DownloadItem(
+            mode=AI_MODE,
+            original_url=candidate.source_url,
+            platform=meta_res.platform,
+            platform_video_id=meta_res.platform_video_id,
+            canonical_url=meta_res.canonical_url,
+            extra={
                 "candidate_id": cand_id,
-                "platform": verified_candidate.platform,
-                "source_url": verified_candidate.source_url,
-                "stage": "MEDIA_VERIFICATION",
-                "reason_code": str(dve)
-            })
-            continue
+                "title": candidate.title or "",
+                "creator": candidate.creator_name or "",
+                "subcategory": sel_info.get("subcategory") or "technology",
+                "trend_score": sel_info.get("trend_score", 0),
+                "selection_reason": ", ".join(sel_info.get("reason_codes", [])),
+                "views": candidate.views,
+                "likes": candidate.likes,
+                "comments": candidate.comments,
+                "shares": candidate.shares,
+            },
+        ))
 
-        # Successful path - enrich and save VideoRecord
-        media_verified_count += 1
+    if items:
+        manager = DownloadManager()
+        result = manager.download(items, limit=target_downloads)
+    else:
+        result = {
+            "status": "FAILED",
+            "mode": AI_MODE,
+            "input_count": 0,
+            "valid_count": 0,
+            "duplicate_count": 0,
+            "download_attempted_count": 0,
+            "downloaded_count": 0,
+            "failed_count": 0,
+            "downloaded_items": [],
+            "failed_items": [],
+            "skipped_items": [],
+        }
 
+    # Persist richer database records for every verified download
+    for dl in result["downloaded_items"]:
         db_rec = VideoRecord(
-            platform=verified_candidate.platform,
-            url=verified_candidate.source_url,
-            candidate_id=cand_id,
-            canonical_url=verified_candidate.canonical_url,
-            video_id=verified_candidate.platform_video_id,
-            creator=candidate.creator_name or "unknown",
-            title=candidate.title or "",
+            platform=dl.get("platform") or "",
+            url=dl.get("source_url") or "",
+            candidate_id=dl.get("candidate_id"),
+            canonical_url=dl.get("canonical_url"),
+            video_id=dl.get("platform_video_id"),
+            creator=dl.get("creator") or "unknown",
+            title=dl.get("title") or "",
             status="fully_processed",
-            local_path=local_path,
+            local_path=dl.get("local_path"),
             category="Technology",
             publish_time=timestamp
         )
         save_video_record(db_rec)
 
-        # Write metadata file alongside MP4
-        sel_info = next((s for s in selections if s["candidate_id"] == cand_id), {})
-        try:
-            json_path = _write_metadata_file(sel_info, candidate, local_path, timestamp)
-        except Exception as exc:
-            logger.warning(f"[TECH] Failed to write sidecar metadata: {exc}")
-            json_path = ""
-
-        # Mark in persistent download history
-        mark_downloaded(verified_candidate.canonical_url, verified_candidate.platform_video_id, local_path, record=db_rec)
-
-        downloaded_items.append({
-            "candidate_id": cand_id,
-            "platform": verified_candidate.platform,
-            "source_url": verified_candidate.source_url,
-            "canonical_url": verified_candidate.canonical_url,
-            "platform_video_id": verified_candidate.platform_video_id,
-            "score": float(sel_info.get("trend_score", 0)),
-            "local_path": local_path,
-            "media_verified": True
-        })
-
     # ── SUMMARY & REPORT ──────────────────────────────────────────────────────
-    if media_verified_count >= target_downloads:
-        status = "SUCCESS"
-    elif media_verified_count > 0:
-        status = "PARTIAL_SUCCESS"
+    # Truthful status: SUCCESS only when the full target was reached.
+    if result["downloaded_count"] >= target_downloads:
+        execution_status = "SUCCESS"
+    elif result["downloaded_count"] > 0:
+        execution_status = "PARTIAL_SUCCESS"
     else:
-        status = "FAILED"
+        execution_status = "FAILED"
 
     summary = {
         "mode": APP_MODE,
-        "execution_status": status,
+        "execution_status": execution_status,
         "input_count": raw_count,
+        "valid_count": len(scored_candidates),
         "valid_unique_count": len(scored_candidates),
-        "download_attempted_count": download_attempted_count,
-        "media_verified_count": media_verified_count,
-        "download_failed_count": download_failed_count,
-        "downloaded_count": media_verified_count,
-        "downloaded_items": downloaded_items,
+        "duplicate_count": raw_count - len(unique_candidates),
+        "download_attempted_count": result["download_attempted_count"],
+        "media_verified_count": result["downloaded_count"],
+        "download_failed_count": result["failed_count"],
+        "downloaded_count": result["downloaded_count"],
+        "downloaded_items": result["downloaded_items"],
+        "failed_items": result["failed_items"],
+        "skipped_items": result["skipped_items"],
         "rejected_items": rejected_items,
         "errors_logged": errors_logged,
         "evidence": {
