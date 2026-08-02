@@ -1,0 +1,19 @@
+{
+  "mode": "LIVE",
+  "execution_status": "INSUFFICIENT_REAL_CANDIDATES",
+  "input_count": 12,
+  "valid_unique_count": 1,
+  "download_attempted_count": 0,
+  "media_verified_count": 0,
+  "download_failed_count": 0,
+  "downloaded_count": 0,
+  "downloaded_items": [],
+  "rejected_items": [],
+  "errors_logged": [],
+  "evidence": {
+    "discovery_source": "platforms_api",
+    "retrieved_at": "2026-08-02T07:07:39.368246+00:00",
+    "excel_file": null,
+    "worksheet": null
+  }
+}

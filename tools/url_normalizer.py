@@ -104,3 +104,11 @@ def normalize_title_creator(title: str, creator: str) -> str:
     """Returns a lower-cased, whitespace-collapsed string for fuzzy dedup."""
     combined = f"{creator}||{title}".lower()
     return re.sub(r"\s+", " ", combined).strip()
+
+
+def generate_candidate_id(platform: str, source_url: str) -> str:
+    import hashlib
+    raw = f"{platform}:{source_url}".encode("utf-8")
+    digest = hashlib.sha256(raw).hexdigest()[:24]
+    return f"cand_{digest}"
+

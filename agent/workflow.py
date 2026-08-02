@@ -20,6 +20,7 @@ from agent.scoring import calculate_viral_score
 # Re-export run_tech_workflow from the new URL-first pipeline module
 # so that main.py and any existing imports continue to work unchanged.
 from agent.tech_workflow import run_tech_workflow  # noqa: F401
+from agent.excel_import import run_excel_import  # noqa: F401
 
 # Configure logging
 logging.basicConfig(

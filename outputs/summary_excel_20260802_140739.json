@@ -1,0 +1,19 @@
+{
+  "mode": "LIVE",
+  "execution_status": "FAILED",
+  "input_count": 2,
+  "valid_unique_count": 0,
+  "download_attempted_count": 0,
+  "media_verified_count": 0,
+  "download_failed_count": 0,
+  "downloaded_count": 0,
+  "downloaded_items": [],
+  "rejected_items": [],
+  "errors_logged": [],
+  "evidence": {
+    "discovery_source": null,
+    "retrieved_at": null,
+    "excel_file": "test_fail.xlsx",
+    "worksheet": "TestSheet"
+  }
+}

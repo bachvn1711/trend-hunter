@@ -1,11 +1,28 @@
 import os
 from pathlib import Path
 
-# Base Paths
 BASE_DIR = Path(__file__).resolve().parent.parent
-DOWNLOAD_DIR = BASE_DIR / "downloads" / "video"
+
+APP_MODE = os.getenv("APP_MODE", "LIVE").upper()
+if APP_MODE not in {"LIVE", "TEST"}:
+    APP_MODE = "LIVE"
+
+if APP_MODE == "TEST":
+    import logging
+    # Ensure logging configuration exists
+    logging.basicConfig(level=logging.INFO)
+    logger = logging.getLogger("trend_hunter.settings")
+    logger.warning(json_log := "{'event': 'mode_warning', 'message': 'TEST MODE IS ENABLED', 'app_mode': 'TEST'}")
+    print("!!! WARNING: TEST MODE IS ENABLED. MOCKS ARE ALLOWED. WRITING TO TEST DIRECTORIES. !!!")
+    DOWNLOAD_DIR = BASE_DIR / "downloads_test" / "video"
+    DB_PATH = BASE_DIR / "downloads_test" / "trend_hunter_test.db"
+    USE_MOCK_FALLBACK = True
+else:
+    DOWNLOAD_DIR = BASE_DIR / "downloads" / "video"
+    DB_PATH = BASE_DIR / "downloads" / "trend_hunter.db"
+    USE_MOCK_FALLBACK = False
+
 OUTPUT_DIR = BASE_DIR / "outputs"
-DB_PATH = BASE_DIR / "downloads" / "trend_hunter.db"
 
 # Ensure directories exist
 DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
@@ -62,10 +79,8 @@ SCORING_WEIGHTS = {
     "novelty": 0.10
 }
 
-# Testing & Mock Configuration
-# Set to True to allow the discovery search tools to fall back to simulated test data 
-# when they are blocked by platform captchas, preventing complete run failure.
-USE_MOCK_FALLBACK = os.getenv("USE_MOCK_FALLBACK", "True").lower() == "true"
+# USE_MOCK_FALLBACK is set dynamically based on APP_MODE above.
+# USE_MOCK_FALLBACK = os.getenv("USE_MOCK_FALLBACK", "True").lower() == "true"
 
 # Default target number of successfully downloaded videos
 DEFAULT_TARGET_DOWNLOADS = 5

@@ -1,0 +1,13 @@
+{
+  "import_source": "excel",
+  "excel_file": "test_rows.xlsx",
+  "worksheet": "TestSheet",
+  "row_number": 2,
+  "original_url": "https://www.tiktok.com/@alpha/video/1111111111111111111",
+  "canonical_url": "https://www.tiktok.com/@alpha/video/1111111111111111111",
+  "platform_video_id": "1111111111111111111",
+  "download_timestamp": "2026-08-02T07:13:41.821331+00:00",
+  "status": "success",
+  "verification_result": {},
+  "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\dummy.mp4"
+}

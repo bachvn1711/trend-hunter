@@ -1,5 +1,6 @@
 import json
 import pytest
+from pathlib import Path
 from unittest.mock import patch, MagicMock
 
 from database.models import VideoRecord
@@ -130,29 +131,34 @@ def test_deduplicate_candidates():
 @patch("agent.tech_workflow.search_facebook_reels")
 @patch("agent.tech_workflow.download_video")
 @patch("agent.tech_workflow.save_video_record")
+@patch("agent.tech_workflow.mark_downloaded")
 @patch("agent.tech_workflow.init_db")
 def test_run_tech_workflow_integration(
-    mock_db, mock_save, mock_download, mock_fb, mock_douyin, mock_tiktok
+    mock_db, mock_mark, mock_save, mock_download, mock_fb, mock_douyin, mock_tiktok
 ):
     # Distinct titles to prevent similarity deduplication
     mock_tiktok.return_value = [
-        VideoRecord(platform="tiktok", url="https://tiktok.com/video/1", canonical_url="https://tiktok.com/video/1", creator="creator1", title="Levitating speaker review", publish_time="2026-08-02T00:00:00Z"),
-        VideoRecord(platform="tiktok", url="https://tiktok.com/video/2", canonical_url="https://tiktok.com/video/2", creator="creator2", title="Hilarious code execution fail", publish_time="2026-08-02T00:00:00Z"),
-        VideoRecord(platform="tiktok", url="https://tiktok.com/video/3", canonical_url="https://tiktok.com/video/3", creator="creator3", title="Leaked specifications for smart watch", publish_time="2026-08-02T00:00:00Z"),
+        VideoRecord(platform="tiktok", url="https://www.tiktok.com/@creator1/video/1234567890123456781", canonical_url="https://www.tiktok.com/@creator1/video/1234567890123456781", creator="creator1", title="Levitating speaker review", publish_time="2026-08-02T00:00:00Z"),
+        VideoRecord(platform="tiktok", url="https://www.tiktok.com/@creator2/video/1234567890123456782", canonical_url="https://www.tiktok.com/@creator2/video/1234567890123456782", creator="creator2", title="Hilarious code execution fail", publish_time="2026-08-02T00:00:00Z"),
+        VideoRecord(platform="tiktok", url="https://www.tiktok.com/@creator3/video/1234567890123456783", canonical_url="https://www.tiktok.com/@creator3/video/1234567890123456783", creator="creator3", title="Leaked specifications for smart watch", publish_time="2026-08-02T00:00:00Z"),
     ]
     mock_douyin.return_value = [
-        VideoRecord(platform="douyin", url="https://douyin.com/video/4", canonical_url="https://douyin.com/video/4", creator="creator4", title="DIY mechanical keyboard build guide", publish_time="2026-08-02T00:00:00Z"),
-        VideoRecord(platform="douyin", url="https://douyin.com/video/5", canonical_url="https://douyin.com/video/5", creator="creator5", title="Autonomous AI smart robot dog plays fetch", publish_time="2026-08-02T00:00:00Z"),
-        VideoRecord(platform="douyin", url="https://douyin.com/video/6", canonical_url="https://douyin.com/video/6", creator="creator6", title="Funny tech review of worst computer setup", publish_time="2026-08-02T00:00:00Z"),
+        VideoRecord(platform="douyin", url="https://www.douyin.com/video/1234567890123456784", canonical_url="https://www.douyin.com/video/1234567890123456784", creator="creator4", title="DIY mechanical keyboard build guide", publish_time="2026-08-02T00:00:00Z"),
+        VideoRecord(platform="douyin", url="https://www.douyin.com/video/1234567890123456785", canonical_url="https://www.douyin.com/video/1234567890123456785", creator="creator5", title="Autonomous AI smart robot dog plays fetch", publish_time="2026-08-02T00:00:00Z"),
+        VideoRecord(platform="douyin", url="https://www.douyin.com/video/1234567890123456786", canonical_url="https://www.douyin.com/video/1234567890123456786", creator="creator6", title="Funny tech review of worst computer setup", publish_time="2026-08-02T00:00:00Z"),
     ]
     mock_fb.return_value = []
     
     # Mock downloads: video 2 fails, others succeed
-    def download_side_effect(url, target_dir):
-        if "video/2" in url:
+    def download_side_effect(candidate, target_dir):
+        if "1234567890123456782" in candidate.source_url:
             return {"status": "error", "error_message": "Network Timeout"}
-        video_id = url.split("/")[-1]
-        return {"status": "success", "local_path": f"downloads/video/{video_id}.mp4"}
+        video_id = candidate.platform_video_id
+        # Write dummy file to pass verify_downloaded_media (>100KB)
+        out_path = Path(target_dir) / f"{video_id}.mp4"
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_bytes(b"a" * 150000)
+        return {"status": "success", "local_path": str(out_path.resolve())}
     mock_download.side_effect = download_side_effect
     
     mock_save.return_value = True
@@ -163,12 +169,31 @@ def test_run_tech_workflow_integration(
          patch("agent.tech_workflow.search_facebook_reels", mock_fb), \
          patch("agent.tech_workflow.download_video", mock_download), \
          patch("agent.tech_workflow.is_already_downloaded", return_value=False), \
-         patch("agent.tech_workflow.select_videos_via_hermes") as mock_sel:
+         patch("agent.tech_workflow.verify_downloaded_media", return_value={}), \
+         patch("agent.tech_workflow.MetadataProbe") as mock_probe_class, \
+         patch("agent.tech_workflow.select_videos_via_hermes") as mock_sel, \
+         patch("config.settings.APP_MODE", "TEST"):
          
+        from components.metadata_probe import VerifiedVideoMetadata
+        def probe_side_effect(url):
+            import re
+            m = re.search(r"/video/(\d+)", url)
+            video_id = m.group(1) if m else "1234567890"
+            platform = "tiktok" if "tiktok.com" in url else "douyin"
+            return VerifiedVideoMetadata(
+                platform=platform,
+                platform_video_id=video_id,
+                canonical_url=url,
+                title="Levitating speaker review",
+                creator_name="creator",
+                duration_seconds=30.0
+            )
+        mock_probe_class.return_value.extract.side_effect = probe_side_effect
+         
+        from tools.url_normalizer import generate_candidate_id
         mock_sel.return_value = [
-            {"canonical_url": r.url, "video_id": r.video_id, "title": r.title,
-             "creator": r.creator, "subcategory": "smart_technology",
-             "trend_score": 90, "selection_reason": "Cool smart features"}
+            {"candidate_id": generate_candidate_id(r.platform, r.url),
+             "trend_score": 90, "confidence": 0.9, "reason_codes": ["HIGH_VIEW_VELOCITY"]}
             for r in mock_tiktok.return_value + mock_douyin.return_value
         ][:3]
         
@@ -178,12 +203,12 @@ def test_run_tech_workflow_integration(
     # Verify:
     # 1. Total discovered counts
     assert summary["execution_status"] in ["SUCCESS", "PARTIAL_SUCCESS"]
-    assert summary["unique_candidates"] > 0
+    assert summary["valid_unique_count"] > 0
     # 2. Download limit of 3 was strictly obeyed
     assert summary["downloaded_count"] == 3
     # 3. Download failure at video/2 did not abort subsequent processing
-    downloaded_urls = [item["url"] for item in summary["downloaded_items"]]
-    assert "https://tiktok.com/video/2" not in downloaded_urls
-    assert "https://tiktok.com/video/1" in downloaded_urls
-    assert "https://tiktok.com/video/3" in downloaded_urls
-    assert "https://douyin.com/video/4" in downloaded_urls
+    downloaded_urls = [item["source_url"] for item in summary["downloaded_items"]]
+    assert "https://www.tiktok.com/@creator2/video/1234567890123456782" not in downloaded_urls
+    assert "https://www.tiktok.com/@creator1/video/1234567890123456781" in downloaded_urls
+    assert "https://www.tiktok.com/@creator3/video/1234567890123456783" in downloaded_urls
+    assert "https://www.douyin.com/video/1234567890123456784" in downloaded_urls

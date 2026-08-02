@@ -153,7 +153,7 @@ def download_douyin_via_api(url: str, target_path: Path) -> Dict[str, Any]:
         logger.error(f"Failed download via Douyin API: {e}")
         return {"status": "failed", "error_message": str(e)}
 
-def download_video(url: str, target_dir: str = "downloads") -> Dict[str, Any]:
+def download_video_raw(url: str, target_dir: str = "downloads") -> Dict[str, Any]:
     """
     Downloads a video from TikTok, Douyin, or Facebook Reels.
     Bypasses platform locks using API parsing or cookies.
@@ -277,3 +277,23 @@ def download_video(url: str, target_dir: str = "downloads") -> Dict[str, Any]:
             "status": "failed",
             "error_message": error_msg
         }
+
+
+def download_video(candidate_or_url, target_dir: str = "downloads") -> Dict[str, Any]:
+    from agent.tech_models import VerifiedDownloadCandidate
+    if isinstance(candidate_or_url, VerifiedDownloadCandidate):
+        url = candidate_or_url.canonical_url or candidate_or_url.source_url
+    elif isinstance(candidate_or_url, str):
+        url = candidate_or_url
+    else:
+        raise Exception("Downloader requires a VerifiedDownloadCandidate or string URL")
+    return download_video_raw(url, target_dir)
+
+
+class VideoDownloader:
+    def download(self, candidate, target_dir: str = "downloads") -> Dict[str, Any]:
+        from agent.tech_models import VerifiedDownloadCandidate
+        if not isinstance(candidate, VerifiedDownloadCandidate):
+            raise Exception("Downloader requires a VerifiedDownloadCandidate object")
+        return download_video_raw(candidate.canonical_url or candidate.source_url, target_dir)
+

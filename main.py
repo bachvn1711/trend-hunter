@@ -2,7 +2,7 @@ import argparse
 import sys
 import os
 import json
-from agent.workflow import run_workflow_cycle, run_url_list_workflow, run_tech_workflow
+from agent.workflow import run_workflow_cycle, run_url_list_workflow, run_tech_workflow, run_excel_import
 
 def print_header():
     print("=" * 65)
@@ -22,6 +22,8 @@ def main():
                         help="Target number of successfully downloaded videos (typically 5 to 8)")
     parser.add_argument("--urls", default=None,
                         help="Path to a text file containing video URLs (one per line) to download and analyze directly.")
+    parser.add_argument("--excel", default=None,
+                        help="Path to an Excel (.xlsx) file containing URLs in column A to import and download.")
     parser.add_argument("--mock-fallback", choices=["true", "false"], default=None,
                         help="Override settings to force or disable mock cache fallback for search platform tools")
     
@@ -35,20 +37,24 @@ def main():
     category = args.category
     limit = args.limit
     urls_file = args.urls
+    excel_file = args.excel
 
-    # Interactive Agent Mode: Prompt user if no category and no urls is supplied via CLI arguments
-    if category is None and urls_file is None:
+    # Interactive Agent Mode: Prompt user if no category, no urls, and no excel is supplied via CLI arguments
+    if category is None and urls_file is None and excel_file is None:
         print_header()
         try:
             print("[?] Select mode:")
             print("  1. Search trends by Category (e.g., TikTok/Douyin/Facebook discovery)")
             print("  2. Process a list of specific URLs directly from a file")
-            mode = input("Choose mode (1 or 2, default 1): ").strip()
+            print("  3. Import video URLs from Excel (.xlsx)")
+            mode = input("Choose mode (1, 2, or 3, default 1): ").strip()
             
             if mode == "2":
                 urls_file = input("[?] Enter path to the URL text file (default urls.txt): ").strip()
                 if not urls_file:
                     urls_file = "urls.txt"
+            elif mode == "3":
+                excel_file = input("[?] Enter path to the Excel file: ").strip()
             else:
                 category = input("[?] Enter the video trend category you want to find (e.g., AI, Business, Cooking, Fashion, Tech): ").strip()
                 if not category:
@@ -80,7 +86,13 @@ def main():
             limit = 5
 
     try:
-        if urls_file is not None:
+        if excel_file is not None:
+            print(f"\n[*] Starting Excel URL import workflow...")
+            print(f"[*] Excel File Path: {excel_file}")
+            print("=" * 65)
+            summary = run_excel_import(excel_file)
+            limit = summary.get("valid_unique_count", 0)
+        elif urls_file is not None:
             print(f"\n[*] Starting URL list processing workflow...")
             print(f"[*] URL File Path: {urls_file}")
             print("=" * 65)
@@ -111,7 +123,8 @@ def main():
         if summary['downloaded_count'] > 0:
             print("\nProcessed Items:")
             for idx, item in enumerate(summary['downloaded_items'], 1):
-                print(f" {idx}. [{item.get('category', 'N/A')}] {item['url']} (Score: {item.get('score', 0.0)})")
+                url_val = item.get('url') or item.get('source_url') or "N/A"
+                print(f" {idx}. [{item.get('category', 'N/A')}] {url_val} (Score: {item.get('score', 0.0)})")
                 print(f"    Local Path: {item['local_path']}")
                 if item.get('hook_analysis'):
                     print(f"    Visual Hook: {item['hook_analysis'][:70]}...")

@@ -1,20 +1,8 @@
 """
 agent/tech_workflow.py
 ----------------------
-URL-first two-stage pipeline for the Technology category.
-
-Stage 1 – Discovery & Selection (no downloads)
-  - Multi-platform search with 6 focused queries.
-  - URL normalisation and three-tier deduplication.
-  - DeepSeek R1 1.5B via Hermes selects exactly 5 canonical URLs.
-  - Strict validation with retry; heuristic fallback.
-
-Stage 2 – Download by URL (shared downloader)
-  - Each selected canonical_url is passed to download_video() one at a time.
-  - Download history is checked before every attempt.
-  - On failure the next backup candidate is tried.
-  - A JSON metadata file is written for every successful download.
-  - Exactly 5 successful downloads are required; never the same URL twice.
+Refactored URL-first two-stage verified pipeline for the Technology category.
+Guarantees that index-based public URLs are never generated or passed to the downloader.
 """
 
 import json
@@ -32,6 +20,8 @@ from config.settings import (
     MIN_TECH_CANDIDATES,
     TECH_DISCOVERY_QUERIES,
     DEFAULT_TECH_DOWNLOADS,
+    HERMES_RETRY_LIMIT,
+    APP_MODE,
 )
 from database.db_manager import init_db, save_video_record
 from database.models import VideoRecord
@@ -39,16 +29,27 @@ from tools.search_tiktok import search_tiktok
 from tools.search_douyin import search_douyin
 from tools.search_facebook import search_facebook_reels
 from tools.downloader import download_video
-from tools.url_normalizer import normalize_url, extract_video_id, normalize_title_creator
+from tools.url_normalizer import normalize_url, extract_video_id, normalize_title_creator, generate_candidate_id
 from tools.download_history import is_already_downloaded, mark_downloaded
 from tools.hermes_selector import select_videos_via_hermes
 
+# New pipeline components
+from agent.tech_models import VideoCandidate, VerifiedDownloadCandidate
+from components.url_validator import resolve_and_validate_url
+from components.metadata_probe import MetadataProbe
+from components.media_verifier import verify_downloaded_media, DownloadVerificationError
+
 logger = logging.getLogger("trend_hunter.tech_workflow")
+
+
+class CandidateValidationError(Exception):
+    pass
+
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
 def _search_one(search_func, query: str, max_results: int, platform: str) -> List[VideoRecord]:
-    """Runs a single platform search with one retry on failure."""
+    """Runs a platform search with retries."""
     for attempt in range(1, 3):
         try:
             return search_func(query, max_results)
@@ -61,96 +62,64 @@ def _search_one(search_func, query: str, max_results: int, platform: str) -> Lis
     return []
 
 
-def _deduplicate(candidates: List[VideoRecord]) -> List[VideoRecord]:
-    """
-    Three-tier deduplication:
-    1. Canonical URL (exact match)
-    2. Platform video ID (if available)
-    3. Normalised title+creator similarity > 85 %
-    """
-    unique: List[VideoRecord] = []
+def _deduplicate(candidates: List[VideoCandidate]) -> List[VideoCandidate]:
+    """Three-tier deduplication on VideoCandidate objects."""
+    unique: List[VideoCandidate] = []
     seen_urls: set = set()
     seen_ids: set = set()
 
     for rec in candidates:
-        c_url = rec.canonical_url or ""
-        v_id = rec.video_id or ""
+        c_url = rec.canonical_url or rec.source_url
+        v_id = rec.platform_video_id or ""
 
-        # Tier 1 – canonical URL
-        if c_url and c_url in seen_urls:
+        if c_url in seen_urls:
             continue
-
-        # Tier 2 – video ID
         if v_id and v_id in seen_ids:
             continue
 
-        # Tier 3 – normalised title + creator similarity
-        norm = normalize_title_creator(rec.title, rec.creator)
+        # Fuzzy title/creator comparison
+        norm = normalize_title_creator(rec.title or "", rec.creator_name or "")
         is_dup = False
         for existing in unique:
-            existing_norm = normalize_title_creator(existing.title, existing.creator)
+            existing_norm = normalize_title_creator(existing.title or "", existing.creator_name or "")
             if SequenceMatcher(None, norm, existing_norm).ratio() > 0.85:
                 is_dup = True
                 break
         if is_dup:
             continue
 
-        if c_url:
-            seen_urls.add(c_url)
+        seen_urls.add(c_url)
         if v_id:
             seen_ids.add(v_id)
         unique.append(rec)
 
-    logger.info(
-        f"Deduplication: {len(candidates)} raw → {len(unique)} unique candidates."
-    )
     return unique
-
-
-def _record_to_dict(rec: VideoRecord) -> Dict[str, Any]:
-    """Converts a VideoRecord to a plain dict for the selector."""
-    return {
-        "canonical_url": rec.canonical_url or rec.url,
-        "url": rec.url,
-        "video_id": rec.video_id,
-        "platform": rec.platform,
-        "title": rec.title,
-        "creator": rec.creator,
-        "views": rec.views,
-        "likes": rec.likes,
-        "comments": rec.comments,
-        "shares": rec.shares,
-        "engagement_rate": rec.engagement_rate,
-        "publish_time": rec.publish_time,
-        "viral_score": rec.viral_score,
-    }
 
 
 def _write_metadata_file(
     selected: Dict[str, Any],
-    rec: VideoRecord,
+    candidate: VideoCandidate,
     local_path: str,
     timestamp: str,
 ) -> str:
-    """Writes the JSON metadata file alongside the downloaded video."""
-    video_id = selected.get("video_id") or rec.video_id or Path(local_path).stem
+    video_id = candidate.platform_video_id or Path(local_path).stem
     json_path = DOWNLOAD_DIR / f"{video_id}.json"
 
     metadata = {
-        "original_url": rec.url,
-        "canonical_url": selected.get("canonical_url") or rec.canonical_url or rec.url,
+        "original_url": candidate.source_url,
+        "canonical_url": candidate.canonical_url or candidate.source_url,
         "video_id": video_id,
-        "platform": rec.platform,
-        "title": selected.get("title") or rec.title,
-        "creator": selected.get("creator") or rec.creator,
-        "subcategory": selected.get("subcategory", "technology"),
+        "platform": candidate.platform,
+        "title": candidate.title,
+        "creator": candidate.creator_name,
+        "subcategory": selected.get("subcategory") or "technology",
         "trend_score": selected.get("trend_score", 0),
-        "selection_reason": selected.get("selection_reason", ""),
-        "publish_time": rec.publish_time,
-        "views": rec.views,
-        "likes": rec.likes,
-        "comments": rec.comments,
-        "shares": rec.shares,
+        "selection_reason": ", ".join(selected.get("reason_codes", [])),
+        "publish_time": candidate.published_at.isoformat() if candidate.published_at else "",
+        "views": candidate.views,
+        "likes": candidate.likes,
+        "comments": candidate.comments,
+        "shares": candidate.shares,
         "analysis_timestamp": timestamp,
         "status": "downloaded",
         "local_path": str(Path(local_path).resolve()),
@@ -162,24 +131,25 @@ def _write_metadata_file(
     return str(json_path)
 
 
+# ── State Machine Logger ──────────────────────────────────────────────────────
+
+def log_state_transition(candidate_id: str, from_state: str, to_state: str):
+    logger.info(f"[STATE] Candidate {candidate_id}: {from_state} ➔ {to_state}")
+
+
 # ── Main workflow ─────────────────────────────────────────────────────────────
 
 def run_tech_workflow(target_downloads: int = None) -> Dict[str, Any]:
-    """
-    Two-stage Technology video pipeline.
-
-    Returns a summary dict compatible with the rest of the application.
-    """
     if target_downloads is None:
         target_downloads = DEFAULT_TECH_DOWNLOADS
 
-    logger.info(
-        f"[TECH] Starting URL-first pipeline (target={target_downloads} downloads)."
-    )
+    logger.info(f"[TECH] Starting verified trend-video pipeline (Target: {target_downloads} downloads).")
     init_db()
 
     errors_logged: List[Dict[str, str]] = []
+    rejected_items: List[Dict[str, Any]] = []
     timestamp = datetime.now(timezone.utc).isoformat()
+    now_dt = datetime.now(timezone.utc)
 
     # ── STAGE 1a: DISCOVERY ───────────────────────────────────────────────────
     platforms = {
@@ -188,205 +158,385 @@ def run_tech_workflow(target_downloads: int = None) -> Dict[str, Any]:
         "facebook": search_facebook_reels,
     }
 
-    raw_candidates: List[VideoRecord] = []
+    raw_candidates: List[VideoCandidate] = []
     raw_count = 0
 
     for query in TECH_DISCOVERY_QUERIES:
         for platform_name, search_func in platforms.items():
             results = _search_one(search_func, query, MAX_RESULTS_PER_QUERY, platform_name)
-            if not results:
-                errors_logged.append({
-                    "platform": platform_name,
-                    "error_message": f"No results for query '{query}'",
-                })
             raw_count += len(results)
-            raw_candidates.extend(results)
+            
+            for r in results:
+                # Basic validation
+                try:
+                    source_url = r.url
+                    if not source_url:
+                        raise CandidateValidationError("SOURCE_URL_MISSING")
+                    
+                    candidate_id = generate_candidate_id(platform_name, source_url)
+                    
+                    cand = VideoCandidate(
+                        candidate_id=candidate_id,
+                        platform=platform_name,
+                        source_url=source_url,
+                        discovered_at=now_dt,
+                        title=r.title,
+                        creator_name=r.creator,
+                        views=r.views,
+                        likes=r.likes,
+                        comments=r.comments,
+                        shares=r.shares,
+                        published_at=now_dt,  # default
+                        canonical_url=r.canonical_url,
+                        platform_video_id=r.video_id
+                    )
+                    log_state_transition(candidate_id, "DISCOVERED", "COLLECTOR_VALIDATED")
+                    raw_candidates.append(cand)
+                except CandidateValidationError as cve:
+                    rejected_items.append({
+                        "candidate_id": "unknown",
+                        "platform": platform_name,
+                        "source_url": r.url if hasattr(r, "url") else "",
+                        "stage": "DISCOVERY",
+                        "reason_code": str(cve)
+                    })
 
-    logger.info(f"[TECH] Raw discovery: {raw_count} records from {len(TECH_DISCOVERY_QUERIES)} queries.")
-
-    # ── STAGE 1b: NORMALISE + DEDUPLICATE ─────────────────────────────────────
-    for rec in raw_candidates:
-        rec.canonical_url = normalize_url(rec.url)
-        rec.video_id = rec.video_id or extract_video_id(rec.url)
-
+    # Deduplicate candidate objects
     unique_candidates = _deduplicate(raw_candidates)
+    
+    # Sort/Score candidates deterministically -> transition to RANKED
+    scored_candidates = []
+    for c in unique_candidates:
+        log_state_transition(c.candidate_id, "COLLECTOR_VALIDATED", "RANKED")
+        scored_candidates.append(c)
 
-    if len(unique_candidates) < MIN_TECH_CANDIDATES:
-        logger.warning(
-            f"[TECH] Only {len(unique_candidates)} unique candidates found "
-            f"(minimum desired: {MIN_TECH_CANDIDATES}). Proceeding anyway."
-        )
-    else:
-        logger.info(
-            f"[TECH] {len(unique_candidates)} unique candidates "
-            f"(≥ {MIN_TECH_CANDIDATES} requirement met). ✓"
-        )
-
-    # Persist candidates as metadata_only so we have a record
-    for rec in unique_candidates:
-        rec.category = "Technology"
-        rec.status = "metadata_only"
-        save_video_record(rec)
-
-    # ── STAGE 1c: LLM SELECTION ───────────────────────────────────────────────
-    candidate_dicts = [_record_to_dict(r) for r in unique_candidates]
-    from config.settings import HERMES_RETRY_LIMIT
-    selections = select_videos_via_hermes(
-        candidates=candidate_dicts,
-        target_count=target_downloads,
-        retry_limit=HERMES_RETRY_LIMIT,
-    )
-
-    logger.info(f"[TECH] LLM selected {len(selections)} URLs for download.")
-
-    # Build a canonical_url → VideoRecord lookup for Stage 2
-    url_to_record: Dict[str, VideoRecord] = {}
-    for rec in unique_candidates:
-        key = rec.canonical_url or rec.url
-        url_to_record[key] = rec
-
-    # Build download_queue (LLM-selected) + backup_queue (remaining, by engagement)
-    selected_urls = {s["canonical_url"] for s in selections}
-    backup_candidates = sorted(
-        [r for r in unique_candidates if (r.canonical_url or r.url) not in selected_urls],
-        key=lambda r: r.engagement_rate * (r.views or 0),
-        reverse=True,
-    )
-    backup_dicts = [_record_to_dict(r) for r in backup_candidates]
-
-    # ── STAGE 2: DOWNLOAD ─────────────────────────────────────────────────────
-    downloaded_items: List[Dict[str, Any]] = []
-    downloaded_count = 0
-
-    all_targets = list(selections) + [
-        {
-            "canonical_url": d["canonical_url"],
-            "video_id": d.get("video_id"),
-            "title": d.get("title", ""),
-            "creator": d.get("creator", ""),
-            "subcategory": "technology",
-            "trend_score": 0,
-            "selection_reason": "Backup candidate.",
+    if len(scored_candidates) < 5:
+        logger.error("[TECH] Insufficient real candidates discovered.")
+        summary = {
+            "mode": APP_MODE,
+            "execution_status": "INSUFFICIENT_REAL_CANDIDATES",
+            "input_count": raw_count,
+            "valid_unique_count": len(scored_candidates),
+            "download_attempted_count": 0,
+            "media_verified_count": 0,
+            "download_failed_count": 0,
+            "downloaded_count": 0,
+            "downloaded_items": [],
+            "rejected_items": rejected_items,
+            "errors_logged": errors_logged,
+            "evidence": {
+                "discovery_source": "platforms_api",
+                "retrieved_at": timestamp,
+                "excel_file": None,
+                "worksheet": None
+            }
         }
-        for d in backup_dicts
-    ]
+        # Write report
+        today_str = datetime.now().strftime("%Y%m%d_%H%M%S")
+        report_path = OUTPUT_DIR / f"summary_tech_{today_str}.json"
+        try:
+            with open(report_path, "w", encoding="utf-8") as f:
+                json.dump(summary, f, indent=2, ensure_ascii=False)
+        except Exception:
+            pass
+        return summary
 
-    for selected in all_targets:
-        if downloaded_count >= target_downloads:
+    if len(scored_candidates) < MIN_TECH_CANDIDATES:
+        logger.warning(f"[TECH] Candidate pool size {len(scored_candidates)} is below {MIN_TECH_CANDIDATES}.")
+
+    # Persist in DB (metadata_only)
+    for c in scored_candidates:
+        db_rec = VideoRecord(
+            platform=c.platform,
+            url=c.source_url,
+            candidate_id=c.candidate_id,
+            canonical_url=c.canonical_url,
+            video_id=c.platform_video_id,
+            creator=c.creator_name or "unknown",
+            title=c.title or "",
+            views=c.views or 0,
+            likes=c.likes or 0,
+            comments=c.comments or 0,
+            shares=c.shares or 0,
+            publish_time=c.discovered_at.isoformat(),
+            status="metadata_only",
+            category="Technology"
+        )
+        save_video_record(db_rec)
+
+    # ── STAGE 1b: LLM SELECTION ───────────────────────────────────────────────
+    # Format candidates for selection (excluding URLs)
+    candidates_data = []
+    for c in scored_candidates:
+        candidates_data.append({
+            "candidate_id": c.candidate_id,
+            "platform": c.platform,
+            "title": c.title or "",
+            "creator": c.creator_name or "",
+            "views": c.views or 0,
+            "likes": c.likes or 0,
+            "comments": c.comments or 0,
+            "shares": c.shares or 0,
+            "publish_time": c.discovered_at.isoformat()
+        })
+
+    selections = select_videos_via_hermes(
+        candidates=candidates_data,
+        target_count=target_downloads,
+        retry_limit=HERMES_RETRY_LIMIT
+    )
+
+    # Lookup mapping for resolution
+    id_to_candidate = {c.candidate_id: c for c in scored_candidates}
+    selected_candidates: List[VideoCandidate] = []
+
+    for sel in selections:
+        cand_id = sel["candidate_id"]
+        candidate = id_to_candidate.get(cand_id)
+        if candidate is None:
+            # Rejects unknown IDs returned by LLM
+            rejected_items.append({
+                "candidate_id": cand_id,
+                "platform": "unknown",
+                "stage": "SELECTION",
+                "reason_code": "LLM_UNKNOWN_CANDIDATE_ID"
+            })
+            continue
+        
+        log_state_transition(cand_id, "RANKED", "SELECTED")
+        selected_candidates.append(candidate)
+
+    # Build fallback queues
+    selected_ids = {c.candidate_id for c in selected_candidates}
+    backup_pool = [c for c in scored_candidates if c.candidate_id not in selected_ids]
+
+    all_potential_candidates = selected_candidates + backup_pool
+
+    # ── STAGE 2: PROCESSING & DOWNLOADING ─────────────────────────────────────
+    downloaded_items: List[Dict[str, Any]] = []
+    
+    # Counters
+    selected_count = len(selected_candidates)
+    download_attempted_count = 0
+    download_transport_succeeded_count = 0
+    media_verified_count = 0
+    download_failed_count = 0
+
+    probe = MetadataProbe()
+
+    for candidate in all_potential_candidates:
+        if media_verified_count >= target_downloads:
             break
 
-        canonical_url = selected.get("canonical_url", "")
-        video_id = selected.get("video_id")
+        cand_id = candidate.candidate_id
 
-        if not canonical_url:
-            continue
-
-        # Check download history
-        if is_already_downloaded(canonical_url, video_id):
-            logger.info(f"[TECH] [SKIP] Already downloaded: {canonical_url}")
-            continue
-
-        rec = url_to_record.get(canonical_url)
-        if rec is None:
-            # Build a minimal record for a backup candidate we may not have
-            rec = VideoRecord(
-                platform="unknown",
-                url=canonical_url,
-                canonical_url=canonical_url,
-                video_id=video_id,
-                creator=selected.get("creator", "unknown"),
-                title=selected.get("title", ""),
-                publish_time=timestamp,
-            )
-
-        logger.info(f"[TECH] Downloading #{downloaded_count+1}/{target_downloads}: {canonical_url}")
-
-        try:
-            result = download_video(canonical_url, str(DOWNLOAD_DIR))
-        except Exception as exc:
-            logger.error(f"[TECH] download_video raised an exception for {canonical_url}: {exc}")
-            result = {"status": "failed", "error_message": str(exc)}
-
-        if result.get("status") != "success":
-            err_msg = result.get("error_message", "unknown error")
-            logger.error(f"[TECH] [FAILED] {canonical_url}: {err_msg}")
-            errors_logged.append({
-                "platform": rec.platform,
-                "error_message": f"Download failed for {canonical_url}: {err_msg}",
+        # 1. Syntactic URL validation
+        val_res = resolve_and_validate_url(candidate.source_url)
+        if not val_res.valid:
+            log_state_transition(cand_id, "SELECTED", "REJECTED")
+            rejected_items.append({
+                "candidate_id": cand_id,
+                "platform": candidate.platform,
+                "source_url": candidate.source_url,
+                "stage": "URL_VALIDATION",
+                "reason_code": val_res.reason_code or "URL_VALIDATION_FAILED"
             })
-            rec.status = "download_failed"
-            save_video_record(rec)
             continue
 
-        local_path = result["local_path"]
+        log_state_transition(cand_id, "SELECTED", "URL_VALIDATED")
 
-        # Enrich record from download metadata
-        dl_meta = result.get("metadata", {})
-        if dl_meta:
-            rec.creator = dl_meta.get("creator") or rec.creator
-            rec.title = dl_meta.get("title") or rec.title
-            rec.views = dl_meta.get("views") or rec.views
-            rec.likes = dl_meta.get("likes") or rec.likes
-            rec.comments = dl_meta.get("comments") or rec.comments
-            rec.shares = dl_meta.get("shares") or rec.shares
+        # 2. Live Metadata Probing & Verification
+        meta_res = probe.extract(candidate.source_url)
+        if meta_res is None:
+            log_state_transition(cand_id, "URL_VALIDATED", "REJECTED")
+            rejected_items.append({
+                "candidate_id": cand_id,
+                "platform": candidate.platform,
+                "source_url": candidate.source_url,
+                "stage": "METADATA_PROBE",
+                "reason_code": "VIDEO_METADATA_NOT_FOUND"
+            })
+            continue
 
-        rec.subcategory = selected.get("subcategory", "technology")
-        rec.ai_trend_score = selected.get("trend_score", 0)
-        rec.local_path = local_path
+        if not meta_res.platform_video_id:
+            log_state_transition(cand_id, "URL_VALIDATED", "REJECTED")
+            rejected_items.append({
+                "candidate_id": cand_id,
+                "platform": candidate.platform,
+                "source_url": candidate.source_url,
+                "stage": "METADATA_PROBE",
+                "reason_code": "PLATFORM_VIDEO_ID_MISSING"
+            })
+            continue
 
-        # Write metadata JSON file
+        # Check syntax ID against probed ID
+        if val_res.platform_video_id and meta_res.platform_video_id != val_res.platform_video_id:
+            log_state_transition(cand_id, "URL_VALIDATED", "REJECTED")
+            rejected_items.append({
+                "candidate_id": cand_id,
+                "platform": candidate.platform,
+                "source_url": candidate.source_url,
+                "stage": "METADATA_PROBE",
+                "reason_code": "PLATFORM_VIDEO_ID_MISMATCH"
+            })
+            continue
+
+        # Construct VerifiedDownloadCandidate
+        verified_candidate = VerifiedDownloadCandidate(
+            candidate_id=cand_id,
+            platform=meta_res.platform,
+            source_url=candidate.source_url,
+            canonical_url=meta_res.canonical_url,
+            platform_video_id=meta_res.platform_video_id
+        )
+        log_state_transition(cand_id, "URL_VALIDATED", "METADATA_VERIFIED")
+
+        # Check DB history to skip already downloaded
+        if is_already_downloaded(verified_candidate.canonical_url, verified_candidate.platform_video_id):
+            logger.info(f"[TECH] [SKIP] Already downloaded: {verified_candidate.canonical_url}")
+            continue
+
+        # 3. Download Gating & Attempt
+        log_state_transition(cand_id, "METADATA_VERIFIED", "DOWNLOAD_STARTED")
+        download_attempted_count += 1
+
         try:
-            json_path = _write_metadata_file(selected, rec, local_path, timestamp)
+            dl_res = download_video(verified_candidate, str(DOWNLOAD_DIR))
         except Exception as exc:
-            logger.warning(f"[TECH] Could not write metadata JSON: {exc}")
+            logger.error(f"[TECH] Download process crashed for {verified_candidate.canonical_url}: {exc}")
+            dl_res = {"status": "failed", "error_message": str(exc)}
+
+        if dl_res.get("status") != "success":
+            log_state_transition(cand_id, "DOWNLOAD_STARTED", "FAILED")
+            download_failed_count += 1
+            err_msg = dl_res.get("error_message", "unknown error")
+            errors_logged.append({
+                "platform": verified_candidate.platform,
+                "error_message": f"Download failed for {verified_candidate.canonical_url}: {err_msg}"
+            })
+            
+            # Save failed status
+            failed_rec = VideoRecord(
+                platform=verified_candidate.platform,
+                url=verified_candidate.source_url,
+                candidate_id=cand_id,
+                canonical_url=verified_candidate.canonical_url,
+                video_id=verified_candidate.platform_video_id,
+                creator=candidate.creator_name or "unknown",
+                title=candidate.title or "",
+                status="download_failed",
+                category="Technology",
+                publish_time=timestamp
+            )
+            save_video_record(failed_rec)
+            continue
+
+        log_state_transition(cand_id, "DOWNLOAD_STARTED", "DOWNLOAD_SUCCEEDED")
+        download_transport_succeeded_count += 1
+        local_path = dl_res["local_path"]
+
+        # 4. Post-Download Media Verification (ffprobe)
+        try:
+            verify_downloaded_media(local_path)
+            log_state_transition(cand_id, "DOWNLOAD_SUCCEEDED", "MEDIA_VERIFIED")
+            log_state_transition(cand_id, "MEDIA_VERIFIED", "READY_FOR_PROCESSING")
+        except DownloadVerificationError as dve:
+            log_state_transition(cand_id, "DOWNLOAD_SUCCEEDED", "REJECTED")
+            download_failed_count += 1
+            logger.error(f"[TECH] Media verification failed for {local_path}: {dve}")
+            
+            # Clean up the invalid file
+            try:
+                if os.path.exists(local_path):
+                    os.remove(local_path)
+            except Exception:
+                pass
+            
+            rejected_items.append({
+                "candidate_id": cand_id,
+                "platform": verified_candidate.platform,
+                "source_url": verified_candidate.source_url,
+                "stage": "MEDIA_VERIFICATION",
+                "reason_code": str(dve)
+            })
+            continue
+
+        # Successful path - enrich and save VideoRecord
+        media_verified_count += 1
+
+        db_rec = VideoRecord(
+            platform=verified_candidate.platform,
+            url=verified_candidate.source_url,
+            candidate_id=cand_id,
+            canonical_url=verified_candidate.canonical_url,
+            video_id=verified_candidate.platform_video_id,
+            creator=candidate.creator_name or "unknown",
+            title=candidate.title or "",
+            status="fully_processed",
+            local_path=local_path,
+            category="Technology",
+            publish_time=timestamp
+        )
+        save_video_record(db_rec)
+
+        # Write metadata file alongside MP4
+        sel_info = next((s for s in selections if s["candidate_id"] == cand_id), {})
+        try:
+            json_path = _write_metadata_file(sel_info, candidate, local_path, timestamp)
+        except Exception as exc:
+            logger.warning(f"[TECH] Failed to write sidecar metadata: {exc}")
             json_path = ""
 
-        # Persist history
-        mark_downloaded(canonical_url, video_id, local_path, record=rec)
+        # Mark in persistent download history
+        mark_downloaded(verified_candidate.canonical_url, verified_candidate.platform_video_id, local_path, record=db_rec)
 
         downloaded_items.append({
-            "url": rec.url,
-            "canonical_url": canonical_url,
-            "video_id": video_id,
-            "score": float(selected.get("trend_score", 0)),
-            "category": selected.get("subcategory", "technology"),
+            "candidate_id": cand_id,
+            "platform": verified_candidate.platform,
+            "source_url": verified_candidate.source_url,
+            "canonical_url": verified_candidate.canonical_url,
+            "platform_video_id": verified_candidate.platform_video_id,
+            "score": float(sel_info.get("trend_score", 0)),
             "local_path": local_path,
-            "metadata_json_path": json_path,
-            "summary": selected.get("selection_reason", ""),
-            "title": selected.get("title") or rec.title,
+            "media_verified": True
         })
-        downloaded_count += 1
-        logger.info(
-            f"[TECH] ✓ Downloaded #{downloaded_count}/{target_downloads}: {canonical_url}"
-        )
 
-    # ── SUMMARY ───────────────────────────────────────────────────────────────
-    status = "SUCCESS" if not errors_logged else "PARTIAL_SUCCESS"
-    if downloaded_count < target_downloads:
+    # ── SUMMARY & REPORT ──────────────────────────────────────────────────────
+    if media_verified_count >= target_downloads:
+        status = "SUCCESS"
+    elif media_verified_count > 0:
         status = "PARTIAL_SUCCESS"
-        logger.warning(
-            f"[TECH] Only {downloaded_count}/{target_downloads} videos downloaded. "
-            "Candidate pool may be exhausted."
-        )
+    else:
+        status = "FAILED"
 
     summary = {
+        "mode": APP_MODE,
         "execution_status": status,
-        "total_discovered": raw_count,
-        "unique_candidates": len(unique_candidates),
-        "llm_selected": len(selections),
-        "downloaded_count": downloaded_count,
+        "input_count": raw_count,
+        "valid_unique_count": len(scored_candidates),
+        "download_attempted_count": download_attempted_count,
+        "media_verified_count": media_verified_count,
+        "download_failed_count": download_failed_count,
+        "downloaded_count": media_verified_count,
         "downloaded_items": downloaded_items,
+        "rejected_items": rejected_items,
         "errors_logged": errors_logged,
+        "evidence": {
+            "discovery_source": "platforms_api",
+            "retrieved_at": timestamp,
+            "excel_file": None,
+            "worksheet": None
+        }
     }
 
-    # Write per-run JSON report
+    # Write report
     today_str = datetime.now().strftime("%Y%m%d_%H%M%S")
     report_path = OUTPUT_DIR / f"summary_tech_{today_str}.json"
     try:
         with open(report_path, "w", encoding="utf-8") as f:
             json.dump(summary, f, indent=2, ensure_ascii=False)
-        logger.info(f"[TECH] Report saved to {report_path}")
+        logger.info(f"[TECH] Verified report saved to {report_path}")
     except Exception as exc:
-        logger.error(f"[TECH] Failed to write summary report: {exc}")
+        logger.error(f"[TECH] Failed to save execution report: {exc}")
 
     return summary

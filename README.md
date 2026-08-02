@@ -161,5 +161,28 @@ For every successful candidate where the model recommends `"download"`:
 We use `pytest` for unit and integration testing:
 ```bash
 # Execute test suite
-python -m pytest
+.venv\Scripts\python.exe -m pytest -v
 ```
+
+---
+
+## 📊 Real Trending Data & Excel Import Pipeline
+
+### 1. LIVE vs TEST Modes
+- **LIVE Mode** (Default): Uses real provider / scraper responses. Fallbacks to mock data are strictly forbidden. All output summaries include `"mode": "LIVE"`.
+- **TEST Mode**: Set `APP_MODE=TEST` to enable. Allows mock fallbacks and alters download/database paths to `downloads_test/` and `downloads_test/trend_hunter_test.db`. Emits warning logs on startup.
+
+### 2. Workflow B: Excel URL Import
+Import and sequentially download a list of video URLs directly from column A of an Excel sheet:
+```bash
+.venv\Scripts\python.exe main.py --excel path/to/file.xlsx
+```
+- Only processes the first worksheet, column A.
+- Trims whitespace and ignores headers (`url`, `link`, etc.).
+- Validates, normalizes, and deduplicates all URLs before starting any download.
+- Emits a clean import summary displaying row numbers for duplicates or invalid cells.
+
+### 3. Explanation of Real Trending-Data Source
+- **Real Data Sources**: Real candidate URLs are scraped directly from live search results on TikTok, Douyin, and Facebook Reels using `playwright` browser instances.
+- **URL Reality Proof**: The application resolves short redirect URLs using HTTP HEAD requests and validates them against allowed domains. It then executes live metadata probing (`yt-dlp` extraction) on the resolved URL to match the syntactic video ID with the platform video ID returned from the provider's API structure. If the IDs mismatch or yt-dlp fails to retrieve valid metadata, the URL is rejected. Finally, downloads are verified using `ffprobe` to ensure the generated file contains a valid video stream, duration > 0, and non-empty content (>100KB).
+

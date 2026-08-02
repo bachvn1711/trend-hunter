@@ -49,6 +49,7 @@ def init_db():
         ("recommended_action", "TEXT"),
         ("canonical_url", "TEXT"),
         ("video_id", "TEXT"),
+        ("candidate_id", "TEXT"),
     ]:
         try:
             cursor.execute(f"ALTER TABLE videos ADD COLUMN {col} {col_type}")
@@ -61,6 +62,9 @@ def init_db():
     )
     cursor.execute(
         "CREATE INDEX IF NOT EXISTS idx_video_id ON videos(video_id)"
+    )
+    cursor.execute(
+        "CREATE INDEX IF NOT EXISTS idx_candidate_id ON videos(candidate_id)"
     )
     conn.commit()
     conn.close()
@@ -81,8 +85,8 @@ def save_video_record(record: VideoRecord) -> bool:
                 publish_time, engagement_rate, viral_score, category, status,
                 local_path, hook_analysis, visual_style, pacing, transcript,
                 subcategory, ai_summary, ai_trend_score, trending_reasons, topics_and_keywords,
-                recommended_action, canonical_url, video_id
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                recommended_action, canonical_url, video_id, candidate_id
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(url) DO UPDATE SET
                 views = excluded.views,
                 likes = excluded.likes,
@@ -104,7 +108,8 @@ def save_video_record(record: VideoRecord) -> bool:
                 topics_and_keywords = COALESCE(excluded.topics_and_keywords, videos.topics_and_keywords),
                 recommended_action = COALESCE(excluded.recommended_action, videos.recommended_action),
                 canonical_url = COALESCE(excluded.canonical_url, videos.canonical_url),
-                video_id = COALESCE(excluded.video_id, videos.video_id)
+                video_id = COALESCE(excluded.video_id, videos.video_id),
+                candidate_id = COALESCE(excluded.candidate_id, videos.candidate_id)
         """, (
             record.url, record.platform, record.creator, record.title, hashtags_str,
             record.views, record.likes, record.comments, record.shares,
@@ -113,7 +118,7 @@ def save_video_record(record: VideoRecord) -> bool:
             record.visual_style, record.pacing, record.transcript,
             record.subcategory, record.ai_summary, record.ai_trend_score,
             trending_reasons_str, topics_str, record.recommended_action,
-            record.canonical_url, record.video_id,
+            record.canonical_url, record.video_id, record.candidate_id,
         ))
         conn.commit()
         return True
