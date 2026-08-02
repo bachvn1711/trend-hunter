@@ -1,0 +1,61 @@
+{
+  "execution_status": "PARTIAL_SUCCESS",
+  "total_discovered": 36,
+  "unique_candidates": 6,
+  "llm_selected": 3,
+  "downloaded_count": 2,
+  "downloaded_items": [
+    {
+      "url": "https://douyin.com/video/5",
+      "canonical_url": "https://douyin.com/video/5",
+      "video_id": "5",
+      "score": 0.0,
+      "category": "technology",
+      "local_path": "downloads/video/5.mp4",
+      "metadata_json_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\5.json",
+      "summary": "Backup candidate.",
+      "title": "Autonomous AI smart robot dog plays fetch"
+    },
+    {
+      "url": "https://douyin.com/video/6",
+      "canonical_url": "https://douyin.com/video/6",
+      "video_id": "6",
+      "score": 0.0,
+      "category": "technology",
+      "local_path": "downloads/video/6.mp4",
+      "metadata_json_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\6.json",
+      "summary": "Backup candidate.",
+      "title": "Funny tech review of worst computer setup"
+    }
+  ],
+  "errors_logged": [
+    {
+      "platform": "facebook",
+      "error_message": "No results for query 'Funny Technology'"
+    },
+    {
+      "platform": "facebook",
+      "error_message": "No results for query 'Smart Technology'"
+    },
+    {
+      "platform": "facebook",
+      "error_message": "No results for query 'trending tech gadget'"
+    },
+    {
+      "platform": "facebook",
+      "error_message": "No results for query 'tech fails funny'"
+    },
+    {
+      "platform": "facebook",
+      "error_message": "No results for query 'smart home gadgets'"
+    },
+    {
+      "platform": "facebook",
+      "error_message": "No results for query 'AI technology 2026'"
+    },
+    {
+      "platform": "tiktok",
+      "error_message": "Download failed for https://tiktok.com/video/2: Network Timeout"
+    }
+  ]
+}

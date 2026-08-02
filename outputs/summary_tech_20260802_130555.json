@@ -1,0 +1,70 @@
+{
+  "execution_status": "PARTIAL_SUCCESS",
+  "total_discovered": 132,
+  "unique_candidates": 15,
+  "llm_selected": 5,
+  "downloaded_count": 5,
+  "downloaded_items": [
+    {
+      "url": "https://www.tiktok.com/@creator0/video/7400000000000000000",
+      "canonical_url": "https://www.tiktok.com/@creator0/video/7400000000000000000",
+      "video_id": "7400000000000000000",
+      "score": 80.0,
+      "category": "smart_technology",
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7400000000000000000.mp4",
+      "metadata_json_path": "/fake/path.json",
+      "summary": "Top pick.",
+      "title": "Video 7400000000000000000"
+    },
+    {
+      "url": "https://www.tiktok.com/@creator1/video/7400000000000000001",
+      "canonical_url": "https://www.tiktok.com/@creator1/video/7400000000000000001",
+      "video_id": "7400000000000000001",
+      "score": 80.0,
+      "category": "smart_technology",
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7400000000000000001.mp4",
+      "metadata_json_path": "/fake/path.json",
+      "summary": "Top pick.",
+      "title": "Video 7400000000000000001"
+    },
+    {
+      "url": "https://www.tiktok.com/@creator3/video/7400000000000000003",
+      "canonical_url": "https://www.tiktok.com/@creator3/video/7400000000000000003",
+      "video_id": "7400000000000000003",
+      "score": 80.0,
+      "category": "smart_technology",
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7400000000000000003.mp4",
+      "metadata_json_path": "/fake/path.json",
+      "summary": "Top pick.",
+      "title": "Video 7400000000000000003"
+    },
+    {
+      "url": "https://www.tiktok.com/@creator4/video/7400000000000000004",
+      "canonical_url": "https://www.tiktok.com/@creator4/video/7400000000000000004",
+      "video_id": "7400000000000000004",
+      "score": 80.0,
+      "category": "smart_technology",
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7400000000000000004.mp4",
+      "metadata_json_path": "/fake/path.json",
+      "summary": "Top pick.",
+      "title": "Video 7400000000000000004"
+    },
+    {
+      "url": "https://www.tiktok.com/@creator18/video/7400000000000000018",
+      "canonical_url": "https://www.tiktok.com/@creator18/video/7400000000000000018",
+      "video_id": "7400000000000000018",
+      "score": 0.0,
+      "category": "technology",
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7400000000000000018.mp4",
+      "metadata_json_path": "/fake/path.json",
+      "summary": "Backup candidate.",
+      "title": "Mechanical keyboard too loud kicked from voice chat"
+    }
+  ],
+  "errors_logged": [
+    {
+      "platform": "unknown",
+      "error_message": "Download failed for https://www.tiktok.com/@creator2/video/7400000000000000002: Network timeout"
+    }
+  ]
+}

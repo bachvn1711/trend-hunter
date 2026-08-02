@@ -1,0 +1,65 @@
+{
+  "execution_status": "SUCCESS",
+  "total_discovered": 132,
+  "unique_candidates": 14,
+  "llm_selected": 5,
+  "downloaded_count": 5,
+  "downloaded_items": [
+    {
+      "url": "https://www.tiktok.com/@creator0/video/7400000000000000000",
+      "canonical_url": "https://www.tiktok.com/@creator0/video/7400000000000000000",
+      "video_id": "7400000000000000000",
+      "score": 85.0,
+      "category": "smart_technology",
+      "local_path": "C:\\Users\\XIAOXIN\\AppData\\Local\\Temp\\pytest-of-XIAOXIN\\pytest-30\\test_run_tech_workflow_five_un0\\7400000000000000000.mp4",
+      "metadata_json_path": "C:\\Users\\XIAOXIN\\AppData\\Local\\Temp\\pytest-of-XIAOXIN\\pytest-30\\test_run_tech_workflow_five_un0\\7400000000000000000.json",
+      "summary": "Top pick.",
+      "title": "Video 7400000000000000000"
+    },
+    {
+      "url": "https://www.tiktok.com/@creator1/video/7400000000000000001",
+      "canonical_url": "https://www.tiktok.com/@creator1/video/7400000000000000001",
+      "video_id": "7400000000000000001",
+      "score": 85.0,
+      "category": "smart_technology",
+      "local_path": "C:\\Users\\XIAOXIN\\AppData\\Local\\Temp\\pytest-of-XIAOXIN\\pytest-30\\test_run_tech_workflow_five_un0\\7400000000000000001.mp4",
+      "metadata_json_path": "C:\\Users\\XIAOXIN\\AppData\\Local\\Temp\\pytest-of-XIAOXIN\\pytest-30\\test_run_tech_workflow_five_un0\\7400000000000000001.json",
+      "summary": "Top pick.",
+      "title": "Video 7400000000000000001"
+    },
+    {
+      "url": "https://www.tiktok.com/@creator2/video/7400000000000000002",
+      "canonical_url": "https://www.tiktok.com/@creator2/video/7400000000000000002",
+      "video_id": "7400000000000000002",
+      "score": 85.0,
+      "category": "smart_technology",
+      "local_path": "C:\\Users\\XIAOXIN\\AppData\\Local\\Temp\\pytest-of-XIAOXIN\\pytest-30\\test_run_tech_workflow_five_un0\\7400000000000000002.mp4",
+      "metadata_json_path": "C:\\Users\\XIAOXIN\\AppData\\Local\\Temp\\pytest-of-XIAOXIN\\pytest-30\\test_run_tech_workflow_five_un0\\7400000000000000002.json",
+      "summary": "Top pick.",
+      "title": "Video 7400000000000000002"
+    },
+    {
+      "url": "https://www.tiktok.com/@creator3/video/7400000000000000003",
+      "canonical_url": "https://www.tiktok.com/@creator3/video/7400000000000000003",
+      "video_id": "7400000000000000003",
+      "score": 85.0,
+      "category": "smart_technology",
+      "local_path": "C:\\Users\\XIAOXIN\\AppData\\Local\\Temp\\pytest-of-XIAOXIN\\pytest-30\\test_run_tech_workflow_five_un0\\7400000000000000003.mp4",
+      "metadata_json_path": "C:\\Users\\XIAOXIN\\AppData\\Local\\Temp\\pytest-of-XIAOXIN\\pytest-30\\test_run_tech_workflow_five_un0\\7400000000000000003.json",
+      "summary": "Top pick.",
+      "title": "Video 7400000000000000003"
+    },
+    {
+      "url": "https://www.tiktok.com/@creator4/video/7400000000000000004",
+      "canonical_url": "https://www.tiktok.com/@creator4/video/7400000000000000004",
+      "video_id": "7400000000000000004",
+      "score": 85.0,
+      "category": "smart_technology",
+      "local_path": "C:\\Users\\XIAOXIN\\AppData\\Local\\Temp\\pytest-of-XIAOXIN\\pytest-30\\test_run_tech_workflow_five_un0\\7400000000000000004.mp4",
+      "metadata_json_path": "C:\\Users\\XIAOXIN\\AppData\\Local\\Temp\\pytest-of-XIAOXIN\\pytest-30\\test_run_tech_workflow_five_un0\\7400000000000000004.json",
+      "summary": "Top pick.",
+      "title": "Video 7400000000000000004"
+    }
+  ],
+  "errors_logged": []
+}

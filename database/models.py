@@ -4,6 +4,8 @@ from pydantic import BaseModel, Field
 class VideoRecord(BaseModel):
     platform: str = Field(..., description="Platform name: tiktok, douyin, or facebook")
     url: str = Field(..., description="Unique URL of the video")
+    canonical_url: Optional[str] = Field(None, description="Normalised canonical URL (tracking params stripped)")
+    video_id: Optional[str] = Field(None, description="Platform-specific video ID extracted from the URL")
     creator: str = Field(..., description="Creator username/display name")
     title: str = Field("", description="Video description or title")
     hashtags: List[str] = Field(default_factory=list, description="List of hashtags associated with the video")

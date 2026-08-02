@@ -46,13 +46,22 @@ def init_db():
         ("ai_trend_score", "INTEGER"),
         ("trending_reasons", "TEXT"),
         ("topics_and_keywords", "TEXT"),
-        ("recommended_action", "TEXT")
+        ("recommended_action", "TEXT"),
+        ("canonical_url", "TEXT"),
+        ("video_id", "TEXT"),
     ]:
         try:
             cursor.execute(f"ALTER TABLE videos ADD COLUMN {col} {col_type}")
         except sqlite3.OperationalError:
-            pass # column already exists
-            
+            pass  # column already exists
+
+    # Index canonical_url and video_id for fast history lookups
+    cursor.execute(
+        "CREATE INDEX IF NOT EXISTS idx_canonical_url ON videos(canonical_url)"
+    )
+    cursor.execute(
+        "CREATE INDEX IF NOT EXISTS idx_video_id ON videos(video_id)"
+    )
     conn.commit()
     conn.close()
 
@@ -65,14 +74,15 @@ def save_video_record(record: VideoRecord) -> bool:
         hashtags_str = json.dumps(record.hashtags)
         trending_reasons_str = json.dumps(record.trending_reasons)
         topics_str = json.dumps(record.topics_and_keywords)
-        
+
         cursor.execute("""
             INSERT INTO videos (
                 url, platform, creator, title, hashtags, views, likes, comments, shares,
                 publish_time, engagement_rate, viral_score, category, status,
                 local_path, hook_analysis, visual_style, pacing, transcript,
-                subcategory, ai_summary, ai_trend_score, trending_reasons, topics_and_keywords, recommended_action
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                subcategory, ai_summary, ai_trend_score, trending_reasons, topics_and_keywords,
+                recommended_action, canonical_url, video_id
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(url) DO UPDATE SET
                 views = excluded.views,
                 likes = excluded.likes,
@@ -92,7 +102,9 @@ def save_video_record(record: VideoRecord) -> bool:
                 ai_trend_score = COALESCE(excluded.ai_trend_score, videos.ai_trend_score),
                 trending_reasons = COALESCE(excluded.trending_reasons, videos.trending_reasons),
                 topics_and_keywords = COALESCE(excluded.topics_and_keywords, videos.topics_and_keywords),
-                recommended_action = COALESCE(excluded.recommended_action, videos.recommended_action)
+                recommended_action = COALESCE(excluded.recommended_action, videos.recommended_action),
+                canonical_url = COALESCE(excluded.canonical_url, videos.canonical_url),
+                video_id = COALESCE(excluded.video_id, videos.video_id)
         """, (
             record.url, record.platform, record.creator, record.title, hashtags_str,
             record.views, record.likes, record.comments, record.shares,
@@ -100,7 +112,8 @@ def save_video_record(record: VideoRecord) -> bool:
             record.category, record.status, record.local_path, record.hook_analysis,
             record.visual_style, record.pacing, record.transcript,
             record.subcategory, record.ai_summary, record.ai_trend_score,
-            trending_reasons_str, topics_str, record.recommended_action
+            trending_reasons_str, topics_str, record.recommended_action,
+            record.canonical_url, record.video_id,
         ))
         conn.commit()
         return True
@@ -128,3 +141,33 @@ def get_video_by_url(url: str) -> Optional[VideoRecord]:
                 row_dict[key] = []
         return VideoRecord(**row_dict)
     return None
+
+
+def get_downloaded_urls() -> set:
+    """Returns the set of canonical_url (and url) values already fully downloaded."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT url, canonical_url FROM videos WHERE status = 'fully_processed'"
+    )
+    rows = cursor.fetchall()
+    conn.close()
+    result = set()
+    for row in rows:
+        if row["url"]:
+            result.add(row["url"])
+        if row["canonical_url"]:
+            result.add(row["canonical_url"])
+    return result
+
+
+def get_downloaded_video_ids() -> set:
+    """Returns the set of video_id values already fully downloaded."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT video_id FROM videos WHERE status = 'fully_processed' AND video_id IS NOT NULL"
+    )
+    rows = cursor.fetchall()
+    conn.close()
+    return {row["video_id"] for row in rows}

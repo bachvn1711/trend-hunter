@@ -1,0 +1,43 @@
+{
+  "execution_status": "SUCCESS",
+  "total_discovered": 117,
+  "unique_candidates": 29,
+  "llm_selected": 3,
+  "downloaded_count": 3,
+  "downloaded_items": [
+    {
+      "url": "https://www.douyin.com/video/7399000000000000016",
+      "canonical_url": "https://www.douyin.com/video/7399000000000000016",
+      "video_id": "7399000000000000016",
+      "score": 10.0,
+      "category": "funny_technology",
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7399000000000000016.mp4",
+      "metadata_json_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7399000000000000016.json",
+      "summary": "Heuristic fallback: top engagement × reach score.",
+      "title": "充电宝充不上电？原来我插反了😂 #科技搞笑 #手残党 #日常"
+    },
+    {
+      "url": "https://www.tiktok.com/@mrbeast/video/7325603816654277918",
+      "canonical_url": "https://www.tiktok.com/@mrbeast/video/7325603816654277918",
+      "video_id": "7325603816654277918",
+      "score": 9.0,
+      "category": "technology",
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7325603816654277918.mp4",
+      "metadata_json_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7325603816654277918.json",
+      "summary": "Heuristic fallback: top engagement × reach score.",
+      "title": "I Built A Giant House of Cards! #trending #challenge"
+    },
+    {
+      "url": "https://www.tiktok.com/@robotics_wtf/video/7399000000000000009",
+      "canonical_url": "https://www.tiktok.com/@robotics_wtf/video/7399000000000000009",
+      "video_id": "7399000000000000009",
+      "score": 10.0,
+      "category": "funny_technology",
+      "local_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7399000000000000009.mp4",
+      "metadata_json_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\7399000000000000009.json",
+      "summary": "Heuristic fallback: top engagement × reach score.",
+      "title": "Robot dog tries to climb stairs and fails spectacularly 😂 #robot #robotics #fail"
+    }
+  ],
+  "errors_logged": []
+}

@@ -1,0 +1,72 @@
+{
+  "execution_status": "PARTIAL_SUCCESS",
+  "total_discovered": 36,
+  "unique_candidates": 6,
+  "llm_selected": 3,
+  "downloaded_count": 3,
+  "downloaded_items": [
+    {
+      "url": "https://tiktok.com/video/1",
+      "canonical_url": "https://tiktok.com/video/1",
+      "video_id": null,
+      "score": 90.0,
+      "category": "smart_technology",
+      "local_path": "downloads/video/1.mp4",
+      "metadata_json_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\1.json",
+      "summary": "Cool smart features",
+      "title": "Levitating speaker review"
+    },
+    {
+      "url": "https://tiktok.com/video/3",
+      "canonical_url": "https://tiktok.com/video/3",
+      "video_id": null,
+      "score": 90.0,
+      "category": "smart_technology",
+      "local_path": "downloads/video/3.mp4",
+      "metadata_json_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\3.json",
+      "summary": "Cool smart features",
+      "title": "Leaked specifications for smart watch"
+    },
+    {
+      "url": "https://douyin.com/video/4",
+      "canonical_url": "https://douyin.com/video/4",
+      "video_id": "4",
+      "score": 0.0,
+      "category": "technology",
+      "local_path": "downloads/video/4.mp4",
+      "metadata_json_path": "D:\\Work\\AFFLIATE\\trend_hunter\\downloads\\video\\4.json",
+      "summary": "Backup candidate.",
+      "title": "DIY mechanical keyboard build guide"
+    }
+  ],
+  "errors_logged": [
+    {
+      "platform": "facebook",
+      "error_message": "No results for query 'Funny Technology'"
+    },
+    {
+      "platform": "facebook",
+      "error_message": "No results for query 'Smart Technology'"
+    },
+    {
+      "platform": "facebook",
+      "error_message": "No results for query 'trending tech gadget'"
+    },
+    {
+      "platform": "facebook",
+      "error_message": "No results for query 'tech fails funny'"
+    },
+    {
+      "platform": "facebook",
+      "error_message": "No results for query 'smart home gadgets'"
+    },
+    {
+      "platform": "facebook",
+      "error_message": "No results for query 'AI technology 2026'"
+    },
+    {
+      "platform": "tiktok",
+      "error_message": "Download failed for https://tiktok.com/video/2: Network Timeout"
+    }
+  ]
+}

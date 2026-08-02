@@ -25,6 +25,15 @@ HERMES_RETRY_LIMIT = int(os.getenv("HERMES_RETRY_LIMIT", "3"))
 # Technology workflow configurations
 TECH_SUBCATEGORIES = ["Funny Technology", "Smart Technology", "Other"]
 DEFAULT_TECH_DOWNLOADS = 5
+MIN_TECH_CANDIDATES = int(os.getenv("MIN_TECH_CANDIDATES", "20"))  # minimum pool size before LLM selection
+TECH_DISCOVERY_QUERIES = [
+    "Funny Technology",
+    "Smart Technology",
+    "trending tech gadget",
+    "tech fails funny",
+    "smart home gadgets",
+    "AI technology 2026",
+]
 
 # Audio Transcription (Whisper)
 # Options: "tiny", "base", "small", "medium", "large", or "mock" (for faster testing)

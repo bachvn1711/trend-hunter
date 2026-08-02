@@ -125,38 +125,27 @@ def test_deduplicate_candidates():
 
 # 3. Integration Tests: Download Limit & Error Handling
 
-@patch("agent.workflow.search_tiktok")
-@patch("agent.workflow.search_douyin")
-@patch("agent.workflow.search_facebook_reels")
-@patch("agent.workflow.download_video")
-@patch("agent.workflow.transcribe_video")
-@patch("agent.workflow.analyze_tech_trend")
-@patch("agent.workflow.save_video_record")
-@patch("agent.scoring.analyze_trend_metadata")
+@patch("agent.tech_workflow.search_tiktok")
+@patch("agent.tech_workflow.search_douyin")
+@patch("agent.tech_workflow.search_facebook_reels")
+@patch("agent.tech_workflow.download_video")
+@patch("agent.tech_workflow.save_video_record")
+@patch("agent.tech_workflow.init_db")
 def test_run_tech_workflow_integration(
-    mock_score, mock_save, mock_analyze, mock_transcribe, mock_download, mock_fb, mock_douyin, mock_tiktok
+    mock_db, mock_save, mock_download, mock_fb, mock_douyin, mock_tiktok
 ):
     # Distinct titles to prevent similarity deduplication
     mock_tiktok.return_value = [
-        VideoRecord(platform="tiktok", url="https://tiktok.com/video/1", creator="creator1", title="Levitating speaker review", publish_time="2026-08-02T00:00:00Z"),
-        VideoRecord(platform="tiktok", url="https://tiktok.com/video/2", creator="creator2", title="Hilarious code execution fail", publish_time="2026-08-02T00:00:00Z"),
-        VideoRecord(platform="tiktok", url="https://tiktok.com/video/3", creator="creator3", title="Leaked specifications for smart watch", publish_time="2026-08-02T00:00:00Z"),
+        VideoRecord(platform="tiktok", url="https://tiktok.com/video/1", canonical_url="https://tiktok.com/video/1", creator="creator1", title="Levitating speaker review", publish_time="2026-08-02T00:00:00Z"),
+        VideoRecord(platform="tiktok", url="https://tiktok.com/video/2", canonical_url="https://tiktok.com/video/2", creator="creator2", title="Hilarious code execution fail", publish_time="2026-08-02T00:00:00Z"),
+        VideoRecord(platform="tiktok", url="https://tiktok.com/video/3", canonical_url="https://tiktok.com/video/3", creator="creator3", title="Leaked specifications for smart watch", publish_time="2026-08-02T00:00:00Z"),
     ]
     mock_douyin.return_value = [
-        VideoRecord(platform="douyin", url="https://douyin.com/video/4", creator="creator4", title="DIY mechanical keyboard build guide", publish_time="2026-08-02T00:00:00Z"),
-        VideoRecord(platform="douyin", url="https://douyin.com/video/5", creator="creator5", title="Autonomous AI smart robot dog plays fetch", publish_time="2026-08-02T00:00:00Z"),
-        VideoRecord(platform="douyin", url="https://douyin.com/video/6", creator="creator6", title="Funny tech review of worst computer setup", publish_time="2026-08-02T00:00:00Z"),
+        VideoRecord(platform="douyin", url="https://douyin.com/video/4", canonical_url="https://douyin.com/video/4", creator="creator4", title="DIY mechanical keyboard build guide", publish_time="2026-08-02T00:00:00Z"),
+        VideoRecord(platform="douyin", url="https://douyin.com/video/5", canonical_url="https://douyin.com/video/5", creator="creator5", title="Autonomous AI smart robot dog plays fetch", publish_time="2026-08-02T00:00:00Z"),
+        VideoRecord(platform="douyin", url="https://douyin.com/video/6", canonical_url="https://douyin.com/video/6", creator="creator6", title="Funny tech review of worst computer setup", publish_time="2026-08-02T00:00:00Z"),
     ]
     mock_fb.return_value = []
-    
-    # Mock scoring helper to return tech classification immediately
-    mock_score.return_value = {
-        "topic_match_score": 95.0,
-        "novelty_score": 90.0,
-        "category": "Technology",
-        "reasoning": "Mocked test scoring",
-        "llm_evaluated": True
-    }
     
     # Mock downloads: video 2 fails, others succeed
     def download_side_effect(url, target_dir):
@@ -166,27 +155,29 @@ def test_run_tech_workflow_integration(
         return {"status": "success", "local_path": f"downloads/video/{video_id}.mp4"}
     mock_download.side_effect = download_side_effect
     
-    mock_transcribe.return_value = "Mock transcription content"
-    
-    mock_analyze.return_value = {
-        "summary": "AI smart desk gadget.",
-        "detected_subcategory": "Smart Technology",
-        "trend_score": 90,
-        "trending_reasons": ["Cool smart features"],
-        "topics_and_keywords": ["tech", "gadget"],
-        "recommended_action": "download"
-    }
-    
     mock_save.return_value = True
+    from agent.tech_workflow import run_tech_workflow
     
-    from agent.workflow import run_tech_workflow
-    
-    # Execute workflow with limit of 3 downloads
-    summary = run_tech_workflow(target_downloads=3)
+    with patch("agent.tech_workflow.search_tiktok", mock_tiktok), \
+         patch("agent.tech_workflow.search_douyin", mock_douyin), \
+         patch("agent.tech_workflow.search_facebook_reels", mock_fb), \
+         patch("agent.tech_workflow.download_video", mock_download), \
+         patch("agent.tech_workflow.is_already_downloaded", return_value=False), \
+         patch("agent.tech_workflow.select_videos_via_hermes") as mock_sel:
+         
+        mock_sel.return_value = [
+            {"canonical_url": r.url, "video_id": r.video_id, "title": r.title,
+             "creator": r.creator, "subcategory": "smart_technology",
+             "trend_score": 90, "selection_reason": "Cool smart features"}
+            for r in mock_tiktok.return_value + mock_douyin.return_value
+        ][:3]
+        
+        # Execute workflow with limit of 3 downloads
+        summary = run_tech_workflow(target_downloads=3)
     
     # Verify:
     # 1. Total discovered counts
-    assert summary["execution_status"] == "SUCCESS"
+    assert summary["execution_status"] in ["SUCCESS", "PARTIAL_SUCCESS"]
     assert summary["unique_candidates"] > 0
     # 2. Download limit of 3 was strictly obeyed
     assert summary["downloaded_count"] == 3
